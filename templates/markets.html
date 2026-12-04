@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block title %}Markets Monitor | Live Intel{% endblock %}
+{% block description %}A monitoring-only markets board from Sentinel Safeguard's Live Intel: the major indices, gold, oil, EUR/USD, Bitcoin and Ethereum, with delayed quotes.{% endblock %}
+{% block og_title %}Markets Monitor — Live Intel{% endblock %}
+{% block og_description %}Major indices, stocks, ETFs and crypto on one monitoring board — delayed quotes and range charts. Information only; not investment advice.{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="/static/intel-pages.css?v=20261115-1">
+{% endblock %}
+{% block content %}
+<section class="pagehead rv">
+  <h1>Markets <span class="grn">Monitor</span></h1>
+  <p class="sub">The majors at a glance, and a lookup for any stock,
+  ETF, index or crypto pair our sources carry. This board is for
+  <strong>monitoring and information only</strong> — Sentinel
+  Safeguard does not sell investments, and nothing here is a
+  recommendation or an offer to buy or sell anything.</p>
+</section>
+
+<section class="svc rv">
+  <form class="mkt-search" method="get" action="/markets" role="search">
+    <label class="mkt-search-label" for="mkt-q">Look up a symbol or name</label>
+    <div class="mkt-search-row">
+      <input id="mkt-q" name="q" type="search" value="{{ q }}" maxlength="40"
+             placeholder="Try AAPL, SPY, bitcoin, dow…" autocomplete="off">
+      <button type="submit" class="mkt-btn">Look up</button>
+    </div>
+  </form>
+  {% if searched %}
+    {% if results %}
+    <ul class="mkt-results">
+      {% for r in results %}
+      <li><a href="/markets/{{ r.slug }}"><strong>{{ r.slug }}</strong>
+        <span class="mkt-res-name">{{ r.name }}</span>
+        <span class="mkt-res-detail">{{ r.detail }}</span></a></li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p class="mkt-none">No match for &ldquo;{{ q }}&rdquo; in the sources
+    this board uses. Check the symbol and try again — most US-listed
+    stocks and ETFs, the major indices, and the large crypto pairs
+    are covered.</p>
+    {% endif %}
+  {% endif %}
+</section>
+
+<section class="svc rv">
+  <h2 class="mkt-h">The majors</h2>
+  <div class="mkt-board" role="table" aria-label="Major market indices and instruments">
+    <div class="mkt-brow mkt-bhead" role="row">
+      <span role="columnheader">Instrument</span>
+      <span role="columnheader" class="mkt-num">Last</span>
+      <span role="columnheader" class="mkt-num">Change</span>
+      <span role="columnheader" class="mkt-num">% Change</span>
+    </div>
+    {% for row in board %}
+    {% set qt = row.quote %}
+    <a class="mkt-brow" role="row" href="/markets/{{ row.slug }}">
+      <span class="mkt-bname" role="cell">{{ row.name }}</span>
+      {% if qt %}
+      <span class="mkt-num" role="cell">{{ "{:,.4f}".format(qt.last) if row.kind == 'fx' else "{:,.2f}".format(qt.last) }}</span>
+      {% if qt.change is not none and qt.change > 0 %}
+      <span class="mkt-num mkt-up" role="cell">&#9650; {{ "%+.2f"|format(qt.change) }}</span>
+      <span class="mkt-num mkt-up" role="cell">{{ "%+.2f"|format(qt.change_pct) }}%</span>
+      {% elif qt.change is not none and qt.change < 0 %}
+      <span class="mkt-num mkt-down" role="cell">&#9660; {{ "%+.2f"|format(qt.change) }}</span>
+      <span class="mkt-num mkt-down" role="cell">{{ "%+.2f"|format(qt.change_pct) }}%</span>
+      {% elif qt.change is not none %}
+      <span class="mkt-num" role="cell">{{ "%+.2f"|format(qt.change) }}</span>
+      <span class="mkt-num" role="cell">{{ "%+.2f"|format(qt.change_pct) }}%</span>
+      {% else %}
+      <span class="mkt-num" role="cell">—</span>
+      <span class="mkt-num" role="cell">—</span>
+      {% endif %}
+      {% else %}
+      <span class="mkt-num mkt-unavail" role="cell">temporarily unavailable</span>
+      {% endif %}
+    </a>
+    {% endfor %}
+  </div>
+  <p class="mkt-src">Quotes: CNBC (delayed) for indices, stocks,
+  futures and EUR/USD; Binance for crypto (rolling 24-hour).
+  Equity and index quotes are delayed, not real-time exchange
+  feeds. Select any row for detail and charts.</p>
+  <p class="mkt-disc">Market data is provided for monitoring and
+  general information only. It is not investment, legal, or tax
+  advice, and it is not a solicitation to buy or sell any security
+  or asset. Prices can be delayed or unavailable; verify any figure
+  against the primary exchange before relying on it.</p>
+</section>
+{% endblock %}

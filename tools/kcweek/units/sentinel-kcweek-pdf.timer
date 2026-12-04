@@ -1,0 +1,9 @@
+[Unit]
+Description=Run Sentinel KC Week one-pager PDF generation every Monday morning (prior completed Mon-Sun CT week)
+
+[Timer]
+OnCalendar=Mon *-*-* 06:15:00 America/Chicago
+Persistent=true
+
+[Install]
+WantedBy=timers.target

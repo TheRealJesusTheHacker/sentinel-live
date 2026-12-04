@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}Geopolitical Cameras{% endblock %}
+{% block description %}Live public cameras from geopolitical hotspots, strategic ports and straits, and world landmarks — click to watch, with the local time at each camera.{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="/static/geocams.css?v=20261106-3">
+{% endblock %}
+{% block content %}
+<section class="pagehead rv">
+  <h1>Geopolitical <span class="grn">Cameras</span></h1>
+  <p class="sub">Live public cameras from hotspots, strategic chokepoints, and landmarks
+  around the world. Every feed is a public camera embedded through its provider&rsquo;s own
+  player — nothing is re-streamed or re-hosted here. Click a camera to watch it in the
+  viewer; the clock on each card is the local time at that camera.</p>
+  <p class="dim" id="gc-count">{{ cams|length }} cameras &middot; click-to-play — no stream loads until you open it</p>
+</section>
+
+<section class="gc-viewer rv" id="gc-viewer" aria-label="Featured camera viewer">
+  <div class="gc-stage" id="gc-stage">
+    <div class="gc-stage-empty" id="gc-stage-empty">
+      <p class="gc-stage-title">Pick a camera below to watch it here.</p>
+      <p class="dim">The featured viewer loads one stream at a time — your bandwidth, your choice.</p>
+    </div>
+  </div>
+  <div class="gc-viewer-meta" id="gc-viewer-meta" hidden>
+    <div class="gc-viewer-id">
+      <h2 id="gc-v-name"></h2>
+      <p class="gc-v-loc"><span id="gc-v-loc"></span> &middot; local time <strong class="gc-clock" id="gc-v-clock">--:--:--</strong></p>
+    </div>
+    <p class="gc-v-src">Source: <span id="gc-v-provider"></span> &middot; <a id="gc-v-watch" href="#" target="_blank" rel="noopener">Watch at the source</a></p>
+    <button type="button" class="gc-close" id="gc-close">Close viewer</button>
+  </div>
+  <p class="gc-offline" id="gc-offline" role="alert" hidden>This feed isn&rsquo;t answering right now. Live cameras go offline and feeds rotate — try another camera, or open this one at its source above.</p>
+</section>
+
+<nav class="gc-filters rv" aria-label="Camera categories" id="gc-filters">
+  <span class="gc-pill-ind" id="gc-pill-ind" aria-hidden="true"></span>
+  <button type="button" class="gc-pill is-active" data-filter="all" aria-pressed="true">All cameras</button>
+  {% for key, label, label_es in cats %}<button type="button" class="gc-pill" data-filter="{{ key }}" aria-pressed="false">{{ label }}</button>
+  {% endfor %}
+</nav>
+
+<div class="gc-grid stagger-list" id="gc-grid">
+  {% for cam in cams %}
+  <article class="gc-card rv" data-cat="{{ cam.cat }}" data-cam-id="{{ cam.id }}"
+           data-name="{{ cam.name }}" data-loc="{{ cam.loc }}"
+           data-provider="{{ cam.provider }}" data-watch="{{ cam.watch | e }}"
+           data-embed="{{ cam.embed }}" data-tz="{{ cam.tz }}">
+    <button type="button" class="gc-open" data-open="{{ cam.id }}" aria-label="Watch {{ cam.name }} — {{ cam.loc }}">
+      <span class="gc-thumb">
+        {% if cam.poster %}<img src="{{ cam.poster }}" alt="{{ cam.name }} — {{ cam.loc }}" loading="lazy" width="480" height="360">{% else %}<span class="gc-thumb-fallback" aria-hidden="true">{{ cam.loc }}</span>{% endif %}
+        <span class="gc-live"><i class="gc-dot" aria-hidden="true"></i>Live</span>
+        <span class="gc-play" aria-hidden="true">&#9654;</span>
+      </span>
+      <span class="gc-body">
+        <span class="gc-name">{{ cam.name }}</span>
+        <span class="gc-loc">{{ cam.loc }}</span>
+        <span class="gc-meta">
+          <span class="gc-tag">{% for key, label, label_es in cats %}{% if key == cam.cat %}{{ label }}{% endif %}{% endfor %}</span>
+          <span class="gc-clock" data-clock="{{ cam.id }}">--:--</span>
+        </span>
+      </span>
+    </button>
+    <p class="gc-credit"><span class="gc-credit-src" title="{{ cam.provider }}">Source: {{ cam.provider }}</span><span class="gc-credit-sep" aria-hidden="true">&middot;</span><a href="{{ cam.watch | e }}" target="_blank" rel="noopener">View at source</a></p>
+    {% if cam.poster_designed %}<p class="gc-poster-note">Designed poster — this provider offers no still image.</p>
+    {% endif %}
+    <p class="gc-card-offline" role="alert" hidden>Feed unavailable right now — <a href="{{ cam.watch | e }}" target="_blank" rel="noopener">try it at the source</a>.</p>
+  </article>
+  {% endfor %}
+</div>
+<p class="gc-empty dim" id="gc-empty" hidden>No cameras in this category right now.</p>
+
+<section class="rv gc-about">
+  <h2>About these feeds</h2>
+  <p>These are established public cameras — city overlooks, ports, landmarks — shown through
+  their providers&rsquo; own embedded players, with the source credited on every card. Sentinel
+  Safeguard does not operate, record, or re-host any of them, and a feed can go offline or
+  rotate without notice; when one stops answering, its card says so plainly instead of
+  showing a broken box. Cameras are public vantage points only — no private property views.</p>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="/static/js/geocams.js?v=20261106-1"></script>
+{% endblock %}

@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}KC Scam Flyer — {{ flyer_month_label }}{% endblock %}
+{% block description %}The monthly KC Scam Alerts flyer from Sentinel Safeguard: a one-page printable poster of this month's Kansas City scam alerts for boards and counters.{% endblock %}
+{% block og_title %}KC Scam Flyer — {{ flyer_month_label }}{% endblock %}
+{% block og_description %}Print this month's Kansas City scam alerts as a one-page poster. Built only from the alerts Sentinel has actually published — an empty month says so, honestly.{% endblock %}
+{% block head %}<link rel="stylesheet" href="/static/flyer.css?v=20261031-1">{% endblock %}
+{% block content %}
+<p class="flyer-screen-note rv">This is the {{ flyer_month_label }}
+edition of the KC Scam Alerts flyer — one page, made to be
+printed and pinned up. Use your browser&rsquo;s Print command
+(Ctrl+P / Cmd+P): the poster below is the only thing that
+prints. The same alerts live online at
+<a href="/kc-scam-alerts">KC Scam Alerts</a>, updated the moment
+a new one is published.</p>
+
+<article class="flyer-poster" data-edition="{{ 'alerts' if flyer_alerts else 'empty' }}" data-alert-count="{{ flyer_alerts|length }}">
+  <header class="flyer-head">
+    <p class="flyer-brand">Sentinel Safeguard LLC</p>
+    <h1 class="flyer-title">KC Scam Alerts</h1>
+    <p class="flyer-month">{{ flyer_month_label }} &middot; Kansas City metro</p>
+  </header>
+
+  {% if flyer_alerts %}
+  {% for item in flyer_alerts %}
+  <section class="flyer-alert">
+    <h2>{{ item.title }}</h2>
+    <p class="flyer-warn">{{ item.summary }}</p>
+    <p class="flyer-do"><strong>What to do:</strong> {{ flyer_what_to_do }}</p>
+  </section>
+  {% endfor %}
+  {% else %}
+  <section class="flyer-empty">
+    <h2>No scams reported to us this month — stay alert</h2>
+    <p class="flyer-warn">Nothing new has been flagged for the
+    Kansas City metro this month. Quiet is good news — and it is
+    not a reason to let your guard down. The standing rules
+    below stop most scams cold, any month of the year:</p>
+    <ul class="flyer-tips">
+      {% for tip_title, tip_body in flyer_tips %}
+      <li><strong>{{ tip_title }}.</strong> {{ tip_body }}</li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  <footer class="flyer-foot">
+    {{ flyer_qr|safe }}
+    <div class="flyer-foot-text">
+      <p class="flyer-url">sentinelsafeguard.net/kc-scam-alerts</p>
+      <p>Scan the code or visit the address for the full alerts,
+      updated as they are published. Saw a scam going around
+      Kansas City? Tell us through the contact page at
+      sentinelsafeguard.net.</p>
+      <p class="flyer-pin">Please print this flyer and pin it
+      where people will see it — a bulletin board, a counter, a
+      break room. It is free to copy and share.</p>
+    </div>
+  </footer>
+</article>
+{% endblock %}

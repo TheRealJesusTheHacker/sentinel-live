@@ -1,0 +1,61 @@
+{% extends "base_es.html" %}
+{% block title %}Biblioteca de ciberseguridad{% endblock %}
+{% block description %}Biblioteca de ciberseguridad de Sentinel Safeguard en Kansas City: guías en lenguaje sencillo sobre llaves de acceso, MFA, fraude, copias y contraseñas.{% endblock %}
+{% block og_title %}Biblioteca de seguridad en lenguaje sencillo — Sentinel Safeguard{% endblock %}
+{% block og_description %}Explicaciones de seguridad permanentes en lenguaje sencillo: qué es de verdad cada amenaza o herramienta, y qué hacer al respecto.{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="/static/stories.css?v=20261107-1">
+{% endblock %}
+{% block content %}
+<section class="pagehead rv">
+  <p class="wwf-kicker">Aprende &middot; la biblioteca</p>
+  <h1>Biblioteca de seguridad en <span class="grn">lenguaje sencillo</span></h1>
+  <p class="sub">Explicaciones permanentes, escritas como Sentinel
+  explica las cosas en persona: qué es de verdad cada cosa, por qué
+  importa, y qué hacer al respecto — sin jerga facturada por hora y
+  sin estadísticas inventadas. Cada explicación enlaza el servicio
+  que hace este trabajo y la
+  <a href="/es/evaluacion-de-seguridad">Evaluación de seguridad</a>
+  gratuita. Cuando una guía señala un trabajo que prefieres
+  encargar, los servicios detrás son
+  <a href="/es/servicios">los servicios de Sentinel Safeguard</a> —
+  ciberseguridad y TI para las
+  <a href="/service-areas">áreas de servicio del área metropolitana de Kansas City</a>.</p>
+</section>
+
+<section class="ins-list stagger-list rv">
+  {% for item in library_items %}
+  <article class="ins-card">
+    <p class="ins-date"><span class="wwf-service">{{ item.service }}</span></p>
+    <h2><a href="{{ item.url_es }}">{{ item.title_es }}</a></h2>
+    <p class="ins-dek">{{ item.dek_es }}</p>
+    <p><a class="btn-link" href="{{ item.url_es }}">Leer la explicación &rarr;</a></p>
+  </article>
+  {% else %}
+  <p class="wwf-empty">Las primeras explicaciones están en camino.</p>
+  {% endfor %}
+</section>
+
+<section class="svc rv">
+  <p class="svc-kicker">Para imprimir &middot; gratis</p>
+  <h2>Llévate una lista contigo</h2>
+  <p class="svc-what">Dos listas de una página, gratis para imprimir
+  y compartir — sin pedir correo y sin muros de registro:</p>
+  <p><a class="btn-link" href="/static/downloads/home-network-safety-es.pdf" download>Lista de seguridad para la red de tu casa (PDF) &rarr;</a>
+  &nbsp;&nbsp;
+  <a class="btn-link" href="/static/downloads/small-business-first-week-es.pdf" download>Lista de seguridad de la primera semana para negocios pequeños (PDF) &rarr;</a></p>
+</section>
+
+<section class="about-contact rv">
+  <h2>Habla con Sentinel</h2>
+  <p>Kansas City, Misuri &middot; <a href="tel:+18165338418">816-533-8418</a>
+  &middot; <a href="mailto:sentinel@sentinelsafeguard.net">sentinel@sentinelsafeguard.net</a>
+  &middot; <strong>Solo con cita previa</strong> — llama, escribe un
+  correo o envía un mensaje, y se fija una hora.</p>
+  <p>
+    <a class="btn-link" href="/es/contacto">Enviar un mensaje &rarr;</a>
+    &nbsp;&nbsp;
+    <a class="btn-link" href="/report-issue">Reportar un problema &rarr;</a>
+  </p>
+</section>
+{% endblock %}

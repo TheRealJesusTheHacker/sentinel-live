@@ -1,0 +1,150 @@
+{% extends "base_es.html" %}
+{% block title %}Tu correo apareció en una filtración{% endblock %}
+{% block description %}Una explicación honesta de Sentinel Safeguard: qué significa que tu correo aparezca en una filtración de datos, qué no significa y qué hacer en realidad.{% endblock %}
+{% block og_title %}Tu correo en una filtración — Lo que significa{% endblock %}
+{% block og_description %}Qué significa «tu correo apareció en una filtración», qué no significa, y las rutas gratuitas y legítimas para comprobarlo — explicado sin marketing del miedo.{% endblock %}
+{% block content %}
+<section class="pagehead rv">
+  <h1>Tu correo apareció en una <span class="grn">filtración</span> — lo que significa de verdad</h1>
+  <p class="sub">En algún lugar, un servicio que usaste fue
+  vulnerado, y una copia de sus registros de usuarios — a
+  menudo solo direcciones de correo, a veces más — terminó
+  fuera. Cuando alguien dice que tu correo «apareció en una
+  filtración», eso es todo lo que la frase reporta. Esta página
+  explica qué significa, qué no significa, qué hacer en
+  realidad, y dónde están las comprobaciones gratuitas y
+  legítimas.</p>
+  <p class="svc-note"><strong>Lo que esta página no es:</strong>
+  aquí no hay ningún buscador, a propósito. Sentinel no guarda
+  datos de filtraciones ni consulta ninguno, y esta página no
+  almacena nada — no hay ningún campo de correo en ella. Otras
+  páginas de internet ofrecen «revisar tu correo» y cosechan la
+  dirección que escribes; la versión honesta de esa función es
+  una explicación y un enlace a los servicios gratuitos
+  establecidos de abajo, y eso es lo que esta página es.</p>
+</section>
+
+<section class="svc rv">
+  <p class="svc-kicker">Qué significa</p>
+  <h2>Tu registro en un servicio, copiado</h2>
+  <ul class="assess-list">
+    <li><strong>Un servicio concreto perdió datos en un momento
+    concreto.</strong> Una filtración es un evento en una
+    empresa: nombres, direcciones de correo y a veces
+    contraseñas u otros campos fueron tomados de los sistemas
+    de esa empresa.</li>
+    <li><strong>Tu dirección estaba en los registros de ese
+    servicio.</strong> Ese es todo el hallazgo: tenías una
+    cuenta o un registro ahí, y la copia que escapó incluye tu
+    dirección de correo.</li>
+    <li><strong>Lo demás que llevaba varía por filtración.</strong>
+    Algunas filtraciones son solo direcciones de correo. Otras
+    incluyen contraseñas — normalmente con hash, a veces débil
+    — o números de teléfono, o historial de compras. El
+    hallazgo de cada filtración dice qué campos llevaba esa
+    filtración.</li>
+    <li><strong>Los datos suelen ser viejos cuando te enteras.</strong>
+    Las filtraciones se descubren a menudo meses o años después
+    de ocurrir, y las colecciones que circulan mezclan muchos
+    incidentes viejos.</li>
+  </ul>
+</section>
+
+<section class="svc rv">
+  <p class="svc-kicker">Qué no significa</p>
+  <h2>No es prueba de que a ti, personalmente, te hackearon</h2>
+  <ul class="assess-list">
+    <li><strong>No es prueba de que tus cuentas estén
+    comprometidas.</strong> Que tu correo aparezca en los
+    registros robados de una empresa no dice nada, por sí solo,
+    sobre si alguien ha iniciado sesión como tú en algún
+    lugar.</li>
+    <li><strong>No es prueba de que tu computadora o tu
+    teléfono estén infectados.</strong> Los datos de
+    filtraciones vienen de servidores, no de tus
+    dispositivos.</li>
+    <li><strong>No significa que cada cuenta con ese correo
+    corra el mismo riesgo.</strong> El riesgo real se concentra
+    en un punto: si la contraseña que usabas en el servicio
+    filtrado es una que reutilizas en otros lugares, los
+    atacantes la probarán en otros lugares, automáticamente.
+    Las contraseñas únicas cierran casi todo lo que una
+    filtración abre.</li>
+    <li><strong>Un resultado vacío tampoco es un certificado de
+    salud.</strong> Los servicios de comprobación conocen las
+    filtraciones que se han encontrado y compartido con ellos;
+    una filtración que nadie ha sacado a la luz todavía es
+    invisible para cualquier verificador, incluidos los
+    establecidos de abajo.</li>
+  </ul>
+</section>
+
+<section class="svc rv">
+  <p class="svc-kicker">Qué hacer en realidad</p>
+  <h2>Cuatro pasos tranquilos</h2>
+  <ul class="assess-list">
+    <li><strong>Cambia la contraseña en el servicio
+    filtrado</strong> — desde un dispositivo en el que confíes,
+    en el sitio real, no mediante un enlace de un mensaje de
+    advertencia.</li>
+    <li><strong>Cámbiala en todo lugar donde la reutilizaste.</strong>
+    Este es el paso que más importa; también es el paso que un
+    <a href="/es/biblioteca/password-managers-explained">gestor de contraseñas</a>
+    hace indoloro la próxima vez.</li>
+    <li><strong>Activa la autenticación multifactor, y las
+    llaves de acceso donde se ofrezcan.</strong> Una contraseña
+    robada nunca debería bastar para entrar. Haz la
+    <a href="/es/revision-de-contrasenas">revisión de salud de contraseñas</a>
+    gratuita para ver tus tres mejoras principales en
+    orden.</li>
+    <li><strong>Espera phishing que use la filtración.</strong>
+    Los datos filtrados alimentan mensajes de estafa que
+    «saben» cosas de ti. Contrasta cualquier advertencia
+    repentina con las señales del
+    <a href="/es/es-una-estafa">verificador de mensajes de estafa</a>.</li>
+  </ul>
+</section>
+
+<section class="svc rv">
+  <p class="svc-kicker">Compruébalo tú, gratis</p>
+  <h2>Las rutas establecidas</h2>
+  <p class="svc-what">Estos son los servicios gratuitos y de
+  larga trayectoria para comprobar tu propia dirección.
+  Sentinel no está afiliado a ninguno; ambos fueron
+  verificados en vivo cuando esta página se publicó.</p>
+  <ul class="assess-list">
+    <li><strong><a href="https://haveibeenpwned.com" rel="noopener">Have I Been Pwned</a></strong>
+    — el servicio de comprobación de filtraciones más conocido,
+    en marcha desde 2013: introduces una dirección de correo y
+    reporta en qué filtraciones conocidas aparece esa
+    dirección. Gratis para una comprobación personal.</li>
+    <li><strong><a href="https://monitor.mozilla.org" rel="noopener">Mozilla Monitor</a></strong>
+    — el servicio gratuito de monitorización de filtraciones de
+    Mozilla: busca tu dirección en filtraciones conocidas y
+    ofrece alertas continuas.</li>
+  </ul>
+  <p class="svc-what">Usa directamente los sitios de los
+  servicios — escribe tú la dirección en vez de seguir un
+  enlace de un mensaje que afirma que fuiste filtrado; esa
+  afirmación, en un mensaje, es en sí misma un disfraz común
+  de estafa.</p>
+</section>
+
+<section class="svc rv">
+  <p class="svc-kicker">Para negocios</p>
+  <h2>Revisiones de exposición como parte del trabajo OSINT de Sentinel</h2>
+  <p class="svc-what">Para un negocio, la pregunta útil es más
+  amplia que un buzón: qué direcciones, dominios y credenciales
+  de la empresa han aparecido, y qué debería cambiar por ello.
+  Esa revisión de exposición es parte del trabajo de
+  inteligencia de fuentes abiertas (OSINT) de Sentinel para
+  negocios, hecho por encargo y reportado en lenguaje sencillo
+  — incluyendo, honestamente, cuando la fuente de datos de una
+  comprobación concreta no está disponible y una parte no
+  puede ejecutarse; un «esa comprobación no pudo completarse»
+  honesto es parte del informe, nunca disimulado. Es un
+  servicio para negocios, no un buscador de autoservicio:
+  <a href="/es/reservar?svc=cybersecurity-consulting">reserva la evaluación gratuita</a>
+  y pide la revisión de exposición.</p>
+</section>
+{% endblock %}

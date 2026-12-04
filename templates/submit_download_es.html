@@ -1,0 +1,150 @@
+{% extends "base_es.html" %}
+{% block title %}Enviar descargas — Dev verificado{% endblock %}
+{% block description %}La puerta de envío para Desarrolladores Verificados: envía compilaciones al estante de productos. Nada se publica sin la aprobación de un Admin.{% endblock %}
+{% block og_title %}Enviar una descarga — Desarrollador Verificado{% endblock %}
+{% block og_description %}Envía una compilación al estante de productos de Sentinel Safeguard: acceso con insignia, huella SHA-256 al recibirla y aprobación de un Admin.{% endblock %}
+{% block content %}
+<section class="pagehead rv">
+  <h1>Enviar una descarga — <span class="grn">Desarrollador Verificado</span></h1>
+  <p class="sub">Esta es la puerta de envío para las cuentas de
+  Sentinel Command con la insignia <strong>Sentinel Verified
+  Dev</strong>. Cada envío recibe su huella (SHA-256) en el
+  momento en que llega y espera — invisible para el público,
+  sin ficha, sin enlace — hasta que un Admin lo aprueba. Una
+  cuenta con las insignias de Admin y de Desarrollador
+  Verificado publica directamente. Las compilaciones
+  aprobadas pasan al mismo proceso de lanzamiento que publica
+  cada compilación del
+  <a href="/products">estante de productos</a>: las mismas
+  puertas, la misma verificación de bytes, el mismo registro.</p>
+</section>
+
+<div id="sub-root" data-csrf="{{ sub_csrf }}">
+{% if sub_state == "anon" %}
+<section class="svc rv" id="sub-signin">
+  <p class="svc-kicker">Iniciar sesión</p>
+  <h2>Inicia sesión con Sentinel Command</h2>
+  <p class="svc-what">Usa la misma cuenta que usas para
+  Sentinel Command — esta página comprueba tus insignias con
+  el propio Command, de servidor a servidor. Nada sobre tus
+  insignias se acepta por la palabra de esta página, y tu
+  contraseña va solo a Command.</p>
+  <div class="contact-panel">
+    <form class="contact-form" id="sub-signin-form">
+      <div class="field"><label for="sub-name">Nombre de usuario de Command</label><input id="sub-name" name="displayName" type="text" autocomplete="username" required maxlength="120"></div>
+      <div class="field"><label for="sub-pass">Contraseña</label><input id="sub-pass" name="passphrase" type="password" autocomplete="current-password" required></div>
+      <div class="field" id="sub-totp-field" hidden><label for="sub-code">Código del autenticador</label><input id="sub-code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="10"></div>
+      <div class="form-foot"><button class="btn-send" type="submit" id="sub-signin-btn">Iniciar sesión</button><p class="form-status" id="sub-signin-status" role="status" aria-live="polite"></p></div>
+      <noscript><p class="form-status">Esta puerta necesita JavaScript: inicia tu sesión con Sentinel Command en el navegador.</p></noscript>
+    </form>
+  </div>
+</section>
+{% else %}
+<section class="svc rv" id="sub-who">
+  <p class="svc-kicker">Sesión iniciada</p>
+  <h2>{{ sub_me.displayName }}</h2>
+  <p class="svc-what">Insignias de esta cuenta, tal como
+  Command las reporta ahora mismo:
+  {% if sub_me.ownerBadge %}<strong>Owner</strong> · {% endif %}
+  {% if sub_me.adminBadge %}<strong>Admin</strong> · {% endif %}
+  {% if sub_me.verifiedBadge %}<strong>Sentinel Verified</strong> · {% endif %}
+  {% if sub_me.devBadge %}<strong>Sentinel Verified Dev</strong>{% endif %}
+  </p>
+  <p><button class="btn-link" type="button" id="sub-signout">Cerrar sesión</button></p>
+</section>
+
+{% if sub_can_submit %}
+<section class="svc rv" id="sub-form-sec">
+  <p class="svc-kicker">Nuevo envío</p>
+  <h2>Enviar una compilación</h2>
+  <p class="svc-what">Elige el producto y la edición a los que
+  pertenece la compilación, indica su versión, escribe las
+  notas de la versión tal como deben aparecer en la ficha y
+  envía el archivo. Solo se aceptan archivos
+  <strong>.apk</strong>, <strong>.exe</strong>,
+  <strong>.deb</strong> o <strong>.zip</strong>, hasta
+  {{ sub_max_mb }} MB, y el contenido del archivo debe
+  coincidir con su tipo. Las notas de la versión no pueden
+  contener apóstrofos: el proceso de lanzamiento no puede
+  transportarlos.</p>
+  <div class="contact-panel">
+    <form class="contact-form" id="sub-form">
+      <div class="field"><label for="sub-product">Producto</label>
+        <select id="sub-product" name="product" required>
+          <option value="">Elige uno…</option>
+          {% for p in sub_products %}<option value="{{ p.slug }}">{{ p.name }}</option>{% endfor %}
+        </select></div>
+      <div class="field"><label for="sub-edition">Edición</label>
+        <select id="sub-edition" name="edition" required>
+          <option value="">Elige primero un producto…</option>
+          {% for p in sub_products %}{% for e in p.editions %}<option value="{{ e.label }}" data-product="{{ p.slug }}" data-kind="{{ e.kind }}" hidden>{{ e.label }} (actual {{ e.version }})</option>{% endfor %}{% endfor %}
+        </select></div>
+      <div class="field"><label for="sub-new-edition"><input id="sub-new-edition" name="newEdition" type="checkbox"> Es una edición nueva</label></div>
+      <div class="field" id="sub-new-edition-fields" hidden>
+        <label for="sub-edition-name">Nombre de la nueva edición</label><input id="sub-edition-name" name="editionName" type="text" maxlength="40">
+        <label for="sub-kind">Tipo</label>
+        <select id="sub-kind" name="kind">{% for k in sub_kinds %}<option value="{{ k }}">{{ k }}</option>{% endfor %}</select>
+      </div>
+      <div class="field"><label for="sub-version">Versión</label><input id="sub-version" name="version" type="text" required maxlength="20" placeholder="p. ej. 1.7.30"></div>
+      <div class="field" id="sub-vc-field" hidden><label for="sub-vc">versionCode de Android</label><input id="sub-vc" name="versionCode" type="number" min="1" step="1"></div>
+      <div class="field field-wide"><label for="sub-notes">Notas de la versión</label><textarea id="sub-notes" name="notes" rows="3" required maxlength="600" placeholder="Palabras sencillas, sin apóstrofos: este texto aparece en la ficha del producto."></textarea></div>
+      <div class="field"><label for="sub-file">Archivo de la compilación</label><input id="sub-file" name="file" type="file" accept=".apk,.exe,.deb,.zip" required></div>
+      <div class="field"><label for="sub-filename">Nombre del archivo en el estante</label><input id="sub-filename" name="filename" type="text" required maxlength="124"></div>
+      <div class="form-foot"><button class="btn-send" type="submit" id="sub-send">Enviar compilación</button><p class="form-status" id="sub-status" role="status" aria-live="polite"></p></div>
+    </form>
+  </div>
+</section>
+
+{% if sub_mine %}
+<section class="svc rv" id="sub-mine">
+  <p class="svc-kicker">Los tuyos</p>
+  <h2>Tus envíos</h2>
+  <div class="dl-rows">
+    {% for r in sub_mine %}
+    <div class="dl-row">
+      <div class="dl-meta">
+        <span class="dl-edition">{{ r.product_name }} — {{ r.edition_label }}</span>
+        <span class="dl-ver">Versión {{ r.version }} · {{ r.filename }} · {{ r.status }}{% if r.manifest_name %} · manifiesto {{ r.manifest_name }}{% endif %}</span>
+        {% if r.sha256 %}<span class="dl-hash">SHA-256 <code title="{{ r.sha256 }}">{{ r.sha256[:16] }}&hellip;</code></span>{% endif %}
+        {% if r.status == "rejected" and r.reject_reason %}<span class="dl-note">Rechazado: {{ r.reject_reason }}</span>{% endif %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+{% endif %}
+
+{% if sub_can_approve %}
+<section class="svc rv" id="sub-queue">
+  <p class="svc-kicker">Admin</p>
+  <h2>En espera de aprobación</h2>
+  {% if sub_queue %}
+  <div class="dl-rows">
+    {% for r in sub_queue %}
+    <div class="dl-row">
+      <div class="dl-meta">
+        <span class="dl-edition">{{ r.product_name }} — {{ r.edition_label }} {{ r.version }}</span>
+        <span class="dl-ver">{{ r.filename }} · {{ r.size }} bytes · por {{ r.submitter_name }} · {{ r.created_at }}</span>
+        <span class="dl-hash">SHA-256 <code title="{{ r.sha256 }}">{{ r.sha256[:16] }}&hellip;</code></span>
+        <span class="dl-note">{{ r.notes }}</span>
+      </div>
+      <a class="dl-btn" href="/api/submissions/{{ r.id }}/review-file" download>Revisar archivo</a>
+      <button class="dl-btn sub-approve" type="button" data-id="{{ r.id }}">Aprobar</button>
+      <button class="dl-btn sub-reject" type="button" data-id="{{ r.id }}">Rechazar</button>
+    </div>
+    {% endfor %}
+  </div>
+  <p class="form-status" id="sub-queue-status" role="status" aria-live="polite"></p>
+  {% else %}
+  <p class="svc-what">No hay nada en espera. Los envíos
+  pendientes aparecen aquí en cuanto llegan sus archivos.</p>
+  {% endif %}
+</section>
+{% endif %}
+{% endif %}
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="/static/js/submit-download.js?v=20261126-1"></script>
+{% endblock %}

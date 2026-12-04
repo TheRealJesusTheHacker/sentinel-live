@@ -1,0 +1,9 @@
+[Unit]
+Description=Compile the Sentinel News weekly digest draft Sundays 17:00 America/Chicago
+
+[Timer]
+OnCalendar=Sun *-*-* 17:00:00 America/Chicago
+Persistent=true
+
+[Install]
+WantedBy=timers.target

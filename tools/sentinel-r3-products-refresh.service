@@ -1,0 +1,17 @@
+[Unit]
+Description=Sentinel R3 Products Refresh — nightly GitHub figures snapshot for /products
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=svclive
+Group=svclive
+WorkingDirectory=/opt/sentinel-live
+ExecStart=/usr/bin/python3 /opt/sentinel-live/tools/products_refresh.py
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/opt/sentinel-live/data
+Environment=PYTHONDONTWRITEBYTECODE=1

@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block title %}Start a Project{% endblock %}
+{% block description %}Start a project with Sentinel Safeguard: pick the service, say how big your business is and how urgent it is, and leave how to reach you.{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="/static/growth.css?v=20261107-2">
+{% endblock %}
+{% block content %}
+<section class="pagehead rv">
+  <h1>Start a project — <span class="grn">a few questions, then we talk</span></h1>
+  <p class="sub">This short wizard asks the questions Sentinel
+  needs before a first conversation: what you need, how big your
+  business is, and how urgent it is. Your answers go straight to
+  Sentinel as a project lead — nothing is booked, quoted, or
+  started by this form, and all work is <strong>by appointment
+  only</strong>.</p>
+  <nav class="svc-jump" aria-label="On this page">
+    <a href="#intake">Start the Wizard</a>
+    <a href="#after">After You Send It</a>
+    <a href="/book">Book an appointment instead</a>
+  </nav>
+</section>
+
+<section class="svc rv" id="intake">
+  <p class="svc-kicker">The wizard</p>
+  <h2>Tell Sentinel what you need</h2>
+  <p class="svc-what">Three short steps. Step 1 is the service —
+  the same services listed on the <a href="/prices">prices
+  page</a>. If you are not sure which one fits, pick
+  &ldquo;Not sure yet&rdquo; and say what is going on in your own
+  words at the end.</p>
+  {% if est_prefill %}
+  <div class="est-prefill" id="est-prefill">
+    <p class="svc-kicker">From the price estimator</p>
+    <p class="svc-what">You were pricing
+    <strong>{{ est_prefill.services | join(", ") }}</strong> in
+    the <a href="/prices#estimator">ballpark estimator</a>, so
+    that choice is carried into this form below. It is a
+    ballpark only — your final quote follows a free assessment,
+    in writing, before any work begins.</p>
+    <p class="est-out">{{ est_prefill.note }}</p>
+  </div>
+  {% endif %}
+  <div class="contact-panel">
+    <form class="contact-form" id="intake-form">
+      <fieldset class="intake-step" data-step="1">
+        <legend>Step 1 of 3 — the service</legend>
+        <div class="field field-wide"><label for="in-service">What do you need?</label><select id="in-service" name="service" required><option value="">Choose one…</option>{% for svc in intake_services %}<option{% if est_prefill and est_prefill.intake_service == svc %} selected{% endif %}>{{ svc }}</option>{% endfor %}</select></div>
+        <div class="field field-wide"><label for="in-urgency">How urgent is it?</label><select id="in-urgency" name="urgency" required><option value="">Choose one…</option>{% for u in intake_urgencies %}<option>{{ u }}</option>{% endfor %}</select></div>
+        <p class="svc-what">If an account is compromised or a
+        machine is behaving like it is not yours, do not wait on
+        this form — go straight to the
+        <a href="/report-issue">report page</a>, which is open
+        around the clock.</p>
+      </fieldset>
+      <fieldset class="intake-step" data-step="2">
+        <legend>Step 2 of 3 — your business</legend>
+        <div class="field field-wide"><label for="in-business">Business name <span class="optional">(optional for a home)</span></label><input id="in-business" name="business" type="text" autocomplete="organization" maxlength="160"></div>
+        <div class="field field-wide"><label for="in-size">How big is it?</label><select id="in-size" name="business_size" required><option value="">Choose one…</option>{% for s in intake_sizes %}<option>{{ s }}</option>{% endfor %}</select></div>
+        <div class="field field-wide"><label for="in-details">What is going on? <span class="optional">(optional)</span></label><textarea id="in-details" name="details" rows="4" maxlength="2000" placeholder="A sentence or two is plenty: what you have, what worries you, or what you want done.">{% if est_prefill %}{{ est_prefill.note }}{% endif %}</textarea></div>
+      </fieldset>
+      <fieldset class="intake-step" data-step="3">
+        <legend>Step 3 of 3 — how to reach you</legend>
+        <div class="field"><label for="in-name">Your name</label><input id="in-name" name="name" type="text" autocomplete="name" required maxlength="120"></div>
+        <div class="field"><label for="in-email">Email</label><input id="in-email" name="email" type="email" autocomplete="email" required maxlength="160"></div>
+        <div class="field"><label for="in-phone">Phone <span class="optional">(optional)</span></label><input id="in-phone" name="phone" type="tel" autocomplete="tel" maxlength="40"></div>
+      </fieldset>
+      <div class="field field-wide" aria-hidden="true" style="display:none"><label for="in-website">Leave this field empty</label><input id="in-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+      {% if turnstile_enabled %}<div class="field field-wide"><div class="cf-turnstile" data-theme="dark" data-size="flexible" data-sitekey="0x4AAAAAAFuAUo_GmKdNKvjF"></div></div>{% endif %}
+      <div class="form-foot">
+        <button class="btn-send" type="button" id="in-back" hidden>Back</button>
+        <button class="btn-send" type="button" id="in-next" hidden>Next</button>
+        <button class="btn-send" type="submit" id="in-submit">Send project intake</button>
+        <p class="form-status" id="in-status" role="status" aria-live="polite"></p>
+      </div>
+      <noscript><p class="form-status">This form needs JavaScript — email sentinel@sentinelsafeguard.net or call 816-533-8418 instead.</p></noscript>
+    </form>
+  </div>
+</section>
+
+<section class="svc rv" id="after">
+  <p class="svc-kicker">Next</p>
+  <h2>What happens after you send it</h2>
+  <p class="svc-what">Your answers land in Sentinel&rsquo;s
+  project pipeline as a lead with the service, size, and urgency
+  you picked attached — that is what lets the first conversation
+  start from what you actually need instead of from scratch.
+  Sentinel reaches out at the email or phone you gave. Nothing
+  is booked by this form: appointments are set in that
+  conversation, and how an engagement runs from there is laid
+  out on <a href="/how-it-works">How It Works</a>. Prefer to
+  pick a time first? <a href="/book">Book an appointment</a>
+  instead.</p>
+</section>
+{% endblock %}
+{% block scripts %}
+{% if turnstile_enabled %}<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>{% endif %}
+<script src="/static/js/intake.js?v=20261103-1"></script>
+{% endblock %}

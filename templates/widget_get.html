@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block title %}Get the Widget{% endblock %}
+{% block description %}Put the free KC Cyber Weather widget on your own website: one copy-paste iframe, no cookies, no tracking, no data collected from your site or your visitors.{% endblock %}
+{% block content %}
+<section class="pagehead rv">
+  <h1>Get the <span class="grn">KC Cyber Weather widget</span></h1>
+  <p class="sub">The same DEFCON levels and the latest Kansas City
+  scam alert shown on <a href="/kc-cyber-weather">KC Cyber
+  Weather</a>, as a small free widget for your own website. Copy
+  one snippet, paste it where your readers will see it, and the
+  widget keeps itself current — it refreshes on its own every
+  15 minutes.</p>
+  <nav class="svc-jump" aria-label="On this page">
+    <a href="#preview">Live preview</a>
+    <a href="#snippet">The snippet</a>
+    <a href="#terms">Terms, plainly</a>
+  </nav>
+</section>
+
+<section class="svc rv" id="preview">
+  <p class="svc-kicker">Preview</p>
+  <h2>Live preview — exactly what your readers will see</h2>
+  <p class="svc-what">This is the real widget, loaded the same
+  way it loads on any other site:</p>
+  <iframe src="/widget/kc-weather" width="360" height="320" title="KC Cyber Weather — Sentinel Safeguard" loading="lazy"></iframe>
+</section>
+
+<section class="svc rv" id="snippet">
+  <p class="svc-kicker">The snippet</p>
+  <h2>Copy, paste, done</h2>
+  <p class="svc-what">English (default):</p>
+  <pre><code>&lt;iframe src="https://sentinelsafeguard.net/widget/kc-weather" width="360" height="320" title="KC Cyber Weather — Sentinel Safeguard" loading="lazy"&gt;&lt;/iframe&gt;</code></pre>
+  <p class="svc-what">Spanish — add <code>?lang=es</code> (or use
+  the <code>/es</code> address) and the widget's own text renders
+  in Spanish; the levels and alerts are the same live data:</p>
+  <pre><code>&lt;iframe src="https://sentinelsafeguard.net/widget/kc-weather?lang=es" width="360" height="320" title="Clima Cibernético de KC — Sentinel Safeguard" loading="lazy"&gt;&lt;/iframe&gt;</code></pre>
+  <p class="svc-what">One line of guidance: place it somewhere
+  your readers will actually see it before trouble starts — a
+  resources or community page beats a footer nobody scrolls
+  to.</p>
+</section>
+
+<section class="svc rv" id="sizes">
+  <p class="svc-kicker">Sizes</p>
+  <h2>Two sizes — pick the one that fits the spot</h2>
+  <p class="svc-what"><strong>Full</strong> is the complete
+  widget: both DEFCON levels, the latest Kansas City scam alert
+  with its summary, and the computed times. It suits a content
+  page — a resources or community page where readers have room
+  to read. <strong>Compact</strong> is one tight line: the
+  Cyber Weather label, the current cyber DEFCON level, and the
+  link to the full page. It suits a sidebar or a footer, where
+  space is short. Both sizes show the same live readings from
+  the same source; compact simply shows less of them. Leaving
+  the size off entirely gives the full widget, exactly as
+  before.</p>
+  <p class="svc-what"><label for="wg-size">Widget size:</label>
+  <select id="wg-size" data-lang="en">
+    <option value="default" selected>Full (default)</option>
+    <option value="compact">Compact</option>
+    <option value="full">Full</option>
+  </select></p>
+  <iframe id="wg-size-preview" src="/widget/kc-weather" width="360" height="320" title="KC Cyber Weather — Sentinel Safeguard" loading="lazy"></iframe>
+  <p class="svc-what">Snippet for the size you picked:</p>
+  <pre><code id="wg-size-snippet">&lt;iframe src="https://sentinelsafeguard.net/widget/kc-weather" width="360" height="320" title="KC Cyber Weather — Sentinel Safeguard" loading="lazy"&gt;&lt;/iframe&gt;</code></pre>
+  <p class="svc-what">Compact, in plain text — add
+  <code>?size=compact</code> to the widget address:</p>
+  <pre><code>&lt;iframe src="https://sentinelsafeguard.net/widget/kc-weather?size=compact" width="360" height="64" title="KC Cyber Weather — Sentinel Safeguard" loading="lazy"&gt;&lt;/iframe&gt;</code></pre>
+  <p class="svc-what">Full, in plain text — add
+  <code>?size=full</code> (the same complete widget the default
+  address has always shown):</p>
+  <pre><code>&lt;iframe src="https://sentinelsafeguard.net/widget/kc-weather?size=full" width="360" height="320" title="KC Cyber Weather — Sentinel Safeguard" loading="lazy"&gt;&lt;/iframe&gt;</code></pre>
+</section>
+
+<section class="svc rv" id="terms">
+  <p class="svc-kicker">Terms</p>
+  <h2>The terms, plainly</h2>
+  <p class="svc-what"><strong>Free.</strong> There is no charge,
+  no account, and no signup — paste the snippet and it
+  works.</p>
+  <p class="svc-what"><strong>The attribution link stays.</strong>
+  The widget carries one link back to
+  sentinelsafeguard.net — the full KC Cyber Weather page. That
+  link is part of the widget; please leave it in place so your
+  readers can reach the full page and Sentinel gets credited
+  for the readings.</p>
+  <p class="svc-what"><strong>No data collected.</strong> The
+  widget sets no cookies and runs no trackers, and Sentinel
+  collects no data from your site or your visitors through it —
+  embedding the widget tells Sentinel nothing about who viewed
+  your page.</p>
+  <p class="svc-what"><strong>Honest readings.</strong> The
+  widget shows the same levels Sentinel publishes on its own
+  page, computed from the same sources. When a level is out of
+  date the widget says so, in the widget.</p>
+</section>
+{% endblock %}
+{% block scripts %}<script src="/static/js/widget_get.js?v=20261107-1"></script>{% endblock %}

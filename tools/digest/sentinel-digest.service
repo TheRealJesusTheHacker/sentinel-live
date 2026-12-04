@@ -1,0 +1,17 @@
+[Unit]
+Description=Sentinel Weekly Digest — weekly email to KC Scam Alerts subscribers
+After=network.target postfix.service
+Wants=network.target
+
+[Service]
+Type=oneshot
+User=svclive
+Group=svclive
+WorkingDirectory=/opt/sentinel-live
+ExecStart=/usr/bin/python3 /opt/sentinel-live/tools/sentinel_digest.py --send
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/opt/sentinel-live/data
+Environment=PYTHONDONTWRITEBYTECODE=1

@@ -1,0 +1,153 @@
+{% extends "base_es.html" %}
+{% block title %}¿Es una estafa? Revisa un mensaje{% endblock %}
+{% block description %}El verificador de estafas de Sentinel Safeguard: pega un mensaje sospechoso y recibe una lectura en lenguaje sencillo de sus señales de alerta.{% endblock %}
+{% block og_title %}¿Es una estafa? — Sentinel Safeguard{% endblock %}
+{% block og_description %}Pega un mensaje sospechoso y mira sus señales de alerta en lenguaje sencillo. El análisis ocurre en tu navegador — nunca se transmite ni se guarda.{% endblock %}
+{% block content %}
+<section class="pagehead rv">
+  <h1>¿Es una <span class="grn">estafa?</span></h1>
+  <p class="sub">Llegó un mensaje que no se siente bien — un texto
+  sobre una cuenta congelada, un correo sobre un premio, una
+  advertencia que suena a tu banco. Pégalo abajo y esta página lo
+  lee como lo haría una persona cuidadosa: buscando los trucos
+  concretos en los que se apoyan los mensajes de estafa, y
+  mostrándote exactamente dónde aparecen en las palabras que
+  recibiste.</p>
+  <p class="svc-note"><strong>Tu texto nunca sale de esta
+  página.</strong> La revisión ocurre en tu navegador, en tu
+  dispositivo. Lo que pegas nunca se envía a Sentinel, nunca se
+  envía a ningún otro lugar y nunca se guarda — el script del
+  verificador no hace ninguna llamada de red, y recargar esta
+  página lo borra. Si prefieres hablarlo con una persona, para
+  eso está la <a href="/es/contacto">página de contacto</a>.</p>
+  <nav class="svc-jump" aria-label="En esta página">
+    <a href="#checker">Revisar un mensaje</a>
+    <a href="#the-tells">Las señales, explicadas</a>
+    <a href="#what-to-do">Si parece una estafa</a>
+  </nav>
+</section>
+
+<section class="svc rv" id="checker">
+  <p class="svc-kicker">El verificador</p>
+  <h2>Pega el mensaje aquí</h2>
+  <p class="svc-what">Pégalo completo — también la línea del
+  remitente, si la tienes. Las direcciones del remitente y los
+  enlaces son a menudo donde se esconde la señal. Luego pulsa el
+  botón: recibes una lectura en lenguaje sencillo, las señales
+  concretas encontradas, y una copia de tu mensaje con las frases
+  marcadas resaltadas.</p>
+  <div class="contact-panel">
+    <div class="contact-form">
+      <div class="field field-wide"><label for="sk-text">El mensaje sospechoso</label><textarea id="sk-text" rows="9" maxlength="20000" spellcheck="false" placeholder="Pega aquí el texto, correo o mensaje — incluyendo quién dice ser el remitente, si puedes."></textarea></div>
+      <div class="form-foot"><button class="btn-send" type="button" id="sk-check">Revisar este mensaje</button><p class="form-status" id="sk-status" role="status" aria-live="polite"></p></div>
+      <noscript><p class="form-status">Este verificador necesita JavaScript — el análisis ocurre en tu navegador y sin él no hay nada con qué ejecutarlo. Las señales de abajo son la misma lista que usa el verificador, así que puedes contrastar el mensaje tú mismo. O escribe a sentinel@sentinelsafeguard.net o llama al 816-533-8418 y léelo a una persona.</p></noscript>
+    </div>
+    <div class="scam-results" id="sk-results" hidden>
+      <h3 class="scam-band" id="sk-band" tabindex="-1">Resultado de la revisión</h3>
+      <p id="sk-count"></p>
+      <div id="sk-tells-wrap">
+        <h3>Lo que se marcó, y por qué importa</h3>
+        <ul class="assess-list" id="sk-tells"></ul>
+      </div>
+      <div id="sk-copy-wrap">
+        <h3>Tu mensaje, con las frases marcadas señaladas</h3>
+        <div class="scam-copy" id="sk-copy"></div>
+      </div>
+      <p class="svc-note"><strong>Lee esta parte con cuidado:</strong>
+      ningún verificador — este incluido — puede declarar un
+      mensaje seguro. Esta página solo puede detectar las señales
+      que conoce. Un mensaje sin nada marcado puede ser igualmente
+      una estafa con mejores modales, y un mensaje marcado puede
+      ser, de vez en cuando, uno real pero torpe. Cuando haya
+      dinero o cuentas de por medio, verifica por un canal que ya
+      confíes: el número de tu tarjeta del banco, la app que ya
+      usas — nunca un número o enlace del propio mensaje.</p>
+      <p>La explicación completa de la estafa clásica detrás de
+      muchos de estos mensajes está en la biblioteca:
+      <a class="btn-link" href="/es/biblioteca/tech-support-scams">Cómo reconocer las estafas de soporte técnico &rarr;</a></p>
+      <p>¿Prefieres que una persona lo revise contigo?
+      <a class="btn-link" href="/es/reservar">Reserva una cita &rarr;</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="svc rv" id="the-tells">
+  <p class="svc-kicker">Lo que busca el verificador</p>
+  <h2>Las señales, explicadas</h2>
+  <p class="svc-what">Las estafas cambian de disfraz; los trucos
+  se repiten. Estas son las que el verificador lee — las mismas
+  que vale la pena aprender a ojo, porque el próximo mensaje
+  puede llegar cuando esta página no esté abierta.</p>
+  <ul class="assess-list">
+    <li><strong>Presión de urgencia.</strong> «Actúe ahora»,
+    «dentro de 24 horas», «aviso final». El pánico es el
+    producto: un mensaje que no te deja detenerte a pensar te
+    está pidiendo que no pienses.</li>
+    <li><strong>Pago con tarjeta de regalo, cripto o
+    transferencia.</strong> Los bancos, las agencias y las
+    empresas reales no cobran en tarjetas de regalo,
+    criptomonedas ni transferencias de desconocidos. Esa
+    petición, por sí sola, es casi una prueba.</li>
+    <li><strong>Direcciones de remitente imitadoras.</strong> Un
+    dominio casi igual al real — una letra cambiada, un nombre
+    de marca con palabras extra alrededor, como un subdominio
+    «security» o «verify». Lee las direcciones letra por
+    letra.</li>
+    <li><strong>Demasiado bueno para ser verdad.</strong>
+    Premios en sorteos donde no participaste, reembolsos que no
+    te debían, herencias de desconocidos. Si se siente como un
+    golpe de suerte, es un anzuelo.</li>
+    <li><strong>La autoridad como presión.</strong> El IRS, el
+    sheriff, el «departamento de fraude» de tu banco, el
+    «equipo de soporte» de una marca grande — nombrados para
+    que obedezcas antes de comprobar. Las autoridades reales no
+    amenazan con arrestarte por mensaje de texto.</li>
+    <li><strong>Enlaces y adjuntos inesperados.</strong> Un
+    enlace que no pediste, una «factura» o «documento» adjunto
+    a un mensaje que no esperabas. El enlace es la trampilla;
+    el mensaje es solo la pintura.</li>
+    <li><strong>Exigencias de secreto.</strong> «No le digas a
+    nadie», «que quede entre nosotros», «no cuelgues». Un
+    asunto legítimo sobrevive a un segundo par de ojos — una
+    estafa necesita que nunca los tenga.</li>
+    <li><strong>Acceso remoto a tu computadora.</strong> Te
+    piden instalar AnyDesk, TeamViewer u otra herramienta para
+    «conectarse y arreglarlo». Entregar el control de tu
+    computadora a un desconocido es la carga completa de la
+    estafa de soporte técnico; todo lo anterior es
+    decoración.</li>
+  </ul>
+</section>
+
+<section class="svc rv" id="what-to-do">
+  <p class="svc-kicker">Si la lectura es mala</p>
+  <h2>Qué hacer ahora</h2>
+  <ul class="assess-list">
+    <li><strong>No hagas clic, no respondas, no llames a su
+    número, no pagues.</strong> Cada una de esas cosas es el
+    siguiente paso del estafador, ya preparado. No hacer nada
+    es una jugada completa y válida.</li>
+    <li><strong>Verifica por un canal que ya confíes.</strong>
+    Si el mensaje dice ser tu banco, llama al número de tu
+    tarjeta. Si dice ser un familiar, llama al número que ya
+    tienes de esa persona y pregunta.</li>
+    <li><strong>Si ya pagaste o compartiste algo,</strong>
+    actúa hoy: llama a tu banco por el pago, cambia las
+    contraseñas implicadas desde un dispositivo limpio y
+    activa la autenticación multifactor. La rapidez importa
+    más que la vergüenza — para eso exactamente es la
+    <a href="/es/servicios">respuesta a incidentes</a>.</li>
+    <li><strong>¿Algo activamente mal</strong> — dinero que
+    falta, una cuenta a la que no puedes entrar? La
+    <a href="/report-issue">página de reporte</a> está abierta
+    a toda hora y llega directamente a Sentinel.</li>
+  </ul>
+  <p class="svc-what">La explicación larga, en la biblioteca:
+  <a href="/es/biblioteca/tech-support-scams">Cómo reconocer las estafas de soporte técnico</a>.
+  Y cuando quieras hablarlo con una persona:
+  <a href="/es/reservar">reserva una cita</a>.</p>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="/static/js/scam-check.js?v=20261109-1"></script>
+{% endblock %}

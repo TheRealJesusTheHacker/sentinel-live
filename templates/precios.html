@@ -1,0 +1,134 @@
+{% extends "base_es.html" %}
+{% block title %}Precios de servicios — Kansas City{% endblock %}
+{% block description %}{% if prices_has_figures %}Precios iniciales publicados de los servicios de ciberseguridad y TI de Sentinel Safeguard en Kansas City — cada cifra publicada en un solo lugar.{% else %}Precios iniciales publicados de los servicios de ciberseguridad y TI de Sentinel Safeguard en Kansas City — hoy todo se cotiza tras evaluación.{% endif %}{% endblock %}
+{% block og_title %}Precios iniciales publicados — Sentinel Safeguard{% endblock %}
+{% block og_description %}{% if prices_has_figures %}Cada precio inicial que publica Sentinel Safeguard, reunido en un solo lugar; un servicio sin cifra publicada aparece como «tras evaluación».{% else %}Cada precio inicial que publica Sentinel, reunido en un solo lugar. Ninguna cifra se inventa: sin cifra publicada, aparece «tras evaluación».{% endif %}{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="/static/round4.css?v=20261103-2">
+<link rel="stylesheet" href="/static/growth.css?v=20261107-2">
+{% endblock %}
+{% block content %}
+<section class="pagehead rv">
+  <h1>Precios iniciales <span class="grn">publicados</span></h1>
+  <p class="sub">{% if prices_has_figures %}Cada precio inicial
+  que publica Sentinel, reunido en un solo lugar. Las cifras de
+  abajo son precios iniciales publicados por Sentinel
+  Safeguard: esta página no crea ninguno. Un servicio sin
+  precio inicial publicado aparece como se declara en todo el
+  sitio: tras evaluación.{% else %}Cada precio inicial que
+  publica Sentinel, reunido en un solo lugar. Esta página reúne
+  únicamente cifras que ya aparecen en otra parte de este
+  sitio, en la página propia del servicio: no crea ninguna.
+  Hoy, Sentinel no publica ningún precio inicial para ningún
+  servicio, así que cada servicio de abajo aparece como se
+  declara en todo el sitio: tras evaluación.{% endif %}</p>
+</section>
+
+<section class="svc rv" id="the-table">
+  <p class="svc-kicker">Servicio por servicio</p>
+  <h2>Precios iniciales, tal como están publicados</h2>
+  <div class="tablewrap">
+  <table class="prices-table">
+    <thead>
+      <tr><th scope="col">Servicio</th>
+      <th scope="col">Precio inicial publicado</th></tr>
+    </thead>
+    <tbody>
+      {% for name, path, figure in prices_services %}
+      <tr class="price-row">
+        <td><a href="{{ path }}">{{ name }}</a></td>
+        <td class="prices-figure">{% if figure %}{{ figure }}{% else %}Tras evaluación{% endif %}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  <p class="svc-what">{% if prices_has_figures %}Las cifras de
+  arriba son precios iniciales publicados por Sentinel
+  Safeguard. Un servicio indicado como «tras evaluación» no
+  tiene precio inicial publicado: para esa fila, «tras
+  evaluación» es la entrada completa y honesta, no un marcador
+  en lugar de un número que esta página decidió no
+  inventar.{% else %}Si en el futuro se publica un precio
+  inicial en la página propia de un servicio, aparecerá aquí
+  exactamente como se publicó allí. Hasta entonces, «tras
+  evaluación» es la entrada completa y honesta para cada fila:
+  no un marcador en lugar de un número que esta página decidió
+  no inventar.{% endif %}</p>
+</section>
+
+<section class="svc rv" id="estimator">
+  <p class="svc-kicker">Estimador rápido</p>
+  <h2>Una estimación rápida, desde los precios publicados</h2>
+  {% if estimator_items %}
+  <p class="svc-what">Elige un servicio y una cantidad y este
+  estimador hace las cuentas con <strong>los mismos precios
+  iniciales publicados de la tabla de arriba</strong>: el
+  extremo bajo del rango es el precio inicial publicado por tu
+  cantidad, y el extremo alto añade un margen de planificación
+  del 50% por lo desconocido que una evaluación puede
+  encontrar. Es un rango de planificación, no una cotización:
+  la cotización final viene tras una evaluación gratuita, por
+  escrito, antes de que empiece cualquier trabajo.</p>
+  <div class="est-panel">
+    <div class="field field-wide"><label for="est-service">Servicio</label>
+    <select id="est-service">{% for it in estimator_items %}<option value="{{ loop.index0 }}" data-rate="{{ it.rateCents }}" data-unit="{{ it.unit }}" data-slug="{{ it.slug }}"{% if est_restore and est_restore.slug == it.slug %} selected{% endif %}>{{ it.name }} — {{ it.figure }}</option>{% endfor %}</select></div>
+    <div class="field" id="est-qty-wrap"><label for="est-qty" id="est-qty-label">Cantidad</label><input id="est-qty" type="number" min="1" max="999" step="1" value="{% if est_restore %}{{ est_restore.qty }}{% else %}1{% endif %}" inputmode="numeric"></div>
+    <p class="est-out" id="est-out" role="status" aria-live="polite"></p>
+    {% if est_restore %}<p class="svc-note" id="est-restored">Restaurado desde un enlace de estimación compartido: la elección de arriba viajaba en el enlace, y las cifras se recalculan aquí desde los precios publicados, nunca se toman del enlace.</p>{% endif %}
+    <p><a class="btn-link" id="est-book-link" href="/es/reservar">Reservar la evaluación gratuita &rarr;</a></p>
+    <p><button type="button" class="btn-link" id="est-share-btn">Copiar el enlace de mi estimación</button>
+    <span class="svc-note" id="est-share-status" role="status" aria-live="polite"></span></p>
+    <p class="svc-note" id="est-share-fallback" hidden><label for="est-share-url">Tu enlace de estimación — cópialo para compartir esta estimación:</label><br>
+    <input id="est-share-url" type="text" readonly size="52"></p>
+    <p class="svc-note">El enlace lleva solo el servicio y la cantidad en su dirección: no se guarda nada en ningún sitio, y al abrirlo se reconstruye esta misma estimación desde los precios publicados.</p>
+  </div>
+  {% else %}
+  <p class="svc-what">Todavía no hay precios iniciales
+  publicados, así que no hay nada honesto desde lo que
+  estimar: cada servicio de arriba se cotiza tras evaluación.
+  Reserva la evaluación gratuita y de ahí sale la cotización
+  por escrito.</p>
+  <p><a class="btn-link" href="/es/reservar">Reservar la evaluación gratuita &rarr;</a></p>
+  {% endif %}
+  <noscript><p class="svc-what">El estimador necesita JavaScript; la lista completa de precios publicados de arriba funciona sin él.</p></noscript>
+</section>
+
+<section class="svc rv" id="how-pricing-works">
+  <p class="svc-kicker">Cómo funcionan los precios</p>
+  <h2>Estimaciones, y luego una cotización por escrito</h2>
+  <p class="svc-what">No hay un precio fijo honesto para este
+  trabajo, porque el costo depende del alcance (qué se examina
+  o se construye), del tamaño (cuántos sistemas, personas y
+  lugares) y de los sistemas en cuestión (qué son y en qué
+  estado están). Eso se sabe después de la primera conversación
+  y de revisar tu entorno. Cualquier cifra mencionada al
+  principio es solo una estimación; el precio se confirma tras
+  la evaluación y se pone por escrito, dentro del alcance,
+  antes de que empiece el trabajo. Nada empieza con una
+  estimación verbal, y nada fuera del alcance escrito se
+  factura. Es la misma postura declarada en la página de
+  <a href="/faq">preguntas frecuentes</a> y en cada página de
+  servicio.</p>
+  <p><a class="btn-link" href="/es/reservar">Reservar una cita &rarr;</a>
+  &nbsp;&nbsp;
+  <a class="btn-link" href="/es/servicios">Ver los servicios &rarr;</a></p>
+</section>
+<section class="svc rv" id="founding-clients">
+  <p class="svc-kicker">Clientes fundadores</p>
+  <h2>La evaluación inicial, gratuita</h2>
+  <p class="svc-what">Sentinel Safeguard es una empresa nueva
+  de Kansas City. Un grupo fundador limitado de negocios de
+  Kansas City recibe la evaluación inicial sin costo: la
+  primera conversación y la primera revisión estructurada de
+  tu entorno, con los hallazgos en lenguaje sencillo y en
+  orden de prioridad. «Fundador» significa primero: Sentinel
+  aún no ha aceptado trabajo pagado de clientes, y esta página
+  no pretende lo contrario — no hay recomendaciones, logotipos
+  ni historias de trabajo que no ha ocurrido.</p>
+  <p><a class="btn-link" href="/es/reservar">Reservar la evaluación gratuita &rarr;</a></p>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="/static/js/estimator.js?v=20261109-1"></script>
+{% endblock %}

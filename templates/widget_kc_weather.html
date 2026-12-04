@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="refresh" content="900">
+<title>KC Cyber Weather — Sentinel Safeguard</title>
+<style>
+  body{background:#060806;color:#fff;font-family:system-ui,sans-serif;margin:0;padding:14px;font-size:14px;line-height:1.45}
+  h1{font-size:16px;margin:0 0 8px;color:#fff}
+  h1 .grn{color:#00e676}
+  .lvl{color:#00e676;font-weight:700}
+  p{margin:6px 0}
+  .muted{color:#d7e0d8;font-size:12px}
+  a{color:#00e676}
+  .alert{border:1px solid #00a455;padding:8px 10px;margin:10px 0}
+  .alert h2{font-size:14px;margin:0 0 4px}
+</style>
+</head>
+<body>
+<h1>KC <span class="grn">Cyber Weather</span></h1>
+{% if cyber_defcon or geo_defcon %}
+  {% if cyber_defcon %}<p>Cyber DEFCON: <span class="lvl">{{ cyber_defcon.defcon }} &mdash; {{ cyber_defcon.name }}</span></p>{% endif %}
+  {% if geo_defcon %}<p>Geopolitical DEFCON (estimate): <span class="lvl">{{ geo_defcon.defcon }} &mdash; {{ geo_defcon.name }}</span></p>{% endif %}
+{% else %}
+<p>Current DEFCON levels are being computed — the first readings land once the feeds have reported in.</p>
+{% endif %}
+{% if kc_alert %}
+<div class="alert">
+  <h2>Latest Kansas City scam alert</h2>
+  <p>{{ kc_alert.title }}</p>
+  <p class="muted"><time datetime="{{ kc_alert.date }}">{{ kc_alert.date_long }}</time></p>
+  <p>{{ kc_alert.summary }}</p>
+</div>
+{% else %}
+<p>No Kansas City scam alerts posted yet — nothing new has been flagged for the Kansas City metro.</p>
+{% endif %}
+{% if cyber_defcon %}<p class="muted">Level computed <time datetime="{{ cyber_defcon.computed_at }}">{{ cyber_defcon.computed_at|ct_time }}</time>{% if cyber_defcon_stale %} &mdash; treat as out of date{% endif %}{% if geo_defcon %} &middot; Geopolitical level computed <time datetime="{{ geo_defcon.computed_at }}">{{ geo_defcon.computed_at|ct_time }}</time>{% if geo_defcon_stale %} &mdash; treat as out of date{% endif %}{% endif %} &middot; <a href="https://sentinelsafeguard.net/kc-cyber-weather" target="_blank" rel="noopener">Full KC Cyber Weather at Sentinel Safeguard</a></p>{% elif geo_defcon %}<p class="muted">Level computed <time datetime="{{ geo_defcon.computed_at }}">{{ geo_defcon.computed_at|ct_time }}</time>{% if geo_defcon_stale %} &mdash; treat as out of date{% endif %} &middot; <a href="https://sentinelsafeguard.net/kc-cyber-weather" target="_blank" rel="noopener">Full KC Cyber Weather at Sentinel Safeguard</a></p>{% else %}<p class="muted">Checked <time datetime="{{ checked_at }}">{{ checked_at|ct_time }}</time> &middot; <a href="https://sentinelsafeguard.net/kc-cyber-weather" target="_blank" rel="noopener">Full KC Cyber Weather at Sentinel Safeguard</a></p>{% endif %}
+</body>
+</html>

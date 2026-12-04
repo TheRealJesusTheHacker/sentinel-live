@@ -1,0 +1,85 @@
+{% extends "base_es.html" %}
+{% block title %}Cámaras geopolíticas{% endblock %}
+{% block description %}Cámaras públicas en vivo de puntos calientes geopolíticos, puertos y estrechos estratégicos y lugares emblemáticos — con la hora local de cada cámara.{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="/static/geocams.css?v=20261106-3">
+{% endblock %}
+{% block content %}
+<section class="pagehead rv">
+  <h1>Cámaras <span class="grn">geopolíticas</span></h1>
+  <p class="sub">Cámaras públicas en vivo de puntos calientes, puntos estratégicos y lugares
+  emblemáticos de todo el mundo. Cada transmisión es una cámara pública mostrada con el
+  reproductor propio de su proveedor — aquí no se retransmite ni se aloja ninguna señal.
+  Haz clic en una cámara para verla en el visor; el reloj de cada tarjeta es la hora local
+  de esa cámara.</p>
+  <p class="dim" id="gc-count">{{ cams|length }} cámaras &middot; reproducción con un clic — ninguna señal se carga hasta que la abres</p>
+</section>
+
+<section class="gc-viewer rv" id="gc-viewer" aria-label="Visor de cámara destacada">
+  <div class="gc-stage" id="gc-stage">
+    <div class="gc-stage-empty" id="gc-stage-empty">
+      <p class="gc-stage-title">Elige una cámara abajo para verla aquí.</p>
+      <p class="dim">El visor carga una sola transmisión a la vez — tu ancho de banda, tu elección.</p>
+    </div>
+  </div>
+  <div class="gc-viewer-meta" id="gc-viewer-meta" hidden>
+    <div class="gc-viewer-id">
+      <h2 id="gc-v-name"></h2>
+      <p class="gc-v-loc"><span id="gc-v-loc"></span> &middot; hora local <strong class="gc-clock" id="gc-v-clock">--:--:--</strong></p>
+    </div>
+    <p class="gc-v-src">Fuente: <span id="gc-v-provider"></span> &middot; <a id="gc-v-watch" href="#" target="_blank" rel="noopener">Ver en la fuente</a></p>
+    <button type="button" class="gc-close" id="gc-close">Cerrar el visor</button>
+  </div>
+  <p class="gc-offline" id="gc-offline" role="alert" hidden>Esta transmisión no responde en este momento. Las cámaras en vivo se desconectan y las señales rotan — prueba otra cámara o abre esta en su fuente, arriba.</p>
+</section>
+
+<nav class="gc-filters rv" aria-label="Categorías de cámaras" id="gc-filters">
+  <span class="gc-pill-ind" id="gc-pill-ind" aria-hidden="true"></span>
+  <button type="button" class="gc-pill is-active" data-filter="all" aria-pressed="true">Todas las cámaras</button>
+  {% for key, label, label_es in cats %}<button type="button" class="gc-pill" data-filter="{{ key }}" aria-pressed="false">{{ label_es }}</button>
+  {% endfor %}
+</nav>
+
+<div class="gc-grid stagger-list" id="gc-grid">
+  {% for cam in cams %}
+  <article class="gc-card rv" data-cat="{{ cam.cat }}" data-cam-id="{{ cam.id }}"
+           data-name="{{ cam.name_es }}" data-loc="{{ cam.loc_es }}"
+           data-provider="{{ cam.provider }}" data-watch="{{ cam.watch | e }}"
+           data-embed="{{ cam.embed }}" data-tz="{{ cam.tz }}">
+    <button type="button" class="gc-open" data-open="{{ cam.id }}" aria-label="Ver {{ cam.name_es }} — {{ cam.loc_es }}">
+      <span class="gc-thumb">
+        {% if cam.poster %}<img src="{{ cam.poster }}" alt="{{ cam.name_es }} — {{ cam.loc_es }}" loading="lazy" width="480" height="360">{% else %}<span class="gc-thumb-fallback" aria-hidden="true">{{ cam.loc_es }}</span>{% endif %}
+        <span class="gc-live"><i class="gc-dot" aria-hidden="true"></i>En vivo</span>
+        <span class="gc-play" aria-hidden="true">&#9654;</span>
+      </span>
+      <span class="gc-body">
+        <span class="gc-name">{{ cam.name_es }}</span>
+        <span class="gc-loc">{{ cam.loc_es }}</span>
+        <span class="gc-meta">
+          <span class="gc-tag">{% for key, label, label_es in cats %}{% if key == cam.cat %}{{ label_es }}{% endif %}{% endfor %}</span>
+          <span class="gc-clock" data-clock="{{ cam.id }}">--:--</span>
+        </span>
+      </span>
+    </button>
+    <p class="gc-credit"><span class="gc-credit-src" title="{{ cam.provider }}">Fuente: {{ cam.provider }}</span><span class="gc-credit-sep" aria-hidden="true">&middot;</span><a href="{{ cam.watch | e }}" target="_blank" rel="noopener">Ver en la fuente</a></p>
+    {% if cam.poster_designed %}<p class="gc-poster-note">Póster diseñado — este proveedor no ofrece imagen fija.</p>
+    {% endif %}
+    <p class="gc-card-offline" role="alert" hidden>Transmisión no disponible ahora — <a href="{{ cam.watch | e }}" target="_blank" rel="noopener">inténtala en la fuente</a>.</p>
+  </article>
+  {% endfor %}
+</div>
+<p class="gc-empty dim" id="gc-empty" hidden>Ahora mismo no hay cámaras en esta categoría.</p>
+
+<section class="rv gc-about">
+  <h2>Sobre estas transmisiones</h2>
+  <p>Son cámaras públicas establecidas — miradores urbanos, puertos, lugares emblemáticos —
+  mostradas con los reproductores integrados de sus propios proveedores, con la fuente
+  indicada en cada tarjeta. Sentinel Safeguard no opera, no graba ni aloja ninguna de ellas,
+  y una transmisión puede desconectarse o rotar sin aviso; cuando una deja de responder, su
+  tarjeta lo dice con claridad en lugar de mostrar un recuadro roto. Solo puntos de vista
+  públicos — nunca vistas de propiedad privada.</p>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="/static/js/geocams.js?v=20261106-1"></script>
+{% endblock %}

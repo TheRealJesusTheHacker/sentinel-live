@@ -1,0 +1,38 @@
+{% extends "base_es.html" %}
+{% block title %}Tarjeta de recomendación{% endblock %}
+{% block description %}La tarjeta de recomendación de Sentinel Safeguard: una tarjeta limpia para imprimir y entregar a otro negocio del área metropolitana de Kansas City.{% endblock %}
+{% block content %}
+<section class="pagehead rv">
+  <h1>Tarjeta de <span class="grn">recomendación</span></h1>
+  <p class="sub">Entrégala a un negocio que necesita ayuda.
+  Imprime esta página, o usa el
+  <a href="/static/downloads/referral-card-es.pdf">PDF de la
+  tarjeta</a> ya listo. Escribe tu nombre en la línea para que
+  Sentinel sepa quién los envió: ese nombre es la atribución de
+  la recomendación, y es todo lo que la tarjeta lleva. ¿Prefieres
+  un enlace? Comparte <strong>sentinelsafeguard.net/refer</strong>
+  con tu nombre añadido como <strong>?ref=TuNombre</strong>.</p>
+</section>
+
+<section class="svc rv" id="card">
+  <div class="contact-panel">
+    <p><img src="/assets/sentinel-safeguard-logo.jpg" alt="Sentinel Safeguard LLC" width="120"></p>
+    <h2>SENTINEL SAFEGUARD LLC</h2>
+    <p class="svc-what">Ayuda de ciberseguridad, TI y seguridad
+    para negocios y hogares del área metropolitana de Kansas
+    City — recomendada por alguien que confía en el trabajo.</p>
+    <p class="svc-what"><strong>Recomienda un negocio:</strong>
+    sentinelsafeguard.net/refer</p>
+    <p class="svc-what">Recomendado por:
+    ______________________________________</p>
+    <p class="svc-what">Kansas City, Missouri &middot;
+    (816) 533-8418 &middot; sentinel@sentinelsafeguard.net
+    &middot; sentinelsafeguard.net &middot; Solo con cita previa</p>
+  </div>
+  <p class="svc-what">Esta tarjeta pide una recomendación con
+  honestidad: no promete ningún descuento ni ningún precio. El
+  estatus Friends y Family lo asigna solo Skyler Henderson, el
+  dueño de Sentinel, personalmente, por cada registro de
+  cliente — una recomendación nunca lo asigna.</p>
+</section>
+{% endblock %}

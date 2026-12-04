@@ -1,0 +1,143 @@
+<section class="svc rv hub-section" id="uptime">
+<section class="pagehead rv">
+  <h2>Uptime history — <span class="grn">day by day, from the check log</span></h2>
+  <p class="sub">This page is the history behind the
+  <a href="/book#availability">availability page</a>: the same monitor
+  checks each service below about every five minutes, and this
+  page adds those checks up day by day. Nothing is estimated or
+  filled in for days the checks were not running.</p>
+</section>
+
+{% if not uptime.available %}
+<section class="svc rv">
+  <p class="svc-note"><strong>No history yet.</strong> The
+  monitor's log does not have entries yet, so this page has
+  nothing honest to show. History begins the day the checks do,
+  and this page grows as the records accumulate toward 90
+  days.</p>
+</section>
+{% else %}
+<section class="svc rv">
+  <p class="svc-kicker">History since {{ uptime.since_long }}</p>
+  <h2>The record so far</h2>
+  <p class="svc-what">History since {{ uptime.since_long }} — this
+  page grows as records accumulate toward 90 days; it never shows
+  a day the checks did not cover. Last check:
+  {{ uptime.last_long }} (America/Chicago).
+  {% if uptime.stale %}<strong>That is longer ago than the checks
+  should take</strong> — treat the latest day as the last known,
+  not the current, until a newer check lands.{% endif %}
+  A day's percentage is that service's share of check cycles that
+  came back fully answering that day. An incident is one stretch
+  of checks that did not fully answer, counted once however long
+  it ran.</p>
+  <div class="tablewrap">
+  <table class="status-table">
+    <thead><tr><th scope="col">Service</th><th scope="col">Uptime over this record</th><th scope="col">Checks</th><th scope="col">Incidents</th></tr></thead>
+    <tbody>
+    {% for row in uptime.totals %}
+      <tr>
+        <td>{{ row.label }}</td>
+        <td>{% if row.pct is not none %}<span data-roll="{{ row.pct }}">{{ row.pct }}%</span>{% else %}—{% endif %}</td>
+        <td>{{ row.checks }}</td>
+        <td>{{ row.incidents }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% if uptime.chart %}
+  <h3>Daily availability against the 99.9% target</h3>
+  <p class="svc-what">Each day&rsquo;s availability across all
+  services above, pooled from the same check log. The dashed white
+  line is the stated target: <strong>99.9%</strong>. The chart&rsquo;s
+  scale runs from 90% to 100% so movement near the top stays
+  readable — it does not start at zero, and it says so here rather
+  than flattering the line.</p>
+  <svg class="slo-chart" viewBox="0 0 620 130" role="img" aria-label="Daily availability history chart with the 99.9 percent target line">
+    <line class="slo-target-line" x1="30" y1="{{ uptime.chart.target_y }}" x2="590" y2="{{ uptime.chart.target_y }}"></line>
+    <text x="592" y="{{ uptime.chart.target_y }}" dy="4">99.9%</text>
+    <polyline class="slo-line" points="{{ uptime.chart.points }}"></polyline>
+  </svg>
+  {% endif %}
+</section>
+
+<section class="svc rv">
+  <p class="svc-kicker">By day</p>
+  <h2>Each day, as recorded</h2>
+  <div class="tablewrap">
+  <table class="status-table">
+    <thead><tr><th scope="col">Day</th>{% for row in uptime.totals %}<th scope="col">{{ row.label }}</th>{% endfor %}<th scope="col">Incidents</th></tr></thead>
+    <tbody>
+    {% for day in uptime.days %}
+      <tr>
+        <td>{{ day.date_long }}</td>
+        {% for cell in day.cells %}<td>{% if cell.pct is not none %}{{ cell.pct }}%{% else %}—{% endif %}</td>{% endfor %}
+        <td>{{ day.incidents }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  <p class="dim">A dash means the monitor recorded no check for
+  that service that day — the day is shown as it is, not smoothed
+  over. Days are America/Chicago days.</p>
+  <p><a class="btn-link" href="/book#availability">See current availability &rarr;</a>
+  &nbsp;&nbsp;
+  <a class="btn-link" href="/trust">Visit the Trust Center &rarr;</a></p>
+</section>
+{% endif %}
+
+{% if watchdog %}
+{% if watchdog.slo %}
+<section class="svc rv">
+  <p class="svc-kicker">Our service-level objective</p>
+  <h2>Availability, measured against a stated target</h2>
+  <div class="slo-headline">
+    <span class="slo-big"><span data-roll="{{ watchdog.slo.headline_pct }}">{{ watchdog.slo.headline_pct }}%</span></span>
+    <p class="slo-target-note svc-what">{{ watchdog.slo.headline_label }}
+    availability over the {{ watchdog.slo.window | lower }}, from the
+    independent off-box checks below. Sentinel&rsquo;s stated target
+    is <strong>99.9%</strong> — the industry-standard objective,
+    adopted here because the recorded windows sit at or near it and
+    because a target the record cannot speak to would be a slogan,
+    not a promise. {% if watchdog.slo.headline_met %}<span class="slo-met">On target for this window.</span>{% else %}<span class="slo-missed">Below target for this window — the record below shows exactly where.</span>{% endif %}
+    Every surface&rsquo;s own figure is in the table below; the
+    headline is never an average that could hide a weak surface.</p>
+  </div>
+</section>
+{% endif %}
+<section class="svc rv">
+  <p class="svc-kicker">Independent off-box checks — since {{ watchdog.history_since_long }}</p>
+  <h2>Checked from outside, by a separate machine</h2>
+  <p class="svc-what">A second checker runs on a different machine,
+  off this server entirely, and probes each public surface from the
+  outside about every ten minutes — including the case where the
+  server itself cannot report anything. Its record began
+  {{ watchdog.history_since_long }} and grows toward 90 days;
+  nothing before that date is claimed or filled in. Summary
+  updated {{ watchdog.generated_long }} (America/Chicago).
+  {% if watchdog.stale %}<strong>That update is older than the
+  checks should allow</strong> — treat the states below as the last
+  known, not the current, until a newer summary lands.{% endif %}
+  A window&rsquo;s percentage is that surface&rsquo;s share of
+  outside checks that answered as expected inside the window; where
+  a window is wider than the record, the span actually covered is
+  stated under the figure.</p>
+  <div class="tablewrap">
+  <table class="status-table">
+    <thead><tr><th scope="col">Service</th><th scope="col">Now</th>{% for w in watchdog.windows %}<th scope="col">{{ w }}</th>{% endfor %}</tr></thead>
+    <tbody>
+    {% for row in watchdog.rows %}
+      <tr>
+        <td>{{ row.label }}</td>
+        <td>{{ row.state }} since {{ row.since_long }}</td>
+        {% for win in row.windows %}<td>{% if win.pct is not none %}<span data-roll="{{ win.pct }}">{{ win.pct }}%</span><br><span class="dim">{{ win.checks }} checks · {{ win.span_label }}</span>{% if loop.index == 3 and row.slo_met is not none %}<br>{% if row.slo_met %}<span class="slo-met">meets the 99.9% target</span>{% else %}<span class="slo-missed">below the 99.9% target</span>{% endif %}{% endif %}{% else %}—<br><span class="dim">no checks yet</span>{% endif %}</td>{% endfor %}
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</section>
+{% endif %}
+</section>

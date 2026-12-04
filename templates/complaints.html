@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}Complaints{% endblock %}
+{% block description %}File a complaint with Sentinel Safeguard — if a service fell short, say so here. Every complaint is read by a person and answered. Kansas City, Missouri.{% endblock %}
+{% block content %}
+<section class="pagehead rv">
+  <h1>Complaints — <span class="grn">tell us where we fell short</span></h1>
+  <p class="sub">If a Sentinel service fell short of what you were
+  promised, this page is where you say so. Every complaint is read
+  by a person and answered at the email you give — and complaints
+  are how the service gets better, so a plain, honest account of
+  what happened is the most useful thing you can send.</p>
+  <nav class="svc-jump" aria-label="On this page">
+    <a href="#complaint-form">File a Complaint</a>
+    <a href="#direct">Call or Email Instead</a>
+    <a href="#what-happens">What Happens Next</a>
+  </nav>
+</section>
+
+<section class="svc rv" id="complaint-form">
+  <p class="svc-kicker">The form</p>
+  <h2>File a complaint</h2>
+  <p class="svc-what">Say what happened, when it happened, and what
+  would put it right. Nothing here needs to be formal — your own
+  words are fine.</p>
+  <div class="contact-panel">
+    <form class="contact-form" id="cmp-form">
+      <div class="field"><label for="cmp-name">Your full name</label><input id="cmp-name" name="name" type="text" autocomplete="name" required maxlength="120"></div>
+      <div class="field"><label for="cmp-email">Email</label><input id="cmp-email" name="email" type="email" autocomplete="email" required maxlength="160"></div>
+      <div class="field"><label for="cmp-phone">Phone <span class="optional">(optional)</span></label><input id="cmp-phone" name="phone" type="tel" autocomplete="tel" maxlength="40"></div>
+      <div class="field"><label for="cmp-topic">What is the complaint about?</label><select id="cmp-topic" name="topic" required><option value="">Choose one…</option><option>Service quality</option><option>Scheduling</option><option>Communication</option><option>Billing</option><option>Technician conduct</option><option>Other</option></select></div>
+      <div class="field"><label for="cmp-service-date">Date of service <span class="optional">(optional)</span></label><input id="cmp-service-date" name="service_date" type="date"></div>
+      <div class="field field-wide"><label for="cmp-details">What happened?</label><textarea id="cmp-details" name="details" rows="6" required maxlength="5000" placeholder="What was done, what fell short, and anything else Sentinel should know."></textarea></div>
+      <div class="field field-wide"><label for="cmp-resolution">What resolution would you like? <span class="optional">(optional)</span></label><textarea id="cmp-resolution" name="resolution" rows="3" maxlength="2000" placeholder="A correction, a revisit, a refund discussion — say what would put it right."></textarea></div>
+      <div class="field field-wide consent-field"><label for="cmp-consent"><input id="cmp-consent" name="consent" type="checkbox" required> I agree that Sentinel Safeguard may contact me about this complaint at the email or phone I gave.</label></div>
+      <div class="field field-wide trap-field" aria-hidden="true" style="display:none"><label for="cmp-website">Leave this field empty</label><input id="cmp-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+      {% if turnstile_enabled %}<div class="field field-wide"><div class="cf-turnstile" data-theme="dark" data-size="flexible" data-sitekey="0x4AAAAAAFuAUo_GmKdNKvjF"></div></div>{% endif %}
+      <div class="form-foot"><button class="btn-send" type="submit" id="cmp-submit">File complaint</button><p class="form-status" id="cmp-status" role="status" aria-live="polite"></p></div>
+      <noscript><p class="form-status">This form needs JavaScript — email sentinel@sentinelsafeguard.net or call 816-533-8418 instead.</p></noscript>
+    </form>
+    <div id="cmp-done" hidden>
+      <h3>Thank you — your complaint is in.</h3>
+      <p>Your reference is <strong id="cmp-ref"></strong>. A person
+      will read it, and Sentinel will reply at the email you gave.
+      If anything about what happened changes, or you remember a
+      detail that matters, reply to that email thread when it
+      arrives — or write to
+      <a href="mailto:sentinel@sentinelsafeguard.net">sentinel@sentinelsafeguard.net</a>
+      and mention your reference.</p>
+    </div>
+  </div>
+</section>
+
+<section class="svc rv" id="direct">
+  <p class="svc-kicker">Direct</p>
+  <h2>Call or email instead</h2>
+  <p class="svc-what">The form is not the only door. You can raise a
+  complaint directly:</p>
+  <p class="svc-note">Sentinel Safeguard LLC &middot; Kansas City, Missouri &middot;
+  <a href="tel:+18165338418">(816) 533-8418</a> &middot;
+  <a href="mailto:sentinel@sentinelsafeguard.net">sentinel@sentinelsafeguard.net</a>
+  &middot; <strong>By appointment only</strong>.</p>
+</section>
+
+<section class="svc rv" id="what-happens">
+  <p class="svc-kicker">Next</p>
+  <h2>What happens after you file</h2>
+  <p class="svc-what">Your complaint is stored as you wrote it and
+  read by a person — not scored by a script and not answered with a
+  form letter. Sentinel replies at the email you gave, and what you
+  raise feeds directly into how the work is scheduled, checked, and
+  followed up. If the complaint is about something still going
+  wrong right now, do not wait on this page: use the
+  <a href="/report-issue">report page</a> as well — it is open
+  around the clock and reaches Sentinel directly.</p>
+  <p><a class="btn-link" href="/contact">Contact Sentinel instead &rarr;</a>
+  &nbsp;&nbsp;
+  <a class="btn-link" href="/how-it-works">See how an engagement works &rarr;</a></p>
+</section>
+{% endblock %}
+{% block scripts %}
+{% if turnstile_enabled %}<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>{% endif %}
+<script src="/static/js/complaints.js?v=20261121-1"></script>
+{% endblock %}

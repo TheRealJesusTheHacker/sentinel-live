@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{% block title %}KC Business Security Scorecard{% endblock %}
+{% block description %}Sentinel Safeguard's free security scorecard for Kansas City small businesses: ten plain questions, a graded scorecard, and the three fixes that matter most.{% endblock %}
+{% block og_title %}KC Business Security Scorecard — Sentinel Safeguard{% endblock %}
+{% block og_description %}Ten plain questions, one honest grade: a letter grade, a breakdown by area, and the three highest-impact fixes for your business.{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="/static/round4.css?v=20261103-2">
+<link rel="stylesheet" href="/static/growth.css?v=20261107-2">
+{% endblock %}
+{% block content %}
+<section class="pagehead rv">
+  <h1>KC Business Security <span class="grn">Scorecard</span></h1>
+  <p class="sub">Ten plain questions about how your business
+  handles passwords, backups, updates, email, Wi-Fi, and
+  devices. One tap per answer. At the end you get a grade, a
+  breakdown by area, and the three fixes that would help
+  <em>your</em> answers most — picked from what you actually
+  said, not generic advice. No scare tactics and no made-up
+  statistics: the score is your answers, graded.</p>
+  <nav class="svc-jump" aria-label="On this page">
+    <a href="#scorecard">Take the Scorecard</a>
+    <a href="#how-grading-works">How Grading Works</a>
+    <a href="/book">Book a Free Assessment</a>
+  </nav>
+</section>
+
+<section class="svc rv" id="scorecard">
+  <p class="svc-kicker">The scorecard</p>
+  <h2>Answer ten questions</h2>
+  <p class="svc-what">Answer for how things really are today,
+  not how they should be — the grade is only useful if it is
+  honest. Your answers are not stored unless you ask for the
+  full scorecard below.</p>
+  <p class="svc-what">Taking it again later? If you re-take
+  the scorecard in this same browser, your previous score
+  appears next to the new one so you can see the change. That
+  previous score is stored only in this browser, on this
+  device — not on Sentinel&rsquo;s servers — and clearing
+  your browser data erases it.</p>
+  <form id="scorecard-form" data-lang="en" data-max="{{ scorecard_max }}" novalidate>
+    {% for qid, area, q_en, q_es, options, fix_en, fix_es in scorecard_questions %}
+    <fieldset class="sc-q" data-qid="{{ qid }}" data-area="{{ area }}">
+      <legend><span class="sc-qnum">{{ loop.index }} of 10</span> {{ q_en }}</legend>
+      <div class="sc-opts">
+        {% for label_en, label_es, points in options %}
+        <label class="sc-opt"><input type="radio" name="q-{{ qid }}" value="{{ loop.index0 }}" data-points="{{ points }}"> <span>{{ label_en }}</span></label>
+        {% endfor %}
+      </div>
+    </fieldset>
+    {% endfor %}
+    <div class="field field-wide" aria-hidden="true" style="display:none"><label for="sc-website">Leave this field empty</label><input id="sc-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+    <div class="sc-teaser" id="sc-teaser" hidden>
+      <p class="svc-kicker">Your grade so far</p>
+      <p class="sc-grade"><span id="sc-grade-letter">–</span> <span class="sc-grade-pct" id="sc-grade-pct"></span></p>
+      <p class="svc-what">That is the headline. The full
+      scorecard — the per-area breakdown and your three
+      highest-impact fixes — comes by email. Enter your email
+      and Sentinel sends the full scorecard, files your answers
+      as a lead so we can help if you want it, and signs you up
+      for the Sentinel News email newsletter. The newsletter is
+      double opt-in: a confirmation email arrives first, and
+      nothing is subscribed until you click its link.</p>
+      <div class="field"><label for="sc-name">Your name <span class="optional">(optional)</span></label><input id="sc-name" name="name" type="text" autocomplete="name" maxlength="120"></div>
+      <div class="field"><label for="sc-business">Business name <span class="optional">(optional)</span></label><input id="sc-business" name="business" type="text" autocomplete="organization" maxlength="160"></div>
+      <div class="field"><label for="sc-email">Email</label><input id="sc-email" name="email" type="email" autocomplete="email" required maxlength="160"></div>
+      {% if turnstile_enabled %}<div class="field field-wide"><div class="cf-turnstile" data-theme="dark" data-size="flexible" data-sitekey="0x4AAAAAAFuAUo_GmKdNKvjF"></div></div>{% endif %}
+      <div class="form-foot">
+        <button class="btn-send" type="submit" id="sc-submit">Send my full scorecard</button>
+        <p class="form-status" id="sc-status" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+    <noscript><p class="form-status">The scorecard needs JavaScript to grade your answers — email sentinel@sentinelsafeguard.net or call 816-533-8418 and we will walk it with you.</p></noscript>
+  </form>
+  <div class="sc-results" id="sc-results" hidden>
+    <h2>Your full scorecard</h2>
+    <p class="sc-grade"><span id="sc-final-letter"></span> <span class="sc-grade-pct" id="sc-final-pct"></span></p>
+    <div class="sc-prev" id="sc-prev" hidden>
+      <h3>Your previous check</h3>
+      <p class="svc-what" id="sc-prev-text"></p>
+      <p class="svc-what" id="sc-prev-delta"></p>
+    </div>
+    <h3>By area</h3>
+    <ul class="sc-areas" id="sc-areas"></ul>
+    <h3>Your three highest-impact fixes</h3>
+    <ol class="sc-fixes" id="sc-fixes"></ol>
+    <p class="svc-what">Want a hand with any of these? The
+    first step is a free assessment — Sentinel looks at your
+    actual setup and gives you a written quote before any work
+    begins.</p>
+    <p><a class="btn-link" href="/book">Book a free assessment &rarr;</a>
+    &nbsp;&nbsp;
+    <button class="btn-link sc-print" type="button" id="sc-print">Print this scorecard</button></p>
+  </div>
+</section>
+
+<section class="svc rv" id="how-grading-works">
+  <p class="svc-kicker">How grading works</p>
+  <h2>Your answers, graded — nothing else</h2>
+  <p class="svc-what">Every answer is worth 0, 1, or 2 points.
+  The grade is your points out of {{ scorecard_max }}: 90% and
+  up is an A, 75% a B, 60% a C, 40% a D, and below that an F.
+  The three fixes come from your weakest areas — the lowest
+  area contributes the fix for its weakest answer, then the
+  next, then the next — so two businesses with the same grade
+  can get different fixes, because their answers differ.
+  Sentinel does not sell your answers or share them; the
+  privacy page states what the site's forms collect.</p>
+  <p><a class="btn-link" href="/privacy">Read the privacy page &rarr;</a>
+  &nbsp;&nbsp;
+  <a class="btn-link" href="/protect-your-data">Protect your data &rarr;</a></p>
+</section>
+{% endblock %}
+{% block scripts %}
+{% if turnstile_enabled %}<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>{% endif %}
+<script src="/static/js/scorecard.js?v=20261107-2"></script>
+{% endblock %}

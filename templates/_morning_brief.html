@@ -1,0 +1,55 @@
+{# ROUND3-2026-10-31 (item 4): the Morning Brief card. Renders ONLY
+   when the app loader returned a brief (today's, fresh) — a missing
+   or stale brief omits the card entirely. Words are the news
+   store's own titles and summaries. #}
+{% if morning_brief %}
+<section class="tl-panel rv" aria-label="Morning brief">
+  <h2>Morning brief — {{ morning_brief.date_long }}</h2>
+  {% if morning_brief.quiet %}
+  <p>A quiet night — no new KC items, no major breaks. The brief
+  updates each morning from what Sentinel published overnight.</p>
+  {% else %}
+  {% if morning_brief.broke %}
+  <h3>What broke</h3>
+  <div class="ins-list">
+    {% for item in morning_brief.broke %}
+    <article class="ins-card">
+      <h4><a href="{{ item.url }}">{{ item.title }}</a></h4>
+      <p class="ins-dek">{{ item.summary }}</p>
+    </article>
+    {% endfor %}
+  </div>
+  {% endif %}
+  {% if morning_brief.patched %}
+  <h3>What patched</h3>
+  <div class="ins-list">
+    {% for item in morning_brief.patched %}
+    <article class="ins-card">
+      <h4><a href="{{ item.url }}">{{ item.title }}</a></h4>
+      <p class="ins-dek">{{ item.summary }}</p>
+    </article>
+    {% endfor %}
+  </div>
+  {% endif %}
+  {% if morning_brief.kc %}
+  <h3>Kansas City watch</h3>
+  <div class="ins-list">
+    {% for item in morning_brief.kc %}
+    <article class="ins-card">
+      <h4><a href="{{ item.url }}">{{ item.title }}</a></h4>
+      <p class="ins-dek">{{ item.summary }}</p>
+    </article>
+    {% endfor %}
+  </div>
+  {% endif %}
+  {% if morning_brief.defcon_changes %}
+  <h3>DEFCON changes</h3>
+  <ul class="tl-input-list">
+    {% for ch in morning_brief.defcon_changes %}
+    <li>{{ ch.engine_label }}: DEFCON {{ ch.from_defcon }} — {{ ch.from_name }} &rarr; DEFCON {{ ch.to_defcon }} — {{ ch.to_name }}{% if ch.when_ct %} &middot; {{ ch.when_ct }}{% endif %}</li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+  {% endif %}
+</section>
+{% endif %}

@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Sentinel News Archive by Month{% endblock %}
+{% block description %}The Sentinel News archive by month: every announcement, threat watch, patch alert, and correction from Sentinel Safeguard, shelved by the month it landed.{% endblock %}
+{% block og_title %}Sentinel News — archive by month{% endblock %}
+{% block og_description %}Every published Sentinel News item, shelved by month, newest first.{% endblock %}
+{% block content %}
+<section class="pagehead rv">
+  <h1>Sentinel News: <span class="grn">Archive</span></h1>
+  <p class="sub">Every published item ({{ total }} so far),
+  shelved by the month it landed, newest month first. Pick a
+  month to read what Sentinel published in it — each month page
+  can be narrowed by topic and scope. Looking for a word instead?
+  <a href="/sentinel-news/search">Search the full archive</a>.
+  Back to <a href="/sentinel-news">the latest Sentinel News</a>.
+  Drafts are never listed here; if it is not published, it does
+  not exist on this page.</p>
+  {% if archives %}
+  <p class="sub">Browse by set:
+  {% for chip in archives %}<a href="{{ chip.url }}">{{ chip.label }}</a> ({{ chip.count }}) &middot; <a href="{{ chip.feed_url }}">RSS</a>{% if not loop.last %} &middot; {% endif %}{% endfor %}</p>
+  {% endif %}
+</section>
+
+<section class="ins-list rv stagger-list">
+  {% for m in months %}
+  <article class="ins-card">
+    <p class="ins-date"><span class="news-tag">{{ m.count }} item{{ "" if m.count == 1 else "s" }}</span></p>
+    <h2><a href="{{ m.url }}">{{ m.label }}</a></h2>
+    <p><a class="btn-link" href="{{ m.url }}">Browse {{ m.label }} &rarr;</a></p>
+  </article>
+  {% else %}
+  <p class="ins-dek">The first stories are on their way.</p>
+  {% endfor %}
+</section>
+
+<section class="about-contact rv">
+  <h2>Talk to Sentinel</h2>
+  <p>Kansas City, Missouri &middot; <a href="tel:+18165338418">816-533-8418</a>
+  &middot; <a href="mailto:sentinel@sentinelsafeguard.net">sentinel@sentinelsafeguard.net</a>
+  &middot; <strong>By appointment only</strong> — call, email, or send
+  a message, and a time is set.</p>
+  <p>
+    <a class="btn-link" href="/contact">Send a message &rarr;</a>
+    &nbsp;&nbsp;
+    <a class="btn-link" href="/report-issue">Report an issue &rarr;</a>
+  </p>
+</section>
+{% endblock %}

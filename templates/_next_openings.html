@@ -1,0 +1,47 @@
+{# FEATURE-WAVE-2026-11-09 (Site Lane 2, Item 10): the next-openings
+   strip. Data is `next_openings` — derived server-side from the SAME
+   _booking_slots() machinery /book's open-times table renders, so
+   this strip can never disagree with /book. Honesty rules mirror
+   /book's own: no snapshot -> no slots are shown or guessed; a
+   snapshot with no open window says so plainly; a stale snapshot is
+   flagged. No response-time promises — the only commitment stated
+   is the standing one: Sentinel confirms every appointment by
+   phone or email. #}
+<section class="svc rv" id="next-openings">
+  <p class="svc-kicker">Live availability</p>
+  <h2>Next openings</h2>
+  {% if not next_openings.available %}
+  <p class="svc-what">The live calendar check is not available
+  right now, so no open times are listed here rather than guessed.
+  Call <a href="tel:+18165338418">816-533-8418</a> or
+  <a href="/book">book a time</a> — pick the date and window that
+  suit you, and Sentinel confirms every appointment by phone or
+  email.</p>
+  {% elif next_openings.slots %}
+  <p class="svc-what">Read from Sentinel&rsquo;s calendar a short
+  while ago — last updated {{ next_openings.updated_long }}.
+  {% if next_openings.stale %}<strong>That update is older than it
+  should be, so treat the times below as the last known, not a
+  promise, until a fresher check lands.</strong>{% endif %}
+  The next open windows are:</p>
+  <ul class="svc-what">
+    {% for s in next_openings.slots %}
+    <li><strong>{{ s.weekday }}, {{ s.date_long }}</strong> —
+    {{ s.name }} ({{ s.label }})</li>
+    {% endfor %}
+  </ul>
+  <p class="svc-what">Picking an open window still sends a request,
+  not a confirmation — Sentinel confirms every appointment by
+  phone or email. Times are Central Time (America/Chicago).</p>
+  <p><a class="btn-link" href="/book#open-times">See the full week
+  &rarr;</a> &nbsp;&nbsp;
+  <a class="btn-link" href="/book">Book an appointment &rarr;</a></p>
+  {% else %}
+  <p class="svc-what">Every window in the next seven days is
+  currently booked or already past, so there is no open time to
+  list. Call <a href="tel:+18165338418">816-533-8418</a> or
+  <a href="/book">book</a> — pick the date and window that suit
+  you, and Sentinel confirms every appointment by phone or
+  email.</p>
+  {% endif %}
+</section>

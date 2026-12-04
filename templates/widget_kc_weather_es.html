@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="refresh" content="900">
+<title>Clima Cibernético de KC — Sentinel Safeguard</title>
+<style>
+  body{background:#060806;color:#fff;font-family:system-ui,sans-serif;margin:0;padding:14px;font-size:14px;line-height:1.45}
+  h1{font-size:16px;margin:0 0 8px;color:#fff}
+  h1 .grn{color:#00e676}
+  .lvl{color:#00e676;font-weight:700}
+  p{margin:6px 0}
+  .muted{color:#d7e0d8;font-size:12px}
+  a{color:#00e676}
+  .alert{border:1px solid #00a455;padding:8px 10px;margin:10px 0}
+  .alert h2{font-size:14px;margin:0 0 4px}
+</style>
+</head>
+<body>
+<h1>Clima <span class="grn">Cibernético de KC</span></h1>
+{% if cyber_defcon or geo_defcon %}
+  {% if cyber_defcon %}<p>DEFCON cibernético: <span class="lvl">{{ cyber_defcon.defcon }} &mdash; {{ cyber_defcon.name }}</span></p>{% endif %}
+  {% if geo_defcon %}<p>DEFCON geopolítico (estimación): <span class="lvl">{{ geo_defcon.defcon }} &mdash; {{ geo_defcon.name }}</span></p>{% endif %}
+{% else %}
+<p>Los niveles DEFCON actuales se están calculando — las primeras lecturas llegan cuando los canales hayan informado.</p>
+{% endif %}
+{% if kc_alert %}
+<div class="alert">
+  <h2>Última alerta de estafa en Kansas City</h2>
+  <p>{{ kc_alert.title }}</p>
+  <p class="muted"><time datetime="{{ kc_alert.date }}">{{ kc_alert.date_long }}</time></p>
+  <p>{{ kc_alert.summary }}</p>
+</div>
+{% else %}
+<p>Todavía no se han publicado alertas de estafa en Kansas City — no se ha marcado nada nuevo para el área metropolitana de Kansas City.</p>
+{% endif %}
+{% if cyber_defcon %}<p class="muted">Nivel calculado <time datetime="{{ cyber_defcon.computed_at }}">{{ cyber_defcon.computed_at|ct_time }}</time>{% if cyber_defcon_stale %} &mdash; considérelo desactualizado{% endif %}{% if geo_defcon %} &middot; Nivel geopolítico calculado <time datetime="{{ geo_defcon.computed_at }}">{{ geo_defcon.computed_at|ct_time }}</time>{% if geo_defcon_stale %} &mdash; considérelo desactualizado{% endif %}{% endif %} &middot; <a href="https://sentinelsafeguard.net/kc-cyber-weather" target="_blank" rel="noopener">Clima Cibernético de KC completo en Sentinel Safeguard</a></p>{% elif geo_defcon %}<p class="muted">Nivel calculado <time datetime="{{ geo_defcon.computed_at }}">{{ geo_defcon.computed_at|ct_time }}</time>{% if geo_defcon_stale %} &mdash; considérelo desactualizado{% endif %} &middot; <a href="https://sentinelsafeguard.net/kc-cyber-weather" target="_blank" rel="noopener">Clima Cibernético de KC completo en Sentinel Safeguard</a></p>{% else %}<p class="muted">Consultado <time datetime="{{ checked_at }}">{{ checked_at|ct_time }}</time> &middot; <a href="https://sentinelsafeguard.net/kc-cyber-weather" target="_blank" rel="noopener">Clima Cibernético de KC completo en Sentinel Safeguard</a></p>{% endif %}
+</body>
+</html>

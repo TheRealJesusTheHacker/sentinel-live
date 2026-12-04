@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block title %}Domain Check{% endblock %}
+{% block description %}Sentinel Safeguard's Domain Check: a plain-language look at a domain's public records — SPF and DMARC, its TLS certificate, and breach listings.{% endblock %}
+{% block og_title %}Domain Check — Sentinel Safeguard{% endblock %}
+{% block og_description %}Check a domain's public SPF, DMARC, TLS, and breach records in plain language. The domain you enter is never stored.{% endblock %}
+{% block content %}
+<section class="pagehead rv">
+  <h1>Domain <span class="grn">Check</span></h1>
+  <p class="sub">Enter a domain and see what its public records say
+  about its email protection and its website's encryption — the
+  same records anyone on the internet can look up, read out in
+  plain language.</p>
+  <p class="svc-note"><strong>Public records only — this is not a penetration test and sees nothing inside your network.</strong>
+  It reads the domain's published DNS records, shakes hands with
+  its public website the way any browser does, and checks whether
+  the domain shows up in the public breach data this site already
+  uses for its <a href="/tools#breach-check">Breach Check</a>.</p>
+</section>
+
+<section class="svc rv" id="domain-check">
+  <p class="svc-kicker">The check</p>
+  <h2>Check a domain</h2>
+  <p class="svc-what">Type just the domain — like
+  <em>example.com</em> — with no https:// in front and no page
+  address after it.</p>
+  <div class="contact-panel">
+    <form class="contact-form" id="dc-form">
+      <div class="field field-wide"><label for="dc-domain">Domain</label><input id="dc-domain" name="domain" type="text" autocomplete="off" spellcheck="false" required maxlength="253" placeholder="example.com"></div>
+      {% if turnstile_enabled %}<div class="field field-wide"><div class="cf-turnstile" data-theme="dark" data-size="flexible" data-sitekey="0x4AAAAAAFuAUo_GmKdNKvjF"></div></div>{% endif %}
+      <div class="form-foot"><button class="btn-send" type="submit" id="dc-submit">Check this domain</button><p class="form-status" id="dc-status" role="status" aria-live="polite"></p></div>
+      <noscript><p class="form-status">This check needs JavaScript to run. Email sentinel@sentinelsafeguard.net or call 816-533-8418 instead.</p></noscript>
+    </form>
+    <div class="breach-results" id="dc-results" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="svc rv" id="what-it-reads">
+  <p class="svc-kicker">What it reads</p>
+  <h2>Four public records, stated plainly</h2>
+  <ul class="assess-list">
+    <li><strong>SPF</strong> — the DNS record that names which mail
+    servers may send email for the domain. Without one, anyone can
+    forge the domain's address more easily.</li>
+    <li><strong>DMARC</strong> — the DNS record that tells receiving
+    mail servers what to do with forged mail: watch it
+    (<em>none</em>), quarantine it, or reject it outright. No DMARC
+    record means no instructions at all.</li>
+    <li><strong>TLS</strong> — the encryption handshake the site's
+    public web server answers with: the protocol version, whether
+    the certificate is valid and really belongs to this domain,
+    and how many days it has left. The grade is simple on purpose:
+    <strong>A</strong> — TLS 1.2 or newer, valid certificate, more
+    than 30 days left; <strong>B</strong> — the same, with 8–30
+    days left; <strong>C</strong> — the same, with a week or less;
+    <strong>D</strong> — only old TLS (1.0/1.1) works;
+    <strong>F</strong> — the certificate is invalid, expired, or
+    issued for a different name; <strong>Not graded</strong> — the
+    site could not be reached from here.</li>
+    <li><strong>Known breaches</strong> — whether the domain appears
+    as the site involved in the public breach records this site's
+    Breach Check already uses (source: XposedOrNot's breach
+    metadata). Not appearing means it is not in that data — it says
+    nothing about anywhere else.</li>
+  </ul>
+</section>
+
+<section class="svc rv" id="privacy">
+  <p class="svc-kicker">Privacy</p>
+  <h2>What Sentinel keeps: a count, nothing else</h2>
+  <p class="svc-what">The domain you check is <strong>never
+  stored</strong> — not in a database, not in a file, and not in a
+  log. The only thing this tool keeps is a single running total of
+  how many checks have been run, with nothing about which domains
+  they were. The answers above are computed in the moment from
+  public records and are gone when you leave the page.</p>
+  <p class="svc-what">Want the inside view — the part no public
+  lookup can see? That is a real engagement, scoped and authorized
+  in writing first.</p>
+  <p>
+    <a class="btn-link" href="/book">Book an appointment &rarr;</a>
+    &nbsp;&nbsp;
+    <a class="btn-link" href="/contact">Talk to Sentinel &rarr;</a>
+  </p>
+</section>
+{% endblock %}
+{% block scripts %}
+{% if turnstile_enabled %}<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>{% endif %}
+<script src="/static/js/domain-check.js?v=20261031-1"></script>
+{% endblock %}

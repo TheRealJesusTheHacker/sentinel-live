@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% block title %}We Work While You Sleep{% endblock %}
+{% block description %}What Sentinel Safeguard's systems do overnight, in plain language: a watchdog checking the public services every ten minutes, nightly backups, and a news desk.{% endblock %}
+{% block og_title %}We Work While You Sleep — Sentinel Safeguard{% endblock %}
+{% block og_description %}The overnight automation that keeps Sentinel Safeguard's public services watched, backed up, and current — described plainly, with its own cadences.{% endblock %}
+{% block content %}
+<section class="pagehead rv">
+  <h1>We work while <span class="grn">you sleep</span></h1>
+  <p class="sub">Sentinel's public services do not keep office
+  hours, so the systems that watch them cannot either. This page
+  describes, plainly, the automation that runs overnight and
+  around the clock on this estate — what it does, and how often.
+  The cadences below are the systems' own records. This page
+  carries no uptime percentages and no service-level promises:
+  the honest version is the machinery itself, described as it
+  is. The live state of the public services is on the
+  <a href="/system-status">status page</a>.</p>
+</section>
+
+<section class="svc rv">
+  <p class="svc-kicker">The watchdog</p>
+  <h2>Checked every ten minutes, from off the box</h2>
+  <p class="svc-what">A watchdog checks the estate's public
+  services every ten minutes. The checks run from outside the
+  server they watch, so a failure is seen the way a visitor
+  would see it — not the way the server would report itself.
+  When a check fails, it is recorded as a failure, not smoothed
+  over: the record of what was green and what was not is part
+  of how this estate keeps itself honest.</p>
+</section>
+
+<section class="svc rv">
+  <p class="svc-kicker">Backups</p>
+  <h2>Nightly chains, and restores that are actually tested</h2>
+  <p class="svc-what">The estate's data is backed up on a
+  nightly chain. A backup that has never been restored is a
+  hope, not a backup, so the chain includes restore
+  verification: backups are periodically restored and checked,
+  so the copy is proven readable before anyone needs it in an
+  emergency.</p>
+</section>
+
+<section class="svc rv">
+  <p class="svc-kicker">The news desk</p>
+  <h2>Twenty-minute cycles, publishing on its own</h2>
+  <p class="svc-what">Sentinel News gathers and publishes on
+  twenty-minute cycles, around the clock. Selected stories
+  publish automatically as the desk prepares them; anything
+  that should not have gone out can be unpublished after the
+  fact. The desk's accuracy checks run before publication, and
+  the public record of what it published is the
+  <a href="/sentinel-news">news page</a> itself.</p>
+</section>
+
+<section class="svc rv">
+  <p class="svc-kicker">Briefings</p>
+  <h2>The weekly audio brief publishes itself</h2>
+  <p class="svc-what">The week's cyber briefing is produced as
+  an audio episode on a weekly cycle, and finished episodes
+  publish automatically — no manual step sits between a
+  completed episode and its audience.</p>
+</section>
+
+<section class="svc rv">
+  <p class="svc-kicker">The demo</p>
+  <h2>A parity probe keeps the demo honest</h2>
+  <p class="svc-what">The public Sentinel Command demo is a
+  separate copy of the real system, stocked with fictional data
+  only. A parity probe compares the demo against production, so
+  what a visitor tries in the demo is what the real system
+  actually does — not a stale snapshot drifting away from the
+  product it represents.</p>
+</section>
+
+<section class="svc rv">
+  <p class="svc-kicker">Estate health</p>
+  <h2>A collector that surfaces problems as flags</h2>
+  <p class="svc-what">An estate-health collector gathers the
+  state of the machines and services this business runs on, so
+  a disk filling up, a job that stopped, or a certificate
+  running down shows up as a flag to act on — not as a surprise
+  outage discovered by a client.</p>
+</section>
+
+<section class="svc rv">
+  <p class="svc-kicker">The point</p>
+  <h2>Quiet machinery, watched machinery</h2>
+  <p class="svc-what">None of this replaces a person. It means
+  the person starts the morning with a record of what the night
+  actually did — what was checked, what was backed up, what was
+  published, and what needs attention — instead of discovering
+  it from a client's phone call. See the current state on the
+  <a href="/system-status">status page</a>, or
+  <a href="/book">book a conversation</a> about what this kind
+  of machinery would look like watching your business.</p>
+</section>
+{% endblock %}

@@ -1,0 +1,35 @@
+<section class="svc rv hub-section" id="internet-weather">
+<section class="pagehead rv">
+  <h2>Internet <span class="grn">Weather</span></h2>
+  <p class="sub">Country-level internet outages over the last 24 hours, measured by
+  IODA (the Internet Outage Detection and Analysis project at Georgia Tech) and
+  enriched with routing data from RIPEstat. Like weather, most days are calm —
+  this page shows where the internet is storming.</p>
+  <p id="upd" class="dim">Loading&hellip;</p>
+</section>
+<p id="wx-note" class="notice" hidden></p>
+<section class="counters rv" id="counters"><div class="skl" aria-hidden="true"><i></i><i class="w80"></i><i class="w60"></i></div></section>
+<div id="map" class="map rvf"></div>
+<div class="maplegend rv">
+  <b>Legend</b>
+  <span><i class="dot dot-red"></i>High — intensity over 66</span>
+  <span><i class="dot dot-orange"></i>Medium — intensity 34&ndash;66</span>
+  <span><i class="dot dot-amber"></i>Low — intensity 1&ndash;33</span>
+  <span><i class="dot dot-green"></i>Calm — intensity 0</span>
+</div>
+<p class="dim">Circles sit at country centers and are sized and colored by outage
+intensity — a 0&ndash;100 scale relative to the most affected country in the
+window. Countries IODA reports without a known position stay in the list
+below and are skipped by the map.</p>
+<section class="rv">
+  <h2>Most affected countries</h2>
+  <ul id="wx-countries" class="bars"></ul>
+</section>
+<section class="rv">
+  <h2>Notable events</h2>
+  <div id="wx-events" class="ticker"><div class="skl" aria-hidden="true"><i></i><i class="w80"></i><i class="w60"></i></div></div>
+</section>
+<p class="dim smallprint">The same IODA outage data also appears as a toggleable layer on the
+<a href="/threat-map">Live Threat Map</a>. Every source behind Sentinel Live is listed at
+<a href="/data-sources">Data Sources &amp; Attribution</a>.</p>
+</section>

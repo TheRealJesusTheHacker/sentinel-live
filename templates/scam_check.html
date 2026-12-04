@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+{% block title %}Is This a Scam? Message Checker{% endblock %}
+{% block description %}Sentinel Safeguard's scam checker: paste a suspicious text, email, or message and get a plain-English read of the warning signs. The check runs in your browser.{% endblock %}
+{% block og_title %}Is This a Scam? — Sentinel Safeguard{% endblock %}
+{% block og_description %}Paste a suspicious message and see its warning signs in plain English. The analysis runs entirely in your browser — never transmitted or stored.{% endblock %}
+{% block content %}
+<section class="pagehead rv">
+  <h1>Is this a <span class="grn">scam?</span></h1>
+  <p class="sub">A message showed up that does not feel right — a
+  text about a frozen account, an email about a prize, a warning
+  that sounds like it came from your bank. Paste it below and this
+  page reads it the way a careful person would: looking for the
+  specific tricks scam messages rely on, and showing you exactly
+  where they appear in the words you received.</p>
+  <p class="svc-note"><strong>Your text never leaves this
+  page.</strong> The check runs in your browser, on your device.
+  What you paste is never sent to Sentinel, never sent anywhere
+  else, and never stored — the checker's script makes no network
+  calls at all, and reloading this page wipes it. If you would
+  rather talk it through with a person, that is what the
+  <a href="/contact">contact page</a> is for.</p>
+  <nav class="svc-jump" aria-label="On this page">
+    <a href="#checker">Check a Message</a>
+    <a href="#the-tells">The Tells, Explained</a>
+    <a href="#what-to-do">If It Looks Like a Scam</a>
+  </nav>
+</section>
+
+<section class="svc rv" id="checker">
+  <p class="svc-kicker">The checker</p>
+  <h2>Paste the message here</h2>
+  <p class="svc-what">Paste the whole thing — the sender line too,
+  if you have it. Sender addresses and links are often where the
+  tell is hiding. Then press the button: you get a plain-English
+  read, the specific warning signs found, and a copy of your
+  message with the flagged phrases highlighted.</p>
+  <div class="contact-panel">
+    <div class="contact-form">
+      <div class="field field-wide"><label for="sk-text">The suspicious message</label><textarea id="sk-text" rows="9" maxlength="20000" spellcheck="false" placeholder="Paste the text, email, or message here — including who it says it is from, if you can."></textarea></div>
+      <div class="form-foot"><button class="btn-send" type="button" id="sk-check">Check this message</button><p class="form-status" id="sk-status" role="status" aria-live="polite"></p></div>
+      <noscript><p class="form-status">This checker needs JavaScript — the analysis happens in your browser, and without it there is nothing to run it with. The tells below are the same list the checker uses, so you can read the message against them yourself. Or email sentinel@sentinelsafeguard.net or call 816-533-8418 and read it to a person.</p></noscript>
+    </div>
+    <div class="scam-results" id="sk-results" hidden>
+      <h3 class="scam-band" id="sk-band" tabindex="-1">Scam check result</h3>
+      <p id="sk-count"></p>
+      <div id="sk-tells-wrap">
+        <h3>What was flagged, and why it matters</h3>
+        <ul class="assess-list" id="sk-tells"></ul>
+      </div>
+      <div id="sk-copy-wrap">
+        <h3>Your message, with the flagged phrases marked</h3>
+        <div class="scam-copy" id="sk-copy"></div>
+      </div>
+      <p class="svc-note"><strong>Read this part carefully:</strong>
+      no checker — this one included — can bless a message as
+      safe. This page can only spot the warning signs it knows.
+      A message with nothing flagged can still be a scam with
+      better manners, and a flagged message can occasionally be
+      a clumsy real one. When money or accounts are involved,
+      verify through a channel you already trust: the number on
+      your bank card, the app you already use — never a number
+      or link from the message itself.</p>
+      <p>Two free next steps, when you are ready:
+      <a class="btn-link" href="/protect-your-data#self-check">Take the 10-Minute Self-Check &rarr;</a>
+      &nbsp;&middot;&nbsp;
+      <a class="btn-link" href="https://academy.sentinelsafeguard.net">Learn the tells at Sentinel Academy &rarr;</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="svc rv" id="the-tells">
+  <p class="svc-kicker">What the checker looks for</p>
+  <h2>The tells, explained</h2>
+  <p class="svc-what">Scams differ in costume; the tricks repeat.
+  These are the seven the checker reads for — the same ones worth
+  learning by eye, because the next message may arrive when this
+  page is not open.</p>
+  <ul class="assess-list">
+    <li><strong>Urgency pressure.</strong> "Act now," "within 24
+    hours," "final notice." Panic is the product: a message that
+    will not let you stop and think is asking you not to.</li>
+    <li><strong>Payment by gift card, crypto, or wire.</strong>
+    Real banks, agencies, and companies do not take payment in
+    gift cards, cryptocurrency, or wire transfers from strangers.
+    This ask, on its own, is close to proof.</li>
+    <li><strong>Look-alike sender addresses.</strong> A domain
+    that is almost the real one — a swapped letter, a brand name
+    with extra words around it, like a "security" or "verify"
+    subdomain. Read addresses letter by letter.</li>
+    <li><strong>Too good to be true.</strong> Prizes you did not
+    enter for, refunds you were not owed, inheritances from
+    strangers. If it feels like a windfall, it is bait.</li>
+    <li><strong>Authority used as pressure.</strong> The IRS, the
+    sheriff, your bank's "fraud department," a big brand's
+    "support team" — named to make you comply before you check.
+    Real authorities do not threaten arrest by text message.</li>
+    <li><strong>Unexpected links and attachments.</strong> A link
+    you did not ask for, an "invoice" or "document" attached to a
+    message you were not expecting. The link is the trap door;
+    the message is just the paint on it.</li>
+    <li><strong>Secrecy demands.</strong> "Don't tell anyone,"
+    "keep this between us," "stay on the phone." A legitimate
+    matter survives a second pair of eyes — a scam requires that
+    it never gets them.</li>
+  </ul>
+</section>
+
+<section class="svc rv" id="what-to-do">
+  <p class="svc-kicker">If the read is bad</p>
+  <h2>What to do now</h2>
+  <ul class="assess-list">
+    <li><strong>Do not click, reply, call their number, or
+    pay.</strong> Every one of those is the scammer's next step,
+    pre-built. Doing nothing is a complete and valid move.</li>
+    <li><strong>Verify through a channel you already
+    trust.</strong> If the message claims to be your bank, call
+    the number on your card. If it claims to be a family member,
+    call the number you already have for them and ask.</li>
+    <li><strong>If you already paid or shared something,</strong>
+    act today: call your bank about the payment, change the
+    passwords involved from a clean device, and turn on
+    multi-factor authentication. Speed matters more than
+    embarrassment — this is exactly what
+    <a href="/services/incident-response">incident response</a>
+    is for.</li>
+    <li><strong>Warn the people around you.</strong> Scams travel
+    in waves through a community. The Kansas City alerts page
+    tracks what is going around locally:
+    <a href="/kc-scam-alerts">KC Scam Alerts</a>.</li>
+    <li><strong>Something actively wrong</strong> — money gone, an
+    account you cannot get into? The
+    <a href="/report-issue">report page</a> is open around the
+    clock and reaches Sentinel directly.</li>
+  </ul>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="/static/js/scam-check.js?v=20261031-1"></script>
+{% endblock %}

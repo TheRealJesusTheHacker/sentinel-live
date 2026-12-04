@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}Support Sentinel{% endblock %}
+{% block description %}Support Sentinel Safeguard's free tools and builds: donate with Bitcoin, send gear from the Throne wishlist, or back the work monthly on Patreon.{% endblock %}
+{% block og_title %}Support Sentinel — back the free tools and builds{% endblock %}
+{% block og_description %}Every way to support Sentinel Safeguard's work, in one place: Bitcoin, the Throne wishlist, and Patreon. Support is a gift — it buys no service.{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="/static/support-thanks.css?v=20261203-1">
+{% endblock %}
+{% block content %}
+<section class="pagehead rv">
+  <h1>Support <span class="grn">Sentinel</span></h1>
+  <p class="sub">Sentinel builds in the open and gives the work
+  away — the tools, the news, the library, the live
+  intelligence. If it has earned its keep, this page is where
+  support lives: every channel, in one place.</p>
+</section>
+
+<section class="svc rv" id="support">
+  <p class="svc-kicker">Support the work</p>
+  <h2>Support Sentinel</h2>
+  <p class="svc-what">The tools and builds Sentinel publishes
+  are free — that is the point of building them in the open.
+  Support keeps them coming. If these tools earned their keep,
+  there are four ways to back the work:</p>
+  <div class="cards proof-cards">
+    <div class="card">
+      <h3>Bitcoin</h3>
+      <p>If these tools earned their keep, BTC is welcome:</p>
+      <p class="tool-out"><code id="btc-addr">{{ donation_btc }}</code></p>
+      <div class="tool-row">
+        <button class="btn-send" type="button" id="btc-copy">Copy address</button>
+        <a class="btn-link" href="bitcoin:{{ donation_btc }}">Open in a Bitcoin wallet &rarr;</a>
+        <p class="form-status" id="btc-status" role="status" aria-live="polite"></p>
+      </div>
+      <p><img src="/static/img/bitcoin-donate-qr.png" alt="QR code for the Bitcoin donation address" width="160" height="160" loading="lazy"></p>
+      <p class="dim">Scan to donate</p>
+      <p class="dim">Confirm the address in your wallet matches
+      the one above before you send.</p>
+    </div>
+    <div class="card">
+      <h3>Throne wishlist</h3>
+      <p>Rather send something concrete? The wishlist carries
+      the gear and supplies the work needs, in one list.</p>
+      <p><a class="btn-link" href="{{ throne_url }}" target="_blank" rel="noopener">Support via my Throne wishlist &rarr;</a></p>
+    </div>
+    <div class="card">
+      <h3>Patreon</h3>
+      <p>Rather back the work on a steady basis? Patreon is
+      ongoing support for the free tools and builds.</p>
+      <p><a class="btn-link" href="{{ patreon_url }}" target="_blank" rel="noopener">Support via my Patreon &rarr;</a></p>
+    </div>
+    <div class="card">
+      <h3>Card donation</h3>
+      <p>Prefer to give by card, once? You'll choose your amount on Stripe's secure donation page — no card details touch this site.</p>
+      {% if donated %}
+      <div class="thanks-panel">
+        <svg class="thanks-mark thanks-rise" style="--d:0" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path class="thanks-shield" pathLength="100" d="M32 5 53 12.5V29c0 13.5-8.6 23.4-21 30C19.6 52.4 11 42.5 11 29V12.5Z"/><path class="thanks-check" pathLength="100" d="M22.5 32.5 29 39l13.5-14"/></svg>
+        <p class="thanks-kicker thanks-rise" style="--d:1">Donation received</p>
+        <p class="thanks-head thanks-rise" style="--d:2">It stays free because of you.</p>
+        <p class="thanks-line thanks-rise" style="--d:3">Thank you — your support keeps the free tools and builds coming. It also keeps Academy's free track open, and the public security work — the library, the news, the live intelligence — running for everyone.</p>
+        <p class="thanks-honest thanks-rise" style="--d:4">Support is a gift; it buys no service and promises nothing in return.</p>
+        <p class="thanks-rise" style="--d:5"><a class="btn-send" href="/products">See what your support keeps free &rarr;</a></p>
+      </div>
+      {% endif %}
+      <p><a class="btn-send" href="{{ donate_url }}" target="_blank" rel="noopener">Donate by card</a></p>
+      <p class="dim">Donations are gifts to Sentinel Safeguard LLC. Sentinel is not a charity, and donations are not tax-deductible.</p>
+    </div>
+  </div>
+  <p class="svc-note">Support is a gift toward the work; it buys no service and promises nothing in return.</p>
+  <p class="svc-what">New channels will be added here as they
+  open — this page is the whole list.</p>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="/static/js/products.js?v=20261127-1"></script>
+{% endblock %}

@@ -1,0 +1,12 @@
+{
+ "pdfs": {
+  "home-network-safety-es.pdf": "173d3ce36b853e196f0d14065ad578950c203d66b60989da7a9e2860d8d0e34a",
+  "home-network-safety.pdf": "c14006648ae25dbd802e07adc84f923667cccf60a404ea80a4f7dd86cd8c3ac8",
+  "small-business-first-week-es.pdf": "53e182d0ceef770769adeb4bde950c94bf616589a309f1984b52b4c05ee653a5",
+  "small-business-first-week.pdf": "8c49b93c61745494223bc37ca8c865d24809ea0b5068c65b1e5698028d135ec7"
+ },
+ "sources": {
+  "home-network-safety.md": "646faaecf099480b70fdb1cdc3a62c5b72477f61b2343865c2f0e28e2a1ca6f9",
+  "small-business-first-week.md": "6aa3499fe43901f3e3896cccf937195b17c1199686e33de8b5ee0cdd6b2b5638"
+ }
+}

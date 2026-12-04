@@ -1,0 +1,74 @@
+{% extends "base_es.html" %}
+{% block title %}Ciberseguridad de KC — Archivo{% endblock %}
+{% block description %}El archivo de Esta semana en la ciberseguridad de KC: cada semana pasada de noticias publicadas de Kansas City y lecturas del Clima cibernético de KC.{% endblock %}
+{% block og_title %}Esta semana en la ciberseguridad de KC — el archivo{% endblock %}
+{% block og_description %}Semanas pasadas de noticias cibernéticas de Kansas City y lecturas del clima cibernético, tomadas solo del registro publicado de Sentinel Safeguard.{% endblock %}
+{% block content %}
+<section class="pagehead rv">
+  <h1>Esta semana en la ciberseguridad de KC — <span class="grn">el archivo</span></h1>
+  <p class="sub">Cada semana pasada, conservada. Este archivo se
+  genera en vivo del mismo registro que
+  <a href="/es/semana-ciberseguridad">la Semana cibernética de KC</a>
+  — las noticias publicadas de Kansas City en Sentinel News y las
+  lecturas registradas del
+  <a href="/kc-cyber-weather">Clima cibernético de KC</a> —
+  agrupadas por semana, de la más nueva a la más antigua. Nada se
+  archiva a mano y nada se añade para rellenar una semana tranquila;
+  una semana sin noticias publicadas de Kansas City dice exactamente
+  eso. Los titulares se muestran tal como se publicaron (el
+  escritorio de noticias publica en inglés).</p>
+</section>
+
+{% for week in weeks %}
+<section class="rv">
+  <h2>Semana del <time datetime="{{ week.start_iso }}">{{ week.start_long_es }}</time> al <time datetime="{{ week.end_iso }}">{{ week.end_long_es }}</time>{% if week.is_current %} (esta semana){% endif %}</h2>
+  {% if week.weather.rows %}
+  <p>Lecturas del Clima cibernético de Kansas City registradas esta semana:</p>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th scope="col">Fecha</th><th scope="col">DEFCON cibernético</th><th scope="col">DEFCON geopolítico (est.)</th></tr></thead>
+    <tbody>
+    {% for row in week.weather.rows | reverse %}
+      <tr><td><time datetime="{{ row.date }}">{{ row.date_long_es }}</time></td>
+      <td>{% if row.cyber %}{{ row.cyber }} &mdash; {{ row.cyber_name }}{% else %}—{% endif %}</td>
+      <td>{% if row.geo %}{{ row.geo }} &mdash; {{ row.geo_name }}{% else %}—{% endif %}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% endif %}
+  {% if week.stories %}
+  <div class="ins-list stagger-list">
+    {% for item in week.stories %}
+    <article class="ins-card">
+      <p class="ins-date"><time datetime="{{ item.date }}">{{ item.date_long_es }}</time><span class="news-tag">{{ item.tag }}</span></p>
+      <h3><a href="{{ item.url }}">{{ item.title }}</a></h3>
+      <p class="ins-dek">{{ item.summary }}</p>
+      <p><a class="btn-link" href="{{ item.url }}">Leer la noticia &rarr;</a></p>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p>Esta semana no se publicaron noticias de Kansas City.</p>
+  {% endif %}
+</section>
+{% else %}
+<section class="rv">
+  <p>Todavía no hay semanas en el registro. La semana actual está en
+  <a href="/es/semana-ciberseguridad">la Semana cibernética de KC</a>.</p>
+</section>
+{% endfor %}
+
+<section class="about-contact rv">
+  <h2>Habla con Sentinel</h2>
+  <p>Kansas City, Misuri &middot; <a href="tel:+18165338418">816-533-8418</a>
+  &middot; <a href="mailto:sentinel@sentinelsafeguard.net">sentinel@sentinelsafeguard.net</a>
+  &middot; <strong>Solo con cita previa</strong> — llama, escribe un
+  correo o envía un mensaje, y se fija una hora.</p>
+  <p>
+    <a class="btn-link" href="/es/contacto">Enviar un mensaje &rarr;</a>
+    &nbsp;&nbsp;
+    <a class="btn-link" href="/report-issue">Reportar un problema &rarr;</a>
+  </p>
+</section>
+{% endblock %}

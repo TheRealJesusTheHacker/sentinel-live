@@ -1,0 +1,11 @@
+sentinel-analytics.js — vendored Umami tracker (build:tracker output)
+Umami version: 3.4.1 (release tarball sha256
+93db5971bde5d63a61c8d39d2dbd9f8ac5f40a324bfc464c82f328478c1d3b22,
+dual-route verified against a git clone of tag v3.4.1)
+Built: Surowski implementation window, 2026-11-08 (off-box VM build;
+the 2 GB Linode cannot run Next 16's production build — see
+SUROWSKI-LESSONS-2026-11-08/PROGRAM-REPORT.md)
+script.js sha256: 654f12c7548be726eba5b71d5ef8bffc2a41a39a0053e2a49a847869ccd7ac3f
+Endpoint default: /api/send (same-origin; the site proxies it to the
+loopback Umami service). Any byte change to the vendored file must
+update this record in the same commit.

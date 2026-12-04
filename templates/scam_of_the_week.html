@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Scam of the Week Archive{% endblock %}
+{% block description %}The Scam of the Week archive from Sentinel Safeguard: each published weekly column naming the scam pattern from that week's Kansas City scam alerts.{% endblock %}
+{% block og_title %}Scam of the Week — the archive{% endblock %}
+{% block og_description %}Each published Scam of the Week column from Sentinel Safeguard, drawn from that week's Kansas City scam alert records.{% endblock %}
+{% block content %}
+<section class="pagehead rv">
+  <h1>Scam of the <span class="grn">Week</span> — the archive</h1>
+  <p class="sub">Once a week, Sentinel&rsquo;s desk drafts a
+  Scam of the Week column from that week&rsquo;s
+  <a href="/kc-scam-alerts">Kansas City scam alert</a> records —
+  the pattern showing up most, in plain language. A column
+  appears here only after it is published from the desk, exactly
+  as written there. The published columns are also indexed
+  <a href="/scam-archive">by scam type</a>.</p>
+</section>
+
+{% if items %}
+<section class="ins-list rv">
+  {% for item in items %}
+  <article class="ins-card">
+    <p class="ins-date"><time datetime="{{ item.date }}">{{ item.date_long }}</time><span class="news-tag">{{ item.tag }}</span></p>
+    <h2><a href="{{ item.url }}">{{ item.title }}</a></h2>
+    <p class="ins-dek">{{ item.summary }}</p>
+    <p><a class="btn-link" href="{{ item.url }}">Read the column &rarr;</a></p>
+  </article>
+  {% endfor %}
+</section>
+{% else %}
+<section class="rv">
+  <h2>No column published yet</h2>
+  <p>The first Scam of the Week column has not been published
+  yet, so this archive is honestly empty — nothing is backdated
+  and nothing is invented to fill it. The weekly draft is
+  prepared from the Kansas City scam alert records, and a column
+  lands here the week one is published. Until then, the alerts
+  themselves are on <a href="/kc-scam-alerts">KC Scam Alerts</a>
+  as they are published.</p>
+</section>
+{% endif %}
+{% include "_reader_cta.html" %}
+{% endblock %}

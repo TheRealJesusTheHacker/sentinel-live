@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% block title %}Sentinel Verified — Check a Code{% endblock %}
+{% block description %}Check a Sentinel Verified code: the business name, scope, and dates Sentinel Safeguard recorded for that verification, and its current status.{% endblock %}
+{% block og_title %}Sentinel Verified — check a verification code{% endblock %}
+{% block og_description %}Enter a Sentinel Verified code (for example from a business's website badge) and see what Sentinel recorded: business, scope, date, and status.{% endblock %}
+{% block content %}
+<section class="pagehead rv">
+  <h1>Sentinel <span class="grn">Verified</span></h1>
+  <p class="sub">Businesses Sentinel Safeguard has done scoped
+  security work for can carry a Sentinel Verified badge. Enter the
+  code from that badge — or from the business — and this page shows
+  exactly what Sentinel recorded for it: the business name, the
+  scope of work, and the dates. Nothing more is claimed, and
+  nothing more is shown.</p>
+</section>
+
+<section class="svc rv" id="check">
+  <p class="svc-kicker">Check a code</p>
+  <h2>Enter a verification code</h2>
+  <form method="get" action="/verified">
+    <label for="verifiedCode">Verification code</label>
+    <input id="verifiedCode" name="code" type="text"
+           value="{{ code or '' }}" placeholder="SV-XXXXXX-XXXXXX"
+           autocomplete="off" spellcheck="false">
+    <p><button class="primary" type="submit">Check this code</button></p>
+  </form>
+
+  {% if state == "unavailable" %}
+  <div class="card" role="status">
+    <h3>We cannot verify right now</h3>
+    <p class="mut">The verification list this page checks against
+    is not available or is out of date, so no result — good or
+    bad — can be given for any code right now. That says nothing
+    about the code you entered. Please check again later, or
+    contact Sentinel Safeguard in Kansas City, MO directly.</p>
+  </div>
+  {% elif state == "not_found" %}
+  <div class="card" role="status">
+    <h3>No verification found</h3>
+    <p class="mut">We could not find a verification with that
+    code. Check the code for typos and try again — or the badge
+    you saw it on may not be a real Sentinel verification.</p>
+  </div>
+  {% elif state == "found" and result %}
+  <div class="card" role="status">
+    <h3>
+      {% if result.status_label == "Valid" %}<span class="grn">Valid</span>
+      {% elif result.status_label == "Revoked" %}Revoked
+      {% else %}Expired{% endif %}
+      — {{ result.business_name }}
+    </h3>
+    <img src="/static/verified-badge.svg" alt="Sentinel Verified {{ result.issued[:4] }}" width="220" height="56">
+    <div class="detailgrid">
+      <div class="detail"><div class="k">Business</div><div class="v">{{ result.business_name }}</div></div>
+      <div class="detail"><div class="k">Scope</div><div class="v">{{ result.category }}</div></div>
+      <div class="detail"><div class="k">Verification date</div><div class="v">{{ result.issued }}</div></div>
+      <div class="detail"><div class="k">Good through</div><div class="v">{{ result.expiry }}</div></div>
+      <div class="detail"><div class="k">Status</div><div class="v">{{ result.status_label }}</div></div>
+      <div class="detail"><div class="k">Code</div><div class="v">{{ result.code }}</div></div>
+    </div>
+    {% if result.status_label == "Revoked" %}
+    <p class="svc-note"><strong>Revoked:</strong> Sentinel revoked
+    this verification. Revocation is permanent — a revoked code is
+    never reinstated, and a badge still showing this code should
+    not be trusted.</p>
+    {% elif result.status_label == "Expired" %}
+    <p class="svc-note"><strong>Expired:</strong> a Sentinel
+    verification is good for twelve months from its verification
+    date. This one has run out; it describes work done on the
+    date above, not the business's security today.</p>
+    {% endif %}
+  </div>
+  {% endif %}
+</section>
+
+<section class="svc rv" id="what-it-means">
+  <p class="svc-kicker">Plainly stated</p>
+  <h2>What a verification does — and does not — mean</h2>
+  <p class="svc-what">A valid result means one thing: Sentinel
+  Safeguard, Kansas City, Missouri, recorded that it performed
+  the scope named above for the business named above, and issued
+  this verification on the date above. It is good for twelve
+  months from that date.</p>
+  <p class="svc-what">It is <strong>not</strong> a certification,
+  an accreditation, a license, or a guarantee. It does not mean
+  the business is secure today, that Sentinel endorses the
+  business, or that anyone outside Sentinel has reviewed the
+  work. A verification describes a dated piece of work — the
+  same honesty rule Sentinel Academy states for its
+  certificates.</p>
+  <p class="svc-what">The list behind this page is exported from
+  Sentinel Command, Sentinel's private work record, and carries
+  public facts only: code, business name, scope, and dates. If
+  the export is missing or out of date, this page says it cannot
+  verify right now rather than guessing.</p>
+</section>
+
+<section class="svc rv" id="badge">
+  <p class="svc-kicker">The badge</p>
+  <h2>What a real badge looks like</h2>
+  <p class="svc-what">A business with a current verification may
+  place this badge on its own site. The badge is black, white,
+  and green, it is served from this site, and it always links
+  back to this page with the business's own code — click it and
+  check the code rather than trusting the picture.</p>
+  <p><img src="/static/verified-badge.svg" alt="Sentinel Verified" width="220" height="56"></p>
+</section>
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends "base_es.html" %}
+{% block title %}Lo que encontramos{% endblock %}
+{% block description %}Lo que encontramos: historias breves y en lenguaje sencillo del trabajo real de Sentinel Safeguard — qué estaba mal, qué se hizo y la lección.{% endblock %}
+{% block og_title %}Lo que encontramos — historias del trabajo{% endblock %}
+{% block og_description %}Historias breves y en lenguaje sencillo del trabajo real: qué estaba mal, qué se hizo, cuánto costó a la tarifa estándar y la lección para el lector.{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="/static/stories.css?v=20261107-1">
+{% endblock %}
+{% block content %}
+<section class="pagehead rv">
+  <p class="wwf-kicker">Artículos &middot; una serie de historias</p>
+  <h1>Lo que <span class="grn">encontramos</span></h1>
+  <p class="sub">Historias breves del trabajo real, contadas con
+  claridad: qué estaba mal, qué se hizo al respecto, cuánto costó a
+  la tarifa estándar cuando esa tarifa está documentada, y la
+  lección que el lector puede usar antes de tener que llamar. Las
+  historias nunca nombran al cliente — lo importante es el trabajo.</p>
+</section>
+
+<section class="ins-list stagger-list rv">
+  {% for story in stories %}
+  <article class="ins-card">
+    <p class="ins-date"><time datetime="{{ story.date }}">{{ story.date_long_es }}</time><span class="wwf-service">{{ story.service }}</span></p>
+    <h2><a href="{{ story.url_es }}">{{ story.title_es }}</a></h2>
+    <p class="ins-dek">{{ story.dek_es }}</p>
+    {% if story.cost_es %}<p class="wwf-costline">{{ story.cost_es }}</p>{% endif %}
+    <p><a class="btn-link" href="{{ story.url_es }}">Leer la historia &rarr;</a></p>
+  </article>
+  {% else %}
+  <p class="wwf-empty">Las primeras historias están en camino. Mientras
+  llegan, el cuaderno de <a href="/insights">Artículos</a> reúne las
+  notas en lenguaje sencillo de la vigilancia diaria.</p>
+  {% endfor %}
+</section>
+
+<section class="about-contact rv">
+  <h2>Habla con Sentinel</h2>
+  <p>Kansas City, Missouri &middot; <a href="tel:+18165338418">816-533-8418</a>
+  &middot; <a href="mailto:sentinel@sentinelsafeguard.net">sentinel@sentinelsafeguard.net</a>
+  &middot; <strong>Solo con cita previa</strong> — llama, escribe un
+  correo o envía un mensaje, y se fija una hora.</p>
+  <p>
+    <a class="btn-link" href="/es/contacto">Enviar un mensaje &rarr;</a>
+    &nbsp;&nbsp;
+    <a class="btn-link" href="/report-issue">Reportar un problema &rarr;</a>
+  </p>
+</section>
+{% endblock %}

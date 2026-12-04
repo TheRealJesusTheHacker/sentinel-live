@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}{{ month_label }} — Sentinel News{% endblock %}
+{% block description %}Sentinel News in {{ month_label }}: every published item from that month, newest first, narrowable by topic and scope.{% endblock %}
+{% block og_title %}Sentinel News — {{ month_label }}{% endblock %}
+{% block og_description %}Every published Sentinel News item from {{ month_label }}, newest first.{% endblock %}
+{% block content %}
+<section class="pagehead rv">
+  <h1>Sentinel News: <span class="grn">{{ month_label }}</span></h1>
+  <p class="sub">{{ total_month }} published item{{ "" if total_month == 1 else "s" }}
+  in {{ month_label }}.{% if tag or scope %}
+  Narrowed below to {{ total }} item{{ "" if total == 1 else "s" }}
+  matching{% if tag %} topic <strong>{{ tag }}</strong>{% endif %}{% if tag and scope %} and{% endif %}{% if scope %} scope <strong>{{ scope }}</strong>{% endif %} —
+  <a href="{{ month_url }}">clear the filters</a> to see the whole month.{% endif %}
+  Other months stand on the
+  <a href="/sentinel-news/archive">archive index</a>; a word is
+  faster in <a href="/sentinel-news/search">the archive search</a>.
+  Drafts are never listed here.</p>
+  <p class="sub">Topic:
+  {% for f in tag_facets %}{% if f.active %}<strong>{{ f.name }} ({{ f.count }})</strong>{% else %}<a href="{{ f.url }}">{{ f.name }} ({{ f.count }})</a>{% endif %}{% if not loop.last %} &middot; {% endif %}{% endfor %}<br>
+  Scope:
+  {% for f in scope_facets %}{% if f.active %}<strong>{{ f.name }} ({{ f.count }})</strong>{% else %}<a href="{{ f.url }}">{{ f.name }} ({{ f.count }})</a>{% endif %}{% if not loop.last %} &middot; {% endif %}{% endfor %}</p>
+</section>
+
+<section class="ins-list rv stagger-list">
+  {% for item in items %}
+  <article class="ins-card">
+    <p class="ins-date"><time datetime="{{ item.date }}">{{ item.date_long }}</time><span class="news-tag">{{ item.tag }}</span>{% if item.scope %} <span class="news-tag">{{ item.scope }}</span>{% endif %}</p>
+    <h2><a href="{{ item.url }}">{{ item.title }}</a></h2>
+    <p class="ins-dek">{{ item.summary }}</p>
+    <p><a class="btn-link" href="{{ item.url }}">Read the item &rarr;</a></p>
+  </article>
+  {% else %}
+  <p class="ins-dek"><strong>Nothing published matches.</strong>
+  {% if tag or scope %}No item in {{ month_label }} carries that
+  topic and scope together — that is the whole answer, stated
+  plainly. <a href="{{ month_url }}">See the whole month</a>
+  instead.{% else %}No item was published in {{ month_label }}
+  — that is the whole answer, stated plainly. The
+  <a href="/sentinel-news/archive">archive index</a> lists the
+  months that do hold items.{% endif %}</p>
+  {% endfor %}
+</section>
+
+{% if pages > 1 %}
+<nav class="ins-list rv" aria-label="Archive pages">
+  <p class="ins-dek">Page {{ page }} of {{ pages }} &middot;
+  {% if has_prev %}<a class="btn-link" href="{{ prev_url }}">&larr; Newer</a>{% endif %}
+  {% if has_prev and has_next %} &middot; {% endif %}
+  {% if has_next %}<a class="btn-link" href="{{ next_url }}">Older &rarr;</a>{% endif %}</p>
+</nav>
+{% endif %}
+
+<section class="about-contact rv">
+  <h2>Talk to Sentinel</h2>
+  <p>Kansas City, Missouri &middot; <a href="tel:+18165338418">816-533-8418</a>
+  &middot; <a href="mailto:sentinel@sentinelsafeguard.net">sentinel@sentinelsafeguard.net</a>
+  &middot; <strong>By appointment only</strong> — call, email, or send
+  a message, and a time is set.</p>
+  <p>
+    <a class="btn-link" href="/contact">Send a message &rarr;</a>
+    &nbsp;&nbsp;
+    <a class="btn-link" href="/report-issue">Report an issue &rarr;</a>
+  </p>
+</section>
+{% endblock %}

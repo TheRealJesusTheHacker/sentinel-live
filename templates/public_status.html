@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Service Status{% endblock %}
+{% block description %}Whether Sentinel Safeguard's public services are responding right now — website, Academy, demo, Command, and mail — from a check that runs every ten minutes.{% endblock %}
+{% block og_title %}Service Status — Sentinel Safeguard{% endblock %}
+{% block og_description %}Whether Sentinel Safeguard's public services are responding right now, from an independent check that runs every ten minutes.{% endblock %}
+{% block content %}
+<section class="pagehead rv">
+  <p class="svc-kicker">Service status &middot; Sentinel Safeguard</p>
+  <h1>Are Sentinel&rsquo;s services <span class="grn">responding?</span></h1>
+  <p class="sub">An independent checker on a separate machine
+  probes these public services every ten minutes. This page shows
+  the latest published check — whether each service is responding,
+  and when it was last checked. Nothing else is published here: no
+  addresses, no probe detail, no internals.</p>
+</section>
+
+<section class="svc rv">
+  {% if not public_status.available %}
+  <h2>Status information is not available right now</h2>
+  <p class="svc-what">The latest check has not reached this page,
+  so no service state is shown rather than guessed. The services
+  themselves may well be fine — this page simply has nothing true
+  to say at the moment. For anything urgent, call
+  <a href="tel:+18165338418">816-533-8418</a> or email
+  <a href="mailto:sentinel@sentinelsafeguard.net">sentinel@sentinelsafeguard.net</a>.</p>
+  {% else %}
+  <p class="svc-what">Last checked
+  <strong>{{ public_status.checked_long }}</strong> (Central Time).
+  {% if public_status.stale %}<strong>This check is older than it
+  should be, so treat the states below as the last known, not the
+  current truth, until a fresher check lands.</strong>{% endif %}
+  {% if public_status.all_up %}Every service below was responding
+  at that check.{% else %}At least one service below was not
+  responding at that check — it is shown as it was found, not
+  dressed up.{% endif %}</p>
+  <div class="tablewrap">
+  <table class="status-table">
+    <thead><tr><th scope="col">Service</th>
+    <th scope="col">At the last check</th></tr></thead>
+    <tbody>
+    {% for row in public_status.rows %}
+      <tr>
+        <td>{{ row.label }}</td>
+        <td>{% if row.up %}<span class="badge ok">Responding</span>{% else %}<span class="badge error">Not responding</span>{% endif %}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  <p class="svc-what">The mail delivery check confirms that mail
+  sent to Sentinel actually arrives — it watches the delivery path,
+  not just the mail server&rsquo;s front door. Estate health is
+  the estate&rsquo;s own self-check (things like certificate
+  expiry and backup freshness), reported here only as responding
+  or not.</p>
+  {% endif %}
+  <p class="svc-what">Longer history — uptime over the last 24
+  hours, 7, 30, and 90 days — lives on the
+  <a href="/trust#uptime">Trust Center&rsquo;s uptime record</a>,
+  which this page&rsquo;s checks feed.</p>
+</section>
+
+<section class="about-contact rv">
+  <h2>Something not working for you?</h2>
+  <p>Kansas City, Missouri &middot; <a href="tel:+18165338418">816-533-8418</a>
+  &middot; <strong>By appointment only</strong></p>
+  <p><a class="btn-link" href="/report-issue">Report an issue &rarr;</a>
+  &nbsp;&nbsp;
+  <a class="btn-link" href="/book">Book an appointment &rarr;</a></p>
+</section>
+{% endblock %}

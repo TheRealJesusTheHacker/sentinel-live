@@ -1,0 +1,17 @@
+[Unit]
+Description=Sentinel DEFCON sector briefs — publishes three sector one-pagers per recorded DEFCON change (Round 4 item 12; publish-on-file since 2026-11-08)
+After=network.target
+Wants=network.target
+
+[Service]
+Type=oneshot
+User=svclive
+Group=svclive
+WorkingDirectory=/opt/sentinel-live
+ExecStart=/usr/bin/python3 /opt/sentinel-live/tools/r4/defcon_sector_briefs.py
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/opt/sentinel-live/data
+Environment=PYTHONDONTWRITEBYTECODE=1

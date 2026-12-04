@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+{% block title %}Tools — Passphrase &amp; Password Tools{% endblock %}
+{% block description %}Free tools from Sentinel Safeguard: a passphrase generator and password strength checker that run in your browser, plus a scam checker and domain check.{% endblock %}
+{% block content %}
+<section class="pagehead rv">
+  <h1>Tools — <span class="grn">strong passwords, made here</span></h1>
+  <p class="sub">Two small tools that run entirely in your browser:
+  a passphrase generator and a password strength checker. Use them
+  here, or just take the method — the method is the valuable
+  part.</p>
+  <p class="svc-note"><strong>Nothing leaves your browser.</strong>
+  The generator uses your device's own random number source, the
+  checker reads only what you type into it, and neither tool sends,
+  stores, or logs anything. Reload the page and every trace is
+  gone.</p>
+  <nav class="svc-jump" aria-label="On this page">
+    <a href="#generator">Passphrase Generator</a>
+    <a href="#checker">Strength Checker</a>
+    <a href="#method">The Method</a>
+    <a href="#domain-check">Domain Check</a>
+  </nav>
+</section>
+
+<section class="svc rv" id="generator">
+  <p class="svc-kicker">Tool one</p>
+  <h2>Passphrase generator</h2>
+  <p class="svc-what">A passphrase is a handful of ordinary words in
+  a row — long, easy to type, and hard to guess because the
+  combination is random. Five random words from this page's
+  1,300-word list carry about 52 bits of guessing resistance; six
+  carry about 62. Add a digit and a symbol and it clears most
+  sign-up rules too.</p>
+  <div class="contact-panel">
+    <p class="tool-out" id="pp-out" aria-live="polite">Press Generate.</p>
+    <div class="tool-row">
+      <label for="pp-words">Words
+        <select id="pp-words">
+          <option value="4">4</option>
+          <option value="5" selected>5</option>
+          <option value="6">6</option>
+          <option value="7">7</option>
+        </select></label>
+      <label><input type="checkbox" id="pp-number" checked> Add a digit</label>
+      <label><input type="checkbox" id="pp-symbol"> Add a symbol</label>
+      <label><input type="checkbox" id="pp-caps"> Capitalize a word</label>
+    </div>
+    <div class="tool-row">
+      <button class="btn-send" type="button" id="pp-gen">Generate</button>
+      <button type="button" id="pp-copy">Copy</button>
+      <p class="form-status" id="pp-status" role="status" aria-live="polite"></p>
+    </div>
+    <p class="dim" id="pp-bits"></p>
+  </div>
+</section>
+
+<section class="svc rv" id="checker">
+  <p class="svc-kicker">Tool two</p>
+  <h2>Password strength checker</h2>
+  <p class="svc-what">Type a password — or better, a password you
+  are <em>thinking about</em> — and see the honest math. The
+  estimate below counts the password's length and the size of the
+  character set it draws from, and turns that into the number of
+  guesses an attacker working offline would need on average. It
+  deliberately does <strong>not</strong> punish or reward patterns,
+  dictionary words, or clever substitutions — a real attacker's
+  dictionary knows “P@ssw0rd!” already, so treat any result here as
+  the <em>best case</em>, and length as the part that actually
+  protects you.</p>
+  <div class="contact-panel">
+    <div class="field">
+      <label for="pw-in">Password to check</label>
+      <input id="pw-in" type="password" autocomplete="off" spellcheck="false" maxlength="200" placeholder="Type or paste — it never leaves this page">
+    </div>
+    <div class="tool-meter" aria-hidden="true"><div class="tool-meter-fill" id="pw-fill"></div></div>
+    <p class="svc-what" id="pw-verdict" aria-live="polite">Nothing typed yet.</p>
+    <p class="dim" id="pw-detail"></p>
+  </div>
+  <p class="svc-what">The rules that actually hold up: make it
+  long (a passphrase), make it unique to that one account, keep the
+  set in a password manager, and turn on the second factor wherever
+  one is offered. Complexity theater — swapping a for @ — adds
+  almost nothing.</p>
+</section>
+
+<section class="svc rv" id="scorecard">
+  <p class="svc-kicker">For business owners</p>
+  <h2>The KC Business Security Scorecard</h2>
+  <p class="svc-what">Ten plain questions about passwords,
+  backups, updates, email, Wi-Fi, and devices — a graded
+  scorecard with a per-area breakdown and the three fixes that
+  matter most for your answers. Free, and graded from your
+  answers only.</p>
+  <p><a class="btn-link" href="/security-scorecard">Take the scorecard &rarr;</a></p>
+</section>
+
+<section class="svc rv" id="method">
+  <p class="svc-kicker">Why this works</p>
+  <h2>The method, stated plainly</h2>
+  <div class="svc-cols">
+    <div>
+      <h3>Length beats cleverness</h3>
+      <p>Every extra character multiplies the guesses an attacker
+      needs. A 20-character passphrase of plain words outlasts an
+      8-character knot of symbols by an enormous margin — and you
+      can actually remember it.</p>
+    </div>
+    <div>
+      <h3>Unique beats everything</h3>
+      <p>The most common way accounts fall is a password stolen
+      from one breach being tried everywhere else. A password used
+      in exactly one place can only ever cost you that one
+      place.</p>
+    </div>
+  </div>
+  <p><a class="btn-link" href="/protect-your-data#self-check">Check the rest of your basics &rarr;</a>
+  &nbsp;&nbsp;
+  <a class="btn-link" href="/protect-your-data#phishing-training">Practice spotting phishing &rarr;</a>
+  &nbsp;&nbsp;
+  <a class="btn-link" href="/insights/passphrases-that-actually-hold">Why length beats complexity &rarr;</a></p>
+</section>
+{% include "_hub_scam_check.html" %}
+{% include "_hub_domain_check.html" %}
+{% include "_hub_breach_check.html" %}
+{% endblock %}
+{% block scripts %}
+<script src="/static/js/tools.js?v=20261031-1"></script>
+{% if turnstile_enabled %}<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>{% endif %}
+<script src="/static/js/scam-check.js?v=20261109-1"></script>
+<script src="/static/js/domain-check.js?v=20261031-1"></script>
+<script src="/static/js/breach-check.js?v=20261031-1"></script>
+<script src="/static/js/breach-watch.js?v=20261031-1"></script>
+{% endblock %}

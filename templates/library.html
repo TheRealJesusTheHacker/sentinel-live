@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Cybersecurity Library{% endblock %}
+{% block description %}Cybersecurity library from Sentinel Safeguard in Kansas City: plain-language guides to passkeys, MFA, invoice fraud, backups, scams, and password managers.{% endblock %}
+{% block og_title %}Plain-Language Security Library — Sentinel Safeguard{% endblock %}
+{% block og_description %}Evergreen security explainers in plain language: what each threat or tool actually is, and what to do about it.{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="/static/stories.css?v=20261107-1">
+{% endblock %}
+{% block content %}
+<section class="pagehead rv">
+  <p class="wwf-kicker">Learn &middot; the library</p>
+  <h1>Plain-Language <span class="grn">Security Library</span></h1>
+  <p class="sub">Evergreen explainers, written the way Sentinel
+  explains things in the room: what the thing actually is, why it
+  matters, and what to do about it — no jargon billed by the hour,
+  no invented statistics. Each explainer links the service that
+  does this work and the free
+  <a href="/security-scorecard">Security Scorecard</a>.
+  When a guide points at work you would rather hand off, the
+  services behind it are
+  <a href="/services/penetration-testing">penetration testing in Kansas City</a>,
+  <a href="/services/cybersecurity-consulting">cybersecurity consulting</a>, and
+  <a href="/services">all Sentinel Safeguard services</a> for the
+  <a href="/service-areas">Kansas City metro service areas</a>.</p>
+</section>
+
+<section class="ins-list stagger-list rv">
+  {% for item in library_items %}
+  <article class="ins-card">
+    <p class="ins-date"><span class="wwf-service">{{ item.service }}</span></p>
+    <h2><a href="{{ item.url }}">{{ item.title_en }}</a></h2>
+    <p class="ins-dek">{{ item.dek_en }}</p>
+    <p><a class="btn-link" href="{{ item.url }}">Read the explainer &rarr;</a></p>
+  </article>
+  {% else %}
+  <p class="wwf-empty">The first explainers are on their way.</p>
+  {% endfor %}
+</section>
+
+<section class="svc rv">
+  <p class="svc-kicker">Print &middot; free</p>
+  <h2>Take a checklist with you</h2>
+  <p class="svc-what">Two one-page checklists, free to print and
+  share — no email gate, no sign-up wall:</p>
+  <p><a class="btn-link" href="/static/downloads/home-network-safety.pdf" download>Home Network Safety Checklist (PDF) &rarr;</a>
+  &nbsp;&nbsp;
+  <a class="btn-link" href="/static/downloads/small-business-first-week.pdf" download>Small Business First-Week Security Checklist (PDF) &rarr;</a></p>
+</section>
+
+<section class="about-contact rv">
+  <h2>Talk to Sentinel</h2>
+  <p>Kansas City, Missouri &middot; <a href="tel:+18165338418">816-533-8418</a>
+  &middot; <a href="mailto:sentinel@sentinelsafeguard.net">sentinel@sentinelsafeguard.net</a>
+  &middot; <strong>By appointment only</strong> — call, email, or send
+  a message, and a time is set.</p>
+  <p>
+    <a class="btn-link" href="/contact">Send a message &rarr;</a>
+    &nbsp;&nbsp;
+    <a class="btn-link" href="/report-issue">Report an issue &rarr;</a>
+  </p>
+</section>
+{% endblock %}

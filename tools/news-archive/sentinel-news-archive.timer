@@ -1,0 +1,9 @@
+[Unit]
+Description=Run the Sentinel News 12-month archival monthly on the 1st, 05:45 America/Chicago (R2-11; ahead of the 06:15 estate self-report so its desk-size line sees fresh counts)
+
+[Timer]
+OnCalendar=*-*-01 05:45:00 America/Chicago
+Persistent=true
+
+[Install]
+WantedBy=timers.target

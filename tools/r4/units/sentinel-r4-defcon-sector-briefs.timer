@@ -1,0 +1,9 @@
+[Unit]
+Description=Run Sentinel DEFCON sector briefs every 30 minutes (offset from the Round 3 DEFCON detector's :00/:10/... cadence)
+
+[Timer]
+OnCalendar=*-*-* *:07,37:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

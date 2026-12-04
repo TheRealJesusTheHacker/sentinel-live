@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block robots %}noindex, nofollow{% endblock %}
+{% block title %}Newsletter Unsubscribe{% endblock %}
+{% block description %}Unsubscribe an address from Sentinel News, the Sentinel Safeguard email newsletter.{% endblock %}
+{% block content %}
+<section class="pagehead rv">
+  <h1>Sentinel <span class="grn">News</span> — unsubscribe</h1>
+</section>
+<section class="svc rv">
+{% if nl_unsub_mode == "done" %}
+  <h2>You are unsubscribed</h2>
+  <p class="svc-what">If this address was subscribed to the
+  Sentinel News email newsletter, it has been unsubscribed — no
+  more issues will be sent to it. You can sign up again any time
+  on the <a href="/sentinel-news">Sentinel News page</a>.</p>
+{% elif nl_unsub_mode == "mailed" %}
+  <h2>Check your email</h2>
+  <p class="svc-what">If that address is subscribed to the
+  Sentinel News email newsletter, an email with a one-click
+  unsubscribe link is on its way to it — opening the link
+  finishes the unsubscribe. If no email arrives, the address
+  was not subscribed, and nothing has changed either way.</p>
+{% else %}
+  <h2>Unsubscribe from the newsletter</h2>
+  <p class="svc-what">Enter the email address that receives the
+  Sentinel News newsletter. If it is subscribed, Sentinel sends
+  it an email with a one-click unsubscribe link — opening that
+  link is all it takes. The answer here is the same whether or
+  not the address is subscribed.</p>
+  <div class="contact-panel">
+    <form class="contact-form" id="nl-unsub-form" method="post" action="/newsletter/unsubscribe">
+      <div class="field field-wide"><label for="nl-unsub-email">Email address</label><input id="nl-unsub-email" name="email" type="email" autocomplete="email" required maxlength="160"></div>
+      {% if turnstile_enabled %}<div class="field field-wide"><div class="cf-turnstile" data-theme="dark" data-size="flexible" data-sitekey="0x4AAAAAAFuAUo_GmKdNKvjF"></div></div>{% endif %}
+      <div class="form-foot"><button class="btn-send" type="submit" id="nl-unsub-submit">Email me the unsubscribe link</button><p class="form-status" id="nl-unsub-status" role="status" aria-live="polite"></p></div>
+      <noscript><p class="form-status">This form needs JavaScript — the bot check cannot run without it.</p></noscript>
+    </form>
+  </div>
+{% endif %}
+</section>
+{% endblock %}
+{% block scripts %}
+{% if nl_unsub_mode == "form" %}
+{% if turnstile_enabled %}<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>{% endif %}
+<script src="/static/js/newsletter-unsubscribe.js?v=20261102-1"></script>
+{% endif %}
+{% endblock %}

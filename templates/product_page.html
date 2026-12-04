@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+{% block title %}{{ fp.name }} — product page{% endblock %}
+{% block description %}{{ fp.meta_description }}{% endblock %}
+{% block og_title %}{{ fp.name }} — Sentinel Safeguard{% endblock %}
+{% block og_description %}{{ fp.meta_description }}{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="/static/downloads.css?v=20261202-1">
+<link rel="stylesheet" href="/static/flagship.css?v=20261126-1">
+{% endblock %}
+{% block content %}
+<section class="svc rv">
+  <p class="svc-kicker">Product</p>
+  <h1>{{ fp.name }}</h1>
+  <p class="svc-what">{{ fp.tagline }}</p>
+  {% if fp.verified %}<p class="vb-mark">Verified build — Android edition signed &middot; downloads hash-verified &middot; source published</p>{% endif %}
+  {% if fp.description %}<p>{{ fp.description }}</p>{% endif %}
+  {% if fp.product.updated_display %}<p class="dl-updated">Last updated {{ fp.product.updated_display }}</p>{% endif %}
+</section>
+
+{% if fp.shots %}
+<section class="svc rv">
+  <h2>Screenshots</h2>
+  <p>Real captures from this product's own release testing — nothing
+  staged, nothing rendered for the page.</p>
+  <div class="fp-shots">
+    {% for s in fp.shots %}
+    <figure>
+      <img src="/static/img/products/{{ s.file }}" alt="{{ fp.name }} screenshot" loading="lazy">
+      <figcaption>{{ s.caption }}</figcaption>
+    </figure>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<section class="svc rv">
+  <h2>Downloads</h2>
+  <div class="dl-rows">
+    {% for e in fp.product.editions %}
+    <div class="dl-row">
+      <div class="dl-meta">
+        <span class="dl-edition">{{ e.label }}</span>
+        <span class="dl-ver">Version {{ e.version }} &middot; {{ e.kind }} &middot; {{ e.size_display }}</span>
+        <span class="dl-hash">SHA-256 <code title="{{ e.sha256 }}">{{ e.sha256[:16] }}&hellip;</code></span>
+        {% if e.note %}<span class="dl-note">{{ e.note }}</span>{% endif %}
+      </div>
+      <a class="dl-btn" href="/static/downloads/{{ e.file }}" download>Download</a>
+    </div>
+    {% endfor %}
+  </div>
+  {% if fp.product.previous %}
+  <details class="dl-prev">
+    <summary>Previous versions — archive</summary>
+    <p class="dl-prev-note">Archived builds, kept for reference. The current version is the download at the top.</p>
+    <div class="dl-rows">
+      {% for e in fp.product.previous %}
+      <div class="dl-row dl-row-prev">
+        <div class="dl-meta">
+          <span class="dl-edition">{{ e.label }}</span><span class="dl-arch">Archive</span>
+          <span class="dl-ver">Version {{ e.version }} &middot; {{ e.kind }} &middot; {{ e.size_display }}{% if e.date_display %} &middot; {{ e.date_display }}{% endif %}</span>
+          <span class="dl-hash">SHA-256 <code title="{{ e.sha256 }}">{{ e.sha256[:16] }}&hellip;</code></span>
+          {% if e.note %}<span class="dl-note">{{ e.note }}</span>{% endif %}
+        </div>
+        <a class="dl-arch-link" href="/static/downloads/{{ e.file }}" download>Download archived build</a>
+      </div>
+      {% endfor %}
+    </div>
+  </details>
+  {% endif %}
+</section>
+
+<section class="svc rv">
+  <h2>System requirements</h2>
+  <ul class="fp-reqs">
+    {% if fp.has_android %}<li><strong>Android:</strong> {{ fp.android_min }}. One APK, direct from this site — no app store needed.</li>{% endif %}
+    {% if fp.has_exe %}<li><strong>Windows:</strong> the .exe edition above.</li>{% endif %}
+    {% if fp.has_deb %}<li><strong>Linux:</strong> the .deb package above, for Debian/Ubuntu-family systems.</li>{% endif %}
+    {% if fp.has_zip %}<li><strong>Portable:</strong> the .zip edition above — unzip and run, nothing to install.</li>{% endif %}
+    {% if not fp.has_android %}<li>Windows only — there is no Android or Linux edition of {{ fp.name }}.</li>{% endif %}
+  </ul>
+</section>
+
+<section class="svc rv">
+  <h2>Install steps</h2>
+  <ol class="fp-steps">
+    <li>Download the edition you want from the Downloads section above — the same files are on the <a href="/products">/products</a> shelf.</li>
+    {% if fp.has_android %}<li><strong>Android:</strong> open the APK. Android asks you to allow installs from the app you downloaded it with (your browser or Files) — allow it for this install, then tap Install.</li>{% endif %}
+    {% if fp.has_exe %}<li><strong>Windows:</strong> run the .exe and follow the prompts.</li>{% endif %}
+    {% if fp.has_deb %}<li><strong>Linux:</strong> install the .deb with your package manager — for example <code>sudo apt install ./the-file-you-downloaded.deb</code>.</li>{% endif %}
+    {% if fp.has_zip %}<li><strong>Portable .zip:</strong> unzip it and run the app inside — no installer.</li>{% endif %}
+    {% if fp.biometric %}<li>Open the app. Fingerprint unlock offers itself automatically the first time — accept it for one-touch sign-in, or dismiss it and sign in with your username and password.</li>{% endif %}
+    {% if fp.has_android %}<li>Updates install straight over the top: same package, same signing key, your data stays put — nothing to uninstall first.</li>{% endif %}
+  </ol>
+</section>
+
+<section class="svc rv">
+  <h2>Verify this build</h2>
+  {% if fp.verified %}
+  <p>This product carries the <strong>Verified build</strong> mark
+  because all three checks hold — and each one is checkable from
+  this page:</p>
+  <ul class="fp-reqs">
+    <li><strong>Signed.</strong> The Android edition is signed with
+    the Sentinel custody key. Signing certificate SHA-256:
+    <code class="fp-signhash">{{ fp.signer_sha256 }}</code></li>
+    <li><strong>Hash-verified.</strong> Every download above lists
+    the SHA-256 the release pipeline verified against the file
+    actually served here. Hash your copy and compare — a match
+    means the file on your machine is byte-for-byte the published
+    file.</li>
+    <li><strong>Source published.</strong> The full source snapshot
+    is on the catalog card below — an archive and the complete git
+    bundle, stamped with its version, date and commit.</li>
+  </ul>
+  {% else %}
+  <p>{{ fp.name }} does <strong>not</strong> carry the Verified
+  build mark. Two of the three checks hold — every download above
+  is hash-verified against the file actually served here, and the
+  full source snapshot is published below — but its Windows builds
+  are not code-signed, so Windows will warn that the publisher is
+  unknown. Until a code-signing certificate is in place, the
+  SHA-256 fingerprints above are the check that your copy is the
+  published file.</p>
+  {% endif %}
+  {% if fp.catalog.repo_files %}
+  <div class="dl-rows">
+    {% for f in fp.catalog.repo_files %}
+    <div class="dl-row">
+      <div class="dl-meta">
+        <span class="dl-edition">{{ f.label }}</span>
+        <span class="dl-ver">{{ f.size_display }}</span>
+        <span class="dl-hash">SHA-256 <code title="{{ f.sha256 }}">{{ f.sha256[:16] }}&hellip;</code></span>
+      </div>
+      <a class="dl-btn" href="/static/downloads/{{ f.file }}" download>Download</a>
+    </div>
+    {% endfor %}
+  </div>
+  {% if fp.catalog.repo_snapshot %}<p class="dl-note">Source snapshot: {% if fp.catalog.repo_snapshot.version %}version {{ fp.catalog.repo_snapshot.version }} &middot; {% endif %}{{ fp.catalog.repo_snapshot.date_display }} &middot; commit <code>{{ fp.catalog.repo_snapshot.commit_short }}</code></p>{% endif %}
+  {% endif %}
+</section>
+
+{% if fp.product.releases %}
+<section class="svc rv">
+  <h2>What's new</h2>
+  {% for r in fp.product.releases %}
+  <div class="dl-notes">
+    <span class="dl-notes-h">Version {{ r.version }}</span>
+    <span class="dl-notes-d">{{ r.date_display }}</span>
+    <p>{{ r.notes }}</p>
+  </div>
+  {% endfor %}
+</section>
+{% endif %}
+
+<section class="svc rv">
+  <p><a href="/products">&larr; Back to /products</a> &middot;
+  <a href="{{ fp.es_path }}">Esta página en español</a></p>
+</section>
+{% endblock %}

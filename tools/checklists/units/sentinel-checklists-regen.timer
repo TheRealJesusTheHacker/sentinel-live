@@ -1,0 +1,10 @@
+[Unit]
+Description=Run Sentinel checklist PDF hash-watch every 10 minutes (the sitemap-regen cadence)
+
+[Timer]
+OnBootSec=5min
+OnUnitActiveSec=10min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,158 @@
+<section class="svc rv hub-section" id="uptime">
+<section class="pagehead rv">
+  <h2>Historial de disponibilidad — <span class="grn">día a día, desde el registro de comprobaciones</span></h2>
+  <p class="sub">Esta página es el historial detrás de la
+  <a href="/book#availability">página de disponibilidad</a>: el
+  mismo monitor comprueba cada servicio de abajo más o menos
+  cada cinco minutos, y esta página suma esas comprobaciones
+  día a día. Nada se estima ni se rellena para los días en que
+  las comprobaciones no corrieron.</p>
+</section>
+
+{% if not uptime.available %}
+<section class="svc rv">
+  <p class="svc-note"><strong>Todavía no hay historial.</strong>
+  El registro del monitor aún no tiene entradas, así que esta
+  página no tiene nada honesto que mostrar. El historial
+  empieza el día en que empiezan las comprobaciones, y esta
+  página crece a medida que los registros se acumulan hacia
+  los 90 días.</p>
+</section>
+{% else %}
+<section class="svc rv">
+  <p class="svc-kicker">Historial desde {{ uptime.since_long }}</p>
+  <h2>El registro hasta ahora</h2>
+  <p class="svc-what">Historial desde {{ uptime.since_long }} —
+  esta página crece a medida que los registros se acumulan
+  hacia los 90 días; nunca muestra un día que las
+  comprobaciones no cubrieron. Última comprobación:
+  {{ uptime.last_long }} (America/Chicago).
+  {% if uptime.stale %}<strong>Eso fue hace más tiempo del que
+  las comprobaciones deberían tardar</strong> — trata el último
+  día como el último conocido, no como el actual, hasta que
+  llegue una comprobación más reciente.{% endif %}
+  El porcentaje de un día es la parte de los ciclos de
+  comprobación de ese servicio que volvieron respondiendo por
+  completo ese día. Un incidente es un tramo de comprobaciones
+  que no respondieron por completo, contado una sola vez dure
+  lo que dure.</p>
+  <div class="tablewrap">
+  <table class="status-table">
+    <thead><tr><th scope="col">Servicio</th><th scope="col">Disponibilidad en este registro</th><th scope="col">Comprobaciones</th><th scope="col">Incidentes</th></tr></thead>
+    <tbody>
+    {% for row in uptime.totals %}
+      <tr>
+        <td>{{ row.label }}</td>
+        <td>{% if row.pct is not none %}<span data-roll="{{ row.pct }}">{{ row.pct }}%</span>{% else %}—{% endif %}</td>
+        <td>{{ row.checks }}</td>
+        <td>{{ row.incidents }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% if uptime.chart %}
+  <h3>Disponibilidad diaria frente al objetivo del 99.9%</h3>
+  <p class="svc-what">La disponibilidad de cada día en todos
+  los servicios de arriba, reunida del mismo registro de
+  comprobaciones. La línea blanca discontinua es el objetivo
+  declarado: <strong>99.9%</strong>. La escala del gráfico va
+  del 90% al 100% para que el movimiento cerca de la parte
+  alta se siga leyendo — no empieza en cero, y lo dice aquí en
+  vez de halagar la línea.</p>
+  <svg class="slo-chart" viewBox="0 0 620 130" role="img" aria-label="Gráfico del historial de disponibilidad diaria con la línea del objetivo del 99.9 por ciento">
+    <line class="slo-target-line" x1="30" y1="{{ uptime.chart.target_y }}" x2="590" y2="{{ uptime.chart.target_y }}"></line>
+    <text x="592" y="{{ uptime.chart.target_y }}" dy="4">99.9%</text>
+    <polyline class="slo-line" points="{{ uptime.chart.points }}"></polyline>
+  </svg>
+  {% endif %}
+</section>
+
+<section class="svc rv">
+  <p class="svc-kicker">Por día</p>
+  <h2>Cada día, tal como se registró</h2>
+  <div class="tablewrap">
+  <table class="status-table">
+    <thead><tr><th scope="col">Día</th>{% for row in uptime.totals %}<th scope="col">{{ row.label }}</th>{% endfor %}<th scope="col">Incidentes</th></tr></thead>
+    <tbody>
+    {% for day in uptime.days %}
+      <tr>
+        <td>{{ day.date_long }}</td>
+        {% for cell in day.cells %}<td>{% if cell.pct is not none %}{{ cell.pct }}%{% else %}—{% endif %}</td>{% endfor %}
+        <td>{{ day.incidents }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  <p class="dim">Un guion significa que el monitor no registró
+  ninguna comprobación para ese servicio ese día — el día se
+  muestra tal como es, sin suavizarlo. Los días son días de
+  America/Chicago.</p>
+  <p><a class="btn-link" href="/book#availability">Ver la disponibilidad actual &rarr;</a>
+  &nbsp;&nbsp;
+  <a class="btn-link" href="/es/confianza">Visitar el Centro de confianza &rarr;</a></p>
+</section>
+{% endif %}
+
+{% if watchdog %}
+{% if watchdog.slo %}
+<section class="svc rv">
+  <p class="svc-kicker">Nuestro objetivo de nivel de servicio</p>
+  <h2>Disponibilidad, medida contra un objetivo declarado</h2>
+  <div class="slo-headline">
+    <span class="slo-big"><span data-roll="{{ watchdog.slo.headline_pct }}">{{ watchdog.slo.headline_pct }}%</span></span>
+    <p class="slo-target-note svc-what">Disponibilidad de
+    {{ watchdog.slo.headline_label }}
+    en la ventana «{{ watchdog.slo.window | lower }}», según las
+    comprobaciones independientes fuera del servidor de abajo.
+    El objetivo declarado de Sentinel
+    es <strong>99.9%</strong> — el objetivo estándar de la
+    industria, adoptado aquí porque las ventanas registradas
+    están en él o cerca de él y porque un objetivo del que el
+    registro no puede hablar sería un eslogan, no una
+    promesa. {% if watchdog.slo.headline_met %}<span class="slo-met">En el objetivo en esta ventana.</span>{% else %}<span class="slo-missed">Por debajo del objetivo en esta ventana — el registro de abajo muestra exactamente dónde.</span>{% endif %}
+    La cifra de cada superficie está en la tabla de abajo; el
+    titular nunca es una media que pueda esconder una
+    superficie débil.</p>
+  </div>
+</section>
+{% endif %}
+<section class="svc rv">
+  <p class="svc-kicker">Comprobaciones independientes fuera del servidor — desde {{ watchdog.history_since_long }}</p>
+  <h2>Comprobado desde fuera, por una máquina separada</h2>
+  <p class="svc-what">Un segundo comprobador corre en una
+  máquina distinta, completamente fuera de este servidor, y
+  sondea cada superficie pública desde fuera más o menos cada
+  diez minutos — incluido el caso en que el propio servidor no
+  puede reportar nada. Su registro empezó el
+  {{ watchdog.history_since_long }} y crece hacia los 90 días;
+  nada anterior a esa fecha se afirma ni se rellena. Resumen
+  actualizado el {{ watchdog.generated_long }} (America/Chicago).
+  {% if watchdog.stale %}<strong>Esa actualización es más
+  antigua de lo que las comprobaciones deberían
+  permitir</strong> — trata los estados de abajo como los
+  últimos conocidos, no como los actuales, hasta que llegue un
+  resumen más reciente.{% endif %}
+  El porcentaje de una ventana es la parte de las
+  comprobaciones externas de esa superficie que respondieron
+  como se esperaba dentro de la ventana; cuando una ventana es
+  más ancha que el registro, el tramo realmente cubierto se
+  declara bajo la cifra.</p>
+  <div class="tablewrap">
+  <table class="status-table">
+    <thead><tr><th scope="col">Servicio</th><th scope="col">Ahora</th>{% for w in watchdog.windows %}<th scope="col">{{ w }}</th>{% endfor %}</tr></thead>
+    <tbody>
+    {% for row in watchdog.rows %}
+      <tr>
+        <td>{{ row.label }}</td>
+        <td>{{ row.state }} desde {{ row.since_long }}</td>
+        {% for win in row.windows %}<td>{% if win.pct is not none %}<span data-roll="{{ win.pct }}">{{ win.pct }}%</span><br><span class="dim">{{ win.checks }} comprobaciones · {{ win.span_label }}</span>{% if loop.index == 3 and row.slo_met is not none %}<br>{% if row.slo_met %}<span class="slo-met">cumple el objetivo del 99.9%</span>{% else %}<span class="slo-missed">por debajo del objetivo del 99.9%</span>{% endif %}{% endif %}{% else %}—<br><span class="dim">sin comprobaciones todavía</span>{% endif %}</td>{% endfor %}
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</section>
+{% endif %}
+</section>

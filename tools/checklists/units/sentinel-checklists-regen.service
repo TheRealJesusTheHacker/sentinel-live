@@ -1,0 +1,17 @@
+[Unit]
+Description=Sentinel checklist PDFs — hash-watch regeneration (rebuilds static/downloads PDFs when checklists/*.md change)
+After=network.target
+Wants=network.target
+
+[Service]
+Type=oneshot
+User=svclive
+Group=svclive
+WorkingDirectory=/opt/sentinel-live
+ExecStart=/usr/bin/python3 /opt/sentinel-live/tools/checklists/checklists_regen.py
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/opt/sentinel-live/static/downloads /opt/sentinel-live/data
+Environment=PYTHONDONTWRITEBYTECODE=1

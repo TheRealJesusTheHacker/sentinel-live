@@ -1,0 +1,114 @@
+{% extends "base_es.html" %}
+{% block title %}Recomendar un negocio{% endblock %}
+{% block description %}¿Conoces un negocio del área metropolitana de Kansas City que necesita ayuda de ciberseguridad, TI o seguridad? Nómbralo aquí y dinos quién te envió.{% endblock %}
+{% block content %}
+<section class="pagehead rv">
+  <h1>Recomienda un negocio — <span class="grn">apúntalos hacia nosotros</span></h1>
+  <p class="sub">¿Conoces un negocio en el área metropolitana de
+  Kansas City que necesita ayuda con ciberseguridad, TI o
+  seguridad — y no tiene a nadie que se ocupe de ello? Dile a
+  Sentinel quiénes son, qué necesitan y quién te envió.
+  <strong>Una recomendación por sí sola no trae ningún
+  descuento.</strong> Los precios Friends — 20% de descuento,
+  mostrado como una línea explícita en la cotización — se
+  aplican solo a un cliente cuyo registro Skyler Henderson,
+  el dueño de Sentinel, haya marcado Friends personalmente.
+  Solo él asigna el estatus Friends y Family, por cada
+  registro de cliente, y una recomendación nunca lo asigna:
+  enviar este formulario registra la recomendación, y ningún
+  precio se deriva de ello automáticamente.</p>
+  <nav class="svc-jump" aria-label="En esta página">
+    <a href="#refer">Hacer una recomendación</a>
+    <a href="#friends-pricing">Precios Friends</a>
+    <a href="#after">Después de recomendar</a>
+    <a href="/es/contacto">Contactar a Sentinel</a>
+  </nav>
+</section>
+
+<section class="svc rv" id="refer">
+  <p class="svc-kicker">El formulario</p>
+  <h2>Haz una recomendación</h2>
+  <p class="svc-what">Cuatro cosas, y solo cuatro: tu nombre,
+  cómo contactarte si Sentinel necesita hacer una pregunta
+  (opcional), el negocio que recomiendas y, brevemente, qué
+  necesita. Nada de esto inscribe al negocio en nada — Sentinel
+  se comunica una vez, se presenta, y el negocio decide por sí
+  mismo.</p>
+  <div class="contact-panel">
+    <form class="contact-form" id="refer-form">
+      <div class="field"><label for="rf-name">Tu nombre</label><input id="rf-name" name="referrer_name" type="text" autocomplete="name" required maxlength="120"></div>
+      <div class="field"><label for="rf-contact">Cómo contactarte <span class="optional">(opcional)</span></label><input id="rf-contact" name="referrer_contact" type="text" autocomplete="email" maxlength="160" placeholder="Correo o teléfono — solo si Sentinel debe darte seguimiento"></div>
+      <div class="field field-wide"><label for="rf-business">Negocio que recomiendas</label><input id="rf-business" name="business" type="text" required maxlength="160"></div>
+      <div class="field field-wide"><label for="rf-details">Por qué — ¿qué necesitan?</label><textarea id="rf-details" name="details" rows="4" required maxlength="2000" placeholder="Una oración o dos: qué está pasando, o qué han dicho que necesitan."></textarea></div>
+      {% if turnstile_enabled %}<div class="field field-wide"><div class="cf-turnstile" data-theme="dark" data-size="flexible" data-sitekey="0x4AAAAAAFuAUo_GmKdNKvjF"></div></div>{% endif %}
+      <div class="form-foot"><button class="btn-send" type="submit" id="rf-submit">Enviar recomendación</button><p class="form-status" id="rf-status" role="status" aria-live="polite"></p></div>
+      <noscript><p class="form-status">Este formulario necesita JavaScript — escribe a sentinel@sentinelsafeguard.net o llama al 816-533-8418.</p></noscript>
+    </form>
+  </div>
+</section>
+
+<section class="svc rv" id="friends-pricing">
+  <p class="svc-kicker">El programa</p>
+  <h2>Precios Friends, con honestidad</h2>
+  <p class="svc-what">Dinos quién te envió. Así es exactamente
+  cómo funcionan los precios Friends, sin adornos: el estatus
+  Friends no es una recompensa por recomendar, y nunca es
+  automático.</p>
+  <p class="svc-what">La recomendación llega con tu nombre
+  registrado como la persona que la hizo. Sentinel revisa la
+  recomendación — que el negocio sea real, que la recomendación
+  sea genuina — y esa revisión no decide nada sobre precios.
+  Solo Skyler Henderson, el dueño de Sentinel, personalmente,
+  asigna el estatus Friends o Family, por cada registro de
+  cliente — nadie ni nada más lo hace, y no todo negocio
+  recomendado lo recibe. Enviar el formulario no aplica ningún
+  precio por sí solo, y Sentinel nunca promete un precio antes
+  de haber visto el trabajo.</p>
+  <p class="svc-what">Cuando un cliente cuyo registro el dueño
+  ha marcado Friends personalmente recibe una cotización, el
+  20% aparece como su propia línea explícita en esa cotización
+  — el negocio ve el precio estándar, la línea Friends y el
+  total, a la vista. No hay ningún pago ni comisión para la
+  persona que recomienda.</p>
+</section>
+
+<section class="svc rv" id="after">
+  <p class="svc-kicker">Siguiente</p>
+  <h2>Qué pasa después de recomendar</h2>
+  <p class="svc-what">La recomendación llega directamente a
+  Sentinel como una recomendación, con tu nombre registrado como
+  la persona que la hizo — así sabe Sentinel a quién agradecer.
+  Sentinel se comunica con el negocio, dice quién lo apuntó en
+  su dirección y ofrece una primera conversación. Si algo sigue
+  de ahí es decisión enteramente del negocio, y cómo funciona un
+  trabajo a partir de ahí está explicado en
+  <a href="/how-it-works">Cómo funciona</a>.</p>
+  <p class="svc-what">¿Recomiendas tu propio negocio? Sáltate el
+  paso intermedio — <a href="/es/contacto">contacta a Sentinel
+  directamente</a> o <a href="/es/reservar">reserva una
+  cita</a>.</p>
+  <p><a class="btn-link" href="/who-we-protect">Mira a quién protege Sentinel &rarr;</a></p>
+</section>
+
+<section class="svc rv" id="share">
+  <p class="svc-kicker">Compártelo</p>
+  <h2>La tarjeta de recomendación</h2>
+  <p class="svc-what">¿Prefieres entregar algo en persona? La
+  <a href="/es/recomendar/tarjeta">tarjeta de recomendación</a>
+  es una página limpia para imprimir — y un PDF listo
+  (<a href="/static/downloads/referral-card-es.pdf">PDF de la
+  tarjeta</a>) — con el bloque de contacto de Sentinel y la
+  dirección de recomendación, además de una línea para escribir
+  tu nombre y que Sentinel sepa quién los envió. También puedes
+  compartir el enlace mismo:
+  <strong>sentinelsafeguard.net/refer</strong> — añade tu nombre
+  como <strong>?ref=TuNombre</strong> y el formulario completa
+  el campo de tu nombre por ellos. La tarjeta no promete nada
+  sobre precios: simplemente apunta a un negocio que necesita
+  ayuda hacia un negocio que la ofrece.</p>
+</section>
+{% endblock %}
+{% block scripts %}
+{% if turnstile_enabled %}<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>{% endif %}
+<script src="/static/js/refer.js?v=20261031-1"></script>
+{% endblock %}

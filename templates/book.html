@@ -1,0 +1,167 @@
+{% extends "base.html" %}
+{% block title %}Book an Appointment in Kansas City{% endblock %}
+{% block description %}Book an appointment with Sentinel Safeguard — request a time for cybersecurity, IT, or security work in the Kansas City metro. By appointment only.{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="/static/growth.css?v=20261107-2">
+{% endblock %}
+{% block content %}
+<section class="pagehead rv">
+  <h1>Book an appointment — <span class="grn">request a time</span></h1>
+  <p class="sub">Sentinel works <strong>by appointment only</strong> —
+  there are no walk-ins. This form sends a booking
+  <strong>request</strong>: it does not confirm a slot, and nothing
+  is booked until Sentinel confirms it. <strong>Sentinel confirms
+  every appointment by phone or email</strong> — the date and time
+  window you pick are the preference Sentinel works from when that
+  confirmation happens. Times on this page are Central Time
+  (America/Chicago).</p>
+  <nav class="svc-jump" aria-label="On this page">
+    <a href="#book">Request an Appointment</a>
+    <a href="#open-times">Open Times</a>
+    <a href="#what-happens-next">What Happens Next</a>
+    <a href="#after-you-book">After You Book</a>
+    <a href="#direct">Call or Email</a>
+    <a href="#emergencies">Emergencies</a>
+  </nav>
+</section>
+
+<section class="svc rv" id="book">
+  <p class="svc-kicker">The form</p>
+  <h2>Request an appointment</h2>
+  <p class="svc-what">Pick the service, a date, and a time window
+  that suit you, and say how Sentinel can reach you — a phone
+  number, an email, or both. Sentinel confirms every appointment
+  by phone or email before the time is set.</p>
+  {% if est_prefill %}
+  <div class="est-prefill" id="est-prefill">
+    <p class="svc-kicker">From the price estimator</p>
+    <p class="svc-what">You were pricing
+    <strong>{{ est_prefill.services | join(", ") }}</strong> in
+    the <a href="/prices#estimator">ballpark estimator</a>, so
+    that choice is carried into this form below. It is a
+    ballpark only — your final quote follows a free assessment,
+    in writing, before any work begins.</p>
+    <p class="est-out">{{ est_prefill.note }}</p>
+  </div>
+  {% endif %}
+  <div class="contact-panel">
+    <form class="contact-form" id="book-form">
+      <div class="field"><label for="bk-name">Your name</label><input id="bk-name" name="name" type="text" autocomplete="name" required maxlength="120"></div>
+      <div class="field"><label for="bk-phone">Phone <span class="optional">(or email)</span></label><input id="bk-phone" name="phone" type="tel" autocomplete="tel" maxlength="40"></div>
+      <div class="field"><label for="bk-email">Email <span class="optional">(or phone)</span></label><input id="bk-email" name="email" type="email" autocomplete="email" maxlength="160"></div>
+      <div class="field"><label for="bk-service">Service</label><select id="bk-service" name="service" required><option value="">Choose one…</option><option{% if est_prefill and est_prefill.book_service == "Penetration testing" %} selected{% endif %}>Penetration testing</option><option{% if est_prefill and est_prefill.book_service == "Cybersecurity & IT" %} selected{% endif %}>Cybersecurity &amp; IT</option><option{% if est_prefill and est_prefill.book_service == "Security installs" %} selected{% endif %}>Security installs</option><option{% if est_prefill and est_prefill.book_service == "Incident response" %} selected{% endif %}>Incident response</option><option>Custom websites &amp; software</option><option>Not sure yet</option></select></div>
+      <div class="field"><label for="bk-pref-date">Preferred date</label><input id="bk-pref-date" name="pref_date" type="date" required></div>
+      <div class="field"><label for="bk-pref-window">Preferred time window</label><select id="bk-pref-window" name="pref_window" required><option value="">Choose one…</option><option>Morning</option><option>Afternoon</option><option>Evening</option></select></div>
+      <div class="field field-wide"><label for="bk-details">Brief details <span class="optional">(optional)</span></label><textarea id="bk-details" name="details" rows="4" maxlength="2000" placeholder="What is the appointment about? A sentence or two is plenty.">{% if est_prefill %}{{ est_prefill.note }}{% endif %}</textarea></div>
+      <div class="field field-wide"><p class="svc-what">Time windows are Central Time (America/Chicago). At least one of phone or email is needed — that is how the appointment gets confirmed.</p></div>
+      {% if turnstile_enabled %}<div class="field field-wide"><div class="cf-turnstile" data-theme="dark" data-size="flexible" data-sitekey="0x4AAAAAAFuAUo_GmKdNKvjF"></div></div>{% endif %}
+      <div class="form-foot"><button class="btn-send" type="submit" id="bk-submit">Request appointment</button><p class="form-status" id="bk-status" role="status" aria-live="polite"></p></div>
+      <noscript><p class="form-status">This form needs JavaScript — email sentinel@sentinelsafeguard.net or call 816-533-8418 instead.</p></noscript>
+    </form>
+  </div>
+</section>
+
+
+<section class="svc rv" id="what-happens-next">
+  <p class="svc-kicker">What happens next</p>
+  <h2>Three steps, no surprises</h2>
+  <div class="svc-cols">
+    <div><h3>1. We confirm the appointment</h3><p>Sentinel confirms every
+    appointment by phone or email. The confirmation is what sets the
+    time — if the date or window you picked cannot work, that is
+    settled in the same conversation.</p></div>
+    <div><h3>2. We scope it together</h3><p>Before anything is
+    quoted, Sentinel looks at the actual environment with you — what
+    you have, what worries you, and what &ldquo;done&rdquo; looks
+    like — on site first where the job calls for it.</p></div>
+    <div><h3>3. You approve before any work</h3><p>The scope and the
+    quote are put in writing for your approval before any work
+    begins. Nothing starts on a verbal estimate, and nothing outside
+    the written scope gets billed.</p></div>
+  </div>
+</section>
+<section class="svc rv" id="after-you-book">
+  <p class="svc-kicker">Next</p>
+  <h2>What happens after you book</h2>
+  <p class="svc-what">Your request goes straight to Sentinel as a
+  booking request — it is a request, not a confirmed appointment.
+  Sentinel confirms every appointment by phone or email: the
+  confirmation is what sets the time, and if the date or window
+  you picked cannot work, that is settled in the same conversation
+  instead of leaving you guessing. Nothing about the work itself
+  starts from this form — how an engagement runs, step by step, is
+  laid out on <a href="/how-it-works">How It Works</a>.</p>
+  <p><a class="btn-link" href="/how-it-works">See how an engagement works &rarr;</a>
+  &nbsp;&nbsp;
+  <a class="btn-link" href="/contact">Send a general message instead &rarr;</a></p>
+</section>
+
+<section class="svc rv" id="direct">
+  <p class="svc-kicker">Direct</p>
+  <h2>Call or email</h2>
+  <p class="svc-what">The form is not the only door. Reach Sentinel
+  directly:</p>
+  <p class="svc-note">Kansas City, Missouri &middot;
+  <a href="tel:+18165338418">816-533-8418</a> &middot;
+  <a href="mailto:sentinel@sentinelsafeguard.net">sentinel@sentinelsafeguard.net</a>
+  &middot; <strong>By appointment only</strong> — call, email, or
+  send a booking request, and a time is set.</p>
+</section>
+
+<section class="svc rv" id="emergencies">
+  <p class="svc-kicker">Emergencies</p>
+  <h2>Something wrong right now?</h2>
+  <p class="svc-note"><strong>This form is not the emergency
+  channel.</strong> If an account is compromised, a machine is
+  behaving like it is not yours, or data is somewhere it should not
+  be, go straight to the <a href="/report-issue">report page</a> —
+  it is open around the clock and reaches Sentinel directly — and
+  see <a href="/services#incident-response">incident response</a>
+  for how that work runs.</p>
+</section>
+<section class="svc rv" id="open-times">
+  <p class="svc-kicker">Live availability</p>
+  <h2>Open times this week</h2>
+  {% if not booking_slots.available %}
+  <p class="svc-what">The live calendar check is not available
+  right now, so this page will not guess at open times. The
+  request form above still works — pick the date and window that
+  suit you, and Sentinel confirms by phone or email whether that
+  time is open.</p>
+  {% else %}
+  <p class="svc-what">Read from Sentinel&rsquo;s calendar a
+  short while ago — last updated {{ booking_slots.updated_long }}.
+  {% if booking_slots.stale %}<strong>That update is older than
+  it should be, so treat the times below as the last known, not
+  a promise, until a fresher check lands.</strong>{% endif %}
+  A window marked <strong>Booked</strong> already has something
+  on the calendar in it; a window marked <strong>Open</strong>
+  has nothing on the calendar in it yet. Picking an open window
+  still sends a request, not a confirmation — Sentinel confirms
+  every appointment by phone or email.</p>
+  <div class="tablewrap">
+  <table class="status-table">
+    <thead><tr><th scope="col">Day</th><th scope="col">Morning (8 AM – noon)</th><th scope="col">Afternoon (noon – 5 PM)</th><th scope="col">Evening (5 PM – 9 PM)</th></tr></thead>
+    <tbody>
+    {% for day in booking_slots.days %}
+      <tr>
+        <td>{{ day.weekday }}, {{ day.date_long }}</td>
+        {% for w in day.windows %}
+        <td>{% if w.past %}—{% elif w.open %}<span class="badge ok">Open</span>{% else %}<span class="badge error">Booked</span>{% endif %}</td>
+        {% endfor %}
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  <p class="dim">Times are Central Time (America/Chicago). A day
+  whose windows have all passed no longer appears here.</p>
+  {% endif %}
+</section>
+
+{% include "_hub_availability.html" %}
+{% endblock %}
+{% block scripts %}
+{% if turnstile_enabled %}<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>{% endif %}
+<script src="/static/js/book.js?v=20261031-1"></script>
+{% endblock %}

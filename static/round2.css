@@ -1,0 +1,67 @@
+/* ROUND2-2026-10-31: styles for the Round 2 additions — the
+   EN | ES language switcher (shared chrome), the vertical starter
+   kits (/kits/*, screen + one-page print), and the Kansas City
+   lens on /threat-map. External file only (strict CSP: no inline
+   styles anywhere). Palette: the house black/white/green only. */
+
+/* Language switcher — sits in the header, directly under the
+   main nav; visible on English and Spanish pages alike. (A footer
+   instance was tried and removed: the slim footer's legal row is
+   pinned, and the switcher's EN link is a /contact-class link the
+   footer must not carry — see test_design_pass.) */
+.lang-switch { font-family: "IBM Plex Mono", monospace; font-size: .78rem;
+  letter-spacing: .04em; padding: 6px 2px 0; color: var(--muted, #9a9a9a); }
+.lang-switch a { color: var(--ink, #f2f2f2); text-decoration: none; }
+.lang-switch a:hover { color: #00e676; text-decoration: underline; }
+
+/* Vertical starter kits — a checklist designed to print on ONE
+   sheet. On screen it reads like the service pages; in print the
+   chrome disappears and the sheet is compact black on white. */
+.kit-sheet { max-width: 78ch; }
+.kit-sheet h1 { font-size: 1.7em; }
+.kit-checks { list-style: none; padding: 0; margin: 1em 0; }
+.kit-checks li { padding: .38em 0 .38em 1.9em; position: relative;
+  border-bottom: 1px solid rgba(0, 230, 118, .18); }
+.kit-checks li::before { content: "\2610"; position: absolute; left: .2em;
+  color: #00e676; }
+.kit-checks strong { display: block; }
+.kit-print-url { display: none; }
+.kit-cta { margin-top: 1.4em; }
+
+@media print {
+  .kit-cta { display: none !important; }
+  .kit-print-url { display: block !important; font-size: 10pt; }
+  .kit-sheet { max-width: none; font-size: 10.5pt; line-height: 1.32; }
+  .kit-sheet h1 { font-size: 16pt; }
+  .kit-sheet h2 { font-size: 12pt; }
+  .kit-checks li { padding: .22em 0 .22em 1.7em; border-bottom: none; }
+  .kit-checks li::before { color: #000; }
+  @page { margin: 0.5in; }
+}
+
+/* KC lens on /threat-map — the toggle row and the lens panel. */
+.kc-lens-toggle { display: flex; flex-wrap: wrap; gap: 10px; margin: 1em 0; }
+.kc-lens-toggle a { border: 1px solid #00e676; color: var(--ink, #f2f2f2);
+  padding: .45em 1em; text-decoration: none; border-radius: 999px;
+  font-size: .92em; }
+.kc-lens-toggle a[aria-current="true"] { background: #00e676; color: #060806;
+  font-weight: 700; }
+.kc-lens-item { border-left: 3px solid #00e676; padding: .4em 0 .4em 1em;
+  margin: .8em 0; }
+
+/* ESTATE-PREMIUM-2026-11-03 (Sweep 1): bring the Round 2 surfaces
+   onto the shared design-language tokens — green-tinted muted
+   for the language switcher, pill toggles with the primary
+   gradient + focus ring, kit checklist hairlines in the low
+   line tone, and the KC lens edge on the line-strong token.
+   Print rules above are untouched. */
+.lang-switch { color: var(--muted, #9db8a4); }
+.lang-switch a:focus-visible, .kc-lens-toggle a:focus-visible { outline: 2px solid #00e676; outline-offset: 2px; }
+.kit-checks li { border-bottom: 1px solid rgba(0,230,118,.16); padding-top: .55em; padding-bottom: .55em; }
+.kc-lens-toggle a { border: 1px solid rgba(0,230,118,.32); border-radius: 999px; transition: background-color .16s ease, color .16s ease, transform .16s ease; }
+.kc-lens-toggle a:hover { background: rgba(0,230,118,.07); text-decoration: none; }
+.kc-lens-toggle a[aria-current="true"] { background: linear-gradient(180deg, #00e676, #00c853); color: #04150a; border-color: transparent; box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 8px 24px rgba(0,230,118,.16); font-weight: 700; }
+.kc-lens-item { border-left: 3px solid rgba(0,230,118,.32); background: rgba(0,230,118,.04); border-radius: 0 8px 8px 0; padding: .6em 1em; }
+@media (prefers-reduced-motion: reduce) {
+  .kc-lens-toggle a { transition: none !important; }
+}

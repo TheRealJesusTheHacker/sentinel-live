@@ -1,0 +1,247 @@
+{% extends "base.html" %}
+{% block title %}Data Sources &amp; Attribution{% endblock %}
+{% block description %}Every data source behind Sentinel Live's flight, threat, and outage boards — what each feeds, how often it refreshes, and its attribution terms.{% endblock %}
+{% block content %}
+<section class="pagehead rv">
+  <h1>Data sources — <span class="grn">what feeds Sentinel Live, on the record</span></h1>
+  <p class="sub">Sentinel Live's maps and score boards are built from public
+  data published by other people. This page lists every source the live views
+  actually use — what it feeds, how often it refreshes, and the credit it is
+  owed. If a source is not on this page, the live views do not use it. The
+  scores themselves (Cyber DEFCON, Geopolitical DEFCON, KC Cyber Weather) are
+  computed by Sentinel from the inputs listed here, and each board publishes
+  its own method on its own page.</p>
+  <nav class="svc-jump" aria-label="On this page">
+    <a href="#air">Air</a>
+    <a href="#threat">Cyber Threats</a>
+    <a href="#outages">Internet Outages</a>
+    <a href="#scores">Score Inputs</a>
+    <a href="#news">World Events &amp; News</a>
+    <a href="#cameras">Cameras</a>
+    <a href="#maps">Maps &amp; Software</a>
+    <a href="#markets">Markets &amp; Debt Clock</a>
+  </nav>
+</section>
+
+<section class="svc rv" id="air">
+  <p class="svc-kicker">Flight Tracker</p>
+  <h2>Air</h2>
+  <div class="tablewrap">
+  <table class="status-table">
+    <thead><tr><th scope="col">Source</th><th scope="col">What it feeds</th><th scope="col">Refresh</th><th scope="col">Attribution &amp; terms</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><a href="https://adsb.lol" target="_blank" rel="noopener">adsb.lol</a></td>
+        <td>Live aircraft positions on the Flight Tracker, and the position-accuracy (NAC-P) reports behind the GPS interference layer.</td>
+        <td>The page polls every 15 seconds; the server fetches upstream at most once per area per 20 seconds and never more than one call per 16 seconds overall.</td>
+        <td>Community ADS-B data under the Open Database License (ODbL); &copy; OpenStreetMap contributors. Coverage depends on volunteer receivers and varies by area.</td>
+      </tr>
+      <tr>
+        <td><a href="https://aviationstack.com" target="_blank" rel="noopener">AviationStack</a></td>
+        <td>Flight status by number (route, schedule, delays) when a visitor searches a flight.</td>
+        <td>On demand — one lookup per search, briefly cached.</td>
+        <td>Commercial API used on its free tier; data &copy; aviationstack.</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+  <p><b>How the GPS interference layer is derived</b> (Sentinel's method, from
+  the adsb.lol data above): every ADS-B report carries a NAC-P value — the
+  aircraft's own estimate of its GPS position accuracy, 0–11, higher is
+  better. A report counts as <i>degraded</i> at NAC-P 7 or below (NAC-P 8
+  means an estimated uncertainty under 0.05 nautical miles). Reports fold
+  into 1&deg;&times;1&deg; grid cells over a trailing 60-minute window. A cell
+  is shown only when at least 10 aircraft reports were sampled in it: a
+  degraded share of 10% or more reads <i>possible</i>, 25% or more reads
+  <i>likely</i>. Areas appear only where this tracker has actually observed
+  traffic in the last hour. It is an indicator derived from voluntary
+  reports — never a measurement of jamming, and never a navigation source.</p>
+</section>
+
+<section class="svc rv" id="threat">
+  <p class="svc-kicker">Live Threat Map</p>
+  <h2>Cyber threats</h2>
+  <div class="tablewrap">
+  <table class="status-table">
+    <thead><tr><th scope="col">Source</th><th scope="col">What it feeds</th><th scope="col">Refresh</th><th scope="col">Attribution &amp; terms</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><a href="https://isc.sans.edu" target="_blank" rel="noopener">SANS Internet Storm Center (DShield)</a></td>
+        <td>The threat map itself: today's attack totals, the top attacking IPs, their attack types, and the country volumes — and one of the Cyber DEFCON inputs.</td>
+        <td>Every 5 minutes.</td>
+        <td>Public API of the SANS Internet Storm Center / DShield sensor network; credit SANS ISC.</td>
+      </tr>
+      <tr>
+        <td><a href="https://ip-api.com" target="_blank" rel="noopener">ip-api.com</a></td>
+        <td>Geolocation (map position and country) for the attacking IPs DShield reports.</td>
+        <td>With each threat refresh.</td>
+        <td>Free tier of the ip-api geolocation service; data &copy; ip-api.</td>
+      </tr>
+      <tr>
+        <td><a href="https://threatfox.abuse.ch" target="_blank" rel="noopener">abuse.ch ThreatFox</a></td>
+        <td>Optional enrichment: the top malware families behind today's traffic, shown on the threat map when the enrichment is active and reporting.</td>
+        <td>With each threat refresh, when active.</td>
+        <td>abuse.ch ThreatFox — indicators shared for security research; requires a free abuse.ch Auth-Key.</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section class="svc rv" id="outages">
+  <p class="svc-kicker">Internet Weather &amp; the threat map's outage layer</p>
+  <h2>Internet outages</h2>
+  <div class="tablewrap">
+  <table class="status-table">
+    <thead><tr><th scope="col">Source</th><th scope="col">What it feeds</th><th scope="col">Refresh</th><th scope="col">Attribution &amp; terms</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><a href="https://ioda.inetintel.cc.gatech.edu" target="_blank" rel="noopener">IODA — Internet Outage Detection and Analysis</a></td>
+        <td>Country-level internet outage signals (BGP routing, active probing, and Google traffic reports) for the Internet Weather board and the threat map's Internet outages layer.</td>
+        <td>Every 15 minutes, over a trailing 24-hour window — so the layer shows developing and recent outages, not a real-time feed.</td>
+        <td>IODA is a service of the Internet Intelligence Lab at Georgia Tech; public API, used with attribution.</td>
+      </tr>
+      <tr>
+        <td><a href="https://stat.ripe.net" target="_blank" rel="noopener">RIPEstat</a></td>
+        <td>Routing statistics (announced prefix counts) enriching the top outage countries on the Internet Weather board.</td>
+        <td>Every 15 minutes, for the top 6 countries by IODA score.</td>
+        <td>Data service of the RIPE Network Coordination Centre (RIPE NCC).</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section class="svc rv" id="scores">
+  <p class="svc-kicker">Cyber DEFCON &middot; Geopolitical DEFCON &middot; KC Cyber Weather</p>
+  <h2>Score inputs</h2>
+  <div class="tablewrap">
+  <table class="status-table">
+    <thead><tr><th scope="col">Source</th><th scope="col">What it feeds</th><th scope="col">Refresh</th><th scope="col">Attribution &amp; terms</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA Known Exploited Vulnerabilities (KEV) Catalog</a></td>
+        <td>New exploited-vulnerability additions — the backbone input to the Cyber DEFCON score.</td>
+        <td>Hourly.</td>
+        <td>Published by the US Cybersecurity and Infrastructure Security Agency; a US Government public data set.</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.gdeltproject.org" target="_blank" rel="noopener">The GDELT Project</a></td>
+        <td>Global news-event volume signal — one input to the Geopolitical DEFCON estimate.</td>
+        <td>Fetched at each Geopolitical DEFCON computation (every 15 minutes).</td>
+        <td>GDELT data is open and free for use with attribution to The GDELT Project.</td>
+      </tr>
+      <tr>
+        <td><a href="https://thebulletin.org/doomsday-clock/" target="_blank" rel="noopener">Bulletin of the Atomic Scientists — Doomsday Clock</a></td>
+        <td>The Clock's published setting — one input to the Geopolitical DEFCON estimate.</td>
+        <td>Fetched at each Geopolitical DEFCON computation (every 15 minutes).</td>
+        <td>&copy; Bulletin of the Atomic Scientists. The setting is their published figure, quoted as an input — Sentinel does not compute it.</td>
+      </tr>
+      <tr>
+        <td><a href="/sentinel-news">Sentinel News</a></td>
+        <td>Sentinel's own published Threat Watch and Patch Alert items feed the Cyber DEFCON score; Sentinel News items also appear under the threat map's Kansas City lens when explicitly scoped to Kansas City.</td>
+        <td>As published by the News Desk.</td>
+        <td>Sentinel Safeguard's own reporting.</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+  <p>The Cyber DEFCON is computed only from the inputs above (KEV additions,
+  Sentinel News threat items, DShield attacking sources). The Geopolitical
+  DEFCON is an openly labeled open-source estimate designed so no single
+  input can move it alone. KC Cyber Weather is computed by Sentinel from the
+  two DEFCON engines for the Kansas City audience.</p>
+</section>
+
+<section class="svc rv" id="news">
+  <p class="svc-kicker">Geopolitical view &middot; Sentinel News sections</p>
+  <h2>World events &amp; news</h2>
+  <div class="tablewrap">
+  <table class="status-table">
+    <thead><tr><th scope="col">Source</th><th scope="col">What it feeds</th><th scope="col">Refresh</th><th scope="col">Attribution &amp; terms</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>Al Jazeera &middot; BBC World &middot; Deutsche Welle</td>
+        <td>The world-events feed on the geopolitical view (and the Sentinel News Geopolitical section).</td>
+        <td>Every 15 minutes.</td>
+        <td rowspan="2">Headlines and summaries arrive through each publisher's own public RSS feed; stories remain &copy; their publishers, and Sentinel News items name and link their source. Wire copy is never republished in full.</td>
+      </tr>
+      <tr>
+        <td>NPR &middot; PBS NewsHour &middot; FOX4KC &middot; OzarksFirst &middot; St. Louis Post-Dispatch &middot; KCUR &middot; KMBC</td>
+        <td>The Sentinel News National, Missouri, and Kansas City sections.</td>
+        <td>Every 30 minutes.</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section class="svc rv" id="cameras">
+  <p class="svc-kicker">Geopolitical cameras</p>
+  <h2>Cameras</h2>
+  <div class="tablewrap">
+  <table class="status-table">
+    <thead><tr><th scope="col">Source</th><th scope="col">What it feeds</th><th scope="col">Refresh</th><th scope="col">Attribution &amp; terms</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><a href="https://www.youtube.com" target="_blank" rel="noopener">YouTube</a> (camera operators' own channels)</td>
+        <td>The live camera streams on the geopolitical cameras page, embedded from the operators' public YouTube streams (EarthCam cameras appear through EarthCam's own YouTube embeds).</td>
+        <td>Live streams; a camera loads when a visitor opens it.</td>
+        <td>Each stream is &copy; its operator. Every camera card credits its provider and links to the source page.</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section class="svc rv" id="maps">
+  <p class="svc-kicker">All three maps</p>
+  <h2>Maps &amp; software</h2>
+  <div class="tablewrap">
+  <table class="status-table">
+    <thead><tr><th scope="col">Source</th><th scope="col">What it feeds</th><th scope="col">Refresh</th><th scope="col">Attribution &amp; terms</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><a href="https://www.esri.com" target="_blank" rel="noopener">Esri ArcGIS Online</a></td>
+        <td>The basemap tiles on every Sentinel Live map: World Street Map, World Imagery with reference overlays, and the Dark Gray Canvas.</td>
+        <td>Tiles load as you pan and zoom.</td>
+        <td>Esri, HERE, Garmin, OpenStreetMap contributors, and the GIS User Community; imagery &copy; Esri, Maxar, Earthstar Geographics — the same credits shown in each map's corner.</td>
+      </tr>
+      <tr>
+        <td><a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a></td>
+        <td>The open-source map library every Sentinel Live map is drawn with.</td>
+        <td>Ships with the site.</td>
+        <td>Open-source software under the BSD-2-Clause license; &copy; Volodymyr Agafonkin and contributors.</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section class="svc rv" id="markets">
+  <p class="svc-kicker">Markets &middot; US Debt Clock</p>
+  <h2>Markets &amp; debt clock</h2>
+  <div class="tablewrap">
+  <table class="status-table">
+    <thead><tr><th scope="col">Source</th><th scope="col">What it feeds</th><th scope="col">Refresh</th><th scope="col">Attribution &amp; terms</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>CNBC public quote service &middot; Nasdaq public API &middot; Binance public API &middot; CoinGecko (fallback)</td>
+        <td>Index, stock, ETF, commodity, and crypto quotes and charts on the Markets page — monitoring only; nothing on that page is a trading call.</td>
+        <td>Fetched when a visitor looks a symbol up.</td>
+        <td>Quotes &copy; their respective providers.</td>
+      </tr>
+      <tr>
+        <td><a href="https://fiscaldata.treasury.gov" target="_blank" rel="noopener">US Treasury Fiscal Data</a> &middot; <a href="https://data.worldbank.org" target="_blank" rel="noopener">World Bank Open Data</a></td>
+        <td>The US Debt Clock's figures: federal debt from the Treasury's Fiscal Data service; GDP and population from the World Bank.</td>
+        <td>The latest figures those official services publish.</td>
+        <td>US Department of the Treasury data is a US Government public data set; World Bank Open Data is published under CC BY 4.0.</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="dim">This page is reviewed whenever a feed is added, changed, or
+  retired. If you publish one of these sources and believe a credit here is
+  wrong, <a href="/contact">tell us</a> and it will be corrected.</p>
+</section>
+{% endblock %}

@@ -1,0 +1,51 @@
+{% extends "base_es.html" %}
+{% block title %}Archivo de estafas por tipo{% endblock %}
+{% block description %}El archivo de estafas de Sentinel Safeguard: cada columna publicada de Scam of the Week, indexada por el tipo de estafa que cubre. Las columnas están en inglés.{% endblock %}
+{% block og_title %}Archivo de estafas por tipo — Sentinel Safeguard{% endblock %}
+{% block og_description %}Cada columna publicada de Scam of the Week, indexada por tipo de estafa — derivada de las propias columnas publicadas. Están en inglés.{% endblock %}
+{% block content %}
+<section class="pagehead rv">
+  <h1>El archivo de estafas, <span class="grn">por tipo</span></h1>
+  <p class="sub">Cada columna publicada de
+  <a href="/scam-of-the-week">Scam of the Week</a>, indexada
+  por el tipo de estafa del que trata la propia columna. Este
+  índice se construye desde las columnas publicadas en el
+  momento en que se sirve la página — no hay una lista aparte
+  que mantener, y una columna no publicada no puede aparecer
+  aquí. <strong>Las columnas se publican en inglés</strong>;
+  los nombres de tipo de abajo dicen qué cubre cada una antes
+  de abrirla.</p>
+</section>
+
+<section class="svc rv">
+  <p class="svc-kicker">Explorar por tipo</p>
+  <h2>Seis estantes</h2>
+  <ul class="assess-list">
+    {% for t in scam_types %}
+    <li><strong><a href="/es/archivo-de-estafas/{{ t.slug }}">{{ t.name }}</a></strong>
+    — {{ t.blurb }}
+    {% if t.count %}({{ t.count }} columna{% if t.count != 1 %}s{% endif %}
+    publicada{% if t.count != 1 %}s{% endif %}){% else %}(ninguna
+    columna publicada todavía){% endif %}</li>
+    {% endfor %}
+  </ul>
+  {% if not total_columns %}
+  <p class="svc-note">Todavía no se ha publicado ninguna
+  columna de Scam of the Week, así que cada estante está
+  honestamente vacío — el mismo estado vacío que muestra el
+  <a href="/scam-of-the-week">archivo</a>. Los estantes se
+  llenan solos, de una columna publicada a la vez.</p>
+  {% endif %}
+</section>
+<section class="svc rv">
+  <p class="svc-kicker">¿Te llegó una?</p>
+  <h2>Revísala antes de actuar</h2>
+  <p class="svc-what">El
+  <a href="/es/es-una-estafa">verificador de mensajes de estafa</a>
+  lee un mensaje pegado buscando los mismos trucos que cubren
+  estas columnas — en tu navegador, sin enviar ni guardar nada.
+  Y cuando un mensaje ya costó dinero o una cuenta, eso es
+  respuesta a incidentes — <a href="/es/reservar">reserva la
+  evaluación gratuita</a>.</p>
+</section>
+{% endblock %}

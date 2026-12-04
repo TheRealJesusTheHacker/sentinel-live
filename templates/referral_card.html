@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Referral Card{% endblock %}
+{% block description %}The Sentinel Safeguard referral card: a clean printable card to hand to another Kansas City metro business, with the referral address and contact block.{% endblock %}
+{% block content %}
+<section class="pagehead rv">
+  <h1>Referral <span class="grn">card</span></h1>
+  <p class="sub">Hand this to a business that needs help. Print
+  this page, or use the ready-made
+  <a href="/static/downloads/referral-card.pdf">referral card
+  PDF</a>. Write your name on the line so Sentinel knows who
+  sent them — that name is the referral attribution, and it is
+  all the card carries. Prefer a link? Share
+  <strong>sentinelsafeguard.net/refer</strong> with your name
+  added as <strong>?ref=YourName</strong>.</p>
+</section>
+
+<section class="svc rv" id="card">
+  <div class="contact-panel">
+    <p><img src="/assets/sentinel-safeguard-logo.jpg" alt="Sentinel Safeguard LLC" width="120"></p>
+    <h2>SENTINEL SAFEGUARD LLC</h2>
+    <p class="svc-what">Cybersecurity, IT, and security help for
+    Kansas City metro businesses and homes — pointed your way
+    by someone who trusts the work.</p>
+    <p class="svc-what"><strong>Refer a business:</strong>
+    sentinelsafeguard.net/refer</p>
+    <p class="svc-what">Referred by:
+    ______________________________________</p>
+    <p class="svc-what">Kansas City, Missouri &middot;
+    (816) 533-8418 &middot; sentinel@sentinelsafeguard.net
+    &middot; sentinelsafeguard.net &middot; By appointment only</p>
+  </div>
+  <p class="svc-what">This card asks for a referral honestly:
+  it promises no discount and no pricing. Friends and Family
+  status are assigned only by Skyler Henderson, Sentinel&rsquo;s
+  owner, personally, per client record — a referral never
+  assigns them.</p>
+</section>
+{% endblock %}

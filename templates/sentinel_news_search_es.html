@@ -1,0 +1,76 @@
+{% extends "base_es.html" %}
+{% block title %}Buscar en Noticias Sentinel{% endblock %}
+{% block description %}Busca en todo el archivo de Noticias Sentinel — cada anuncio, alerta de amenaza, alerta de parches y corrección publicados — o explóralo por tema y ámbito.{% endblock %}
+{% block og_title %}Buscar en Noticias Sentinel — todo el archivo{% endblock %}
+{% block og_description %}Busca en todo el archivo de Noticias Sentinel, o explora los artículos publicados por tema y ámbito.{% endblock %}
+{% block content %}
+<section class="pagehead rv">
+  <h1>Buscar en <span class="grn">Noticias Sentinel</span></h1>
+  <p class="sub">Cada artículo publicado del archivo
+  ({{ total }} hasta ahora) — busca las palabras o explora por
+  tema y ámbito. Los artículos se publican en inglés; la
+  búsqueda encuentra las palabras en su idioma original. Los
+  borradores nunca aparecen aquí; si no está publicado, no
+  existe en esta página. Volver a
+  <a href="/sentinel-news">las últimas Noticias Sentinel</a> o
+  al <a href="/es/noticias/archivo">archivo por mes</a>.</p>
+</section>
+
+<section class="svc rv">
+  <form class="contact-form" method="get" action="/es/noticias/buscar">
+    <div class="field field-wide"><label for="ns-q">Buscar en el archivo</label>
+    <input id="ns-q" name="q" type="search" maxlength="200" value="{{ q }}" placeholder="p. ej. ransomware, Synology, CVE-2026-…"></div>
+    <div class="field"><label for="ns-tag">Tema</label>
+      <select id="ns-tag" name="tag">
+        <option value="">Todos los temas</option>
+        {% for f in tag_facets %}<option value="{{ f.name }}"{% if tag == f.name %} selected{% endif %}>{{ f.name }} ({{ f.count }})</option>{% endfor %}
+      </select></div>
+    <div class="field"><label for="ns-scope">Ámbito</label>
+      <select id="ns-scope" name="scope">
+        <option value="">Todos los ámbitos</option>
+        {% for f in scope_facets %}<option value="{{ f.name }}"{% if scope == f.name %} selected{% endif %}>{{ f.name }} ({{ f.count }})</option>{% endfor %}
+      </select></div>
+    <div class="form-foot"><button class="btn-send" type="submit">Buscar</button></div>
+  </form>
+  <p class="svc-what">Explorar por tema:
+  {% for f in tag_facets %}<a href="/es/noticias/buscar?tag={{ f.name | urlencode }}">{{ f.name }}</a> ({{ f.count }}){% if not loop.last %} &middot; {% endif %}{% endfor %}<br>
+  Explorar por ámbito:
+  {% for f in scope_facets %}<a href="/es/noticias/buscar?scope={{ f.name | urlencode }}">{{ f.name }}</a> ({{ f.count }}){% if not loop.last %} &middot; {% endif %}{% endfor %}</p>
+</section>
+
+{% if searched %}
+<section class="ins-list rv stagger-list">
+  <h2>{{ results | length }} artículo{{ "" if results | length == 1 else "s" }} encontrado{{ "" if results | length == 1 else "s" }}</h2>
+  {% for item in results %}
+  <article class="ins-card">
+    <p class="ins-date"><time datetime="{{ item.date }}">{{ item.date_long }}</time><span class="news-tag">{{ item.tag }}</span>{% if item.scope %} <span class="news-tag">{{ item.scope }}</span>{% endif %}</p>
+    <h3><a href="{{ item.url }}">{{ item.title }}</a></h3>
+    <p class="ins-dek">{{ item.summary }}</p>
+    <p><a class="btn-link" href="{{ item.url }}">Leer el artículo &rarr;</a></p>
+  </article>
+  {% else %}
+  <p class="ins-dek"><strong>Sin resultados.</strong> Nada
+  publicado coincide con esa búsqueda todavía — esa es la
+  respuesta completa, dicha con claridad.</p>
+  <div class="search-suggestions">
+    <h3>Sugerencias — aparte de los resultados</h3>
+    <p class="ins-dek">Esto no son resultados; son otras
+    entradas al archivo:</p>
+    <p><a class="btn-link" href="/es/noticias/buscar">Borrar la búsqueda y explorar todo el archivo &rarr;</a><br>
+    <a class="btn-link" href="/es/noticias/archivo">Explorar el archivo por mes &rarr;</a><br>
+    <a class="btn-link" href="/sentinel-news">Leer las últimas Noticias Sentinel &rarr;</a></p>
+    <p class="ins-dek">O prueba con menos palabras arriba — una
+    o dos palabras suelen encontrar más que una frase entera.</p>
+  </div>
+  {% endfor %}
+</section>
+{% endif %}
+
+<section class="about-contact rv">
+  <h2>Habla con Sentinel</h2>
+  <p>Kansas City, Missouri &middot; <a href="tel:+18165338418">816-533-8418</a>
+  &middot; <strong>Solo con cita</strong> — llama, escribe un
+  correo o envía un mensaje y se fija una hora.</p>
+  <p><a class="btn-link" href="/es/contacto">Enviar un mensaje &rarr;</a></p>
+</section>
+{% endblock %}

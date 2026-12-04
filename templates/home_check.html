@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}Guided Home Check{% endblock %}
+{% block description %}Walk through your home room by room — router and Wi-Fi, cameras, computers, passwords, backups — answer plain questions and see what to fix first.{% endblock %}
+{% block og_title %}Guided Home Check — Sentinel Safeguard{% endblock %}
+{% block og_description %}A room-by-room walkthrough of your home's security basics, answered in your browser. Guidance only — nothing is stored or sent.{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="/static/growth.css?v=20261109-1">
+{% endblock %}
+{% block content %}
+<section class="pagehead rv">
+  <p class="svc-kicker">Free guidance &middot; Sentinel Safeguard</p>
+  <h1>The guided <span class="grn">home check</span></h1>
+  <p class="sub">Walk through your home room by room and answer
+  plain yes-or-no questions about the basics that protect it.
+  At the end you get a plain list of what to fix first, in the
+  order Sentinel&rsquo;s own guidance puts it.</p>
+  <p class="sub"><strong>Your answers stay in this browser.</strong>
+  They are never stored, never sent, and there is no account —
+  closing this page forgets everything. This is guidance, not a
+  professional review of your home: for a scored self-check for a
+  business, use the <a href="/security-scorecard">Security
+  Scorecard</a>; for a real look in person,
+  <a href="/book">book an appointment</a>.</p>
+</section>
+
+<div id="home-check" data-lang="en">
+{% for room in home_check_rooms %}
+<section class="svc rv" id="room-{{ room.key }}">
+  <p class="svc-kicker">Room {{ loop.index }} of {{ home_check_rooms | length }}</p>
+  <h2>{{ room.name }}</h2>
+  {% for check in room.checks %}
+  <fieldset class="hc-check" data-priority="{{ check.priority }}"
+            data-fix="{{ check.fix }}">
+    <legend class="svc-what">{{ check.q }}</legend>
+    <p class="svc-note">If not: {{ check.fix }}
+    {% if check.slug %}<a href="/library/{{ check.slug }}">Read more &rarr;</a>{% endif %}</p>
+    <label><input type="radio" name="hc-{{ check.id }}" value="yes"> Yes</label>
+    &nbsp;&nbsp;
+    <label><input type="radio" name="hc-{{ check.id }}" value="no"> No</label>
+    &nbsp;&nbsp;
+    <label><input type="radio" name="hc-{{ check.id }}" value="unsure"> Not sure</label>
+  </fieldset>
+  {% endfor %}
+</section>
+{% endfor %}
+
+<section class="svc rv" id="home-check-summary">
+  <p class="svc-kicker">Your list</p>
+  <h2>What to fix first</h2>
+  <p class="svc-what" id="hc-progress">Answer the questions above
+  and this list builds itself — every &ldquo;No&rdquo; and
+  &ldquo;Not sure&rdquo; lands here, most important first.</p>
+  <ol class="svc-what" id="hc-fix-list"></ol>
+  <p class="svc-what" id="hc-all-clear" hidden><strong>Nothing on
+  your list.</strong> Every answer was &ldquo;Yes&rdquo; — the
+  basics this walkthrough covers are in place. Keep the habits:
+  revisit this check a few times a year, because setups drift.</p>
+  <noscript><p class="svc-what">Without JavaScript the summary
+  cannot build itself — the fix for every question is printed
+  right under it above, in each room. Work through the rooms top
+  to bottom.</p></noscript>
+  <p><a class="btn-link" href="/security-scorecard">Take the
+  Security Scorecard &rarr;</a> &nbsp;&nbsp;
+  <a class="btn-link" href="/book">Book an appointment &rarr;</a>
+  &nbsp;&nbsp;
+  <a class="btn-link" href="/library">Read the plain-language
+  library &rarr;</a></p>
+</section>
+</div>
+
+<section class="about-contact rv">
+  <h2>Want a real look at your home?</h2>
+  <p>Kansas City, Missouri &middot; <a href="tel:+18165338418">816-533-8418</a>
+  &middot; <strong>By appointment only</strong> — call or send a
+  message, and a time is set.</p>
+  <p><a class="btn-link" href="/book">Book an appointment &rarr;</a></p>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="/static/js/home-check.js?v=20261109-1"></script>
+{% endblock %}

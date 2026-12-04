@@ -1,0 +1,10 @@
+[Unit]
+Description=Run Sentinel R3 Sitemap Regen every 10 minutes (no-op unless inputs moved)
+
+[Timer]
+OnBootSec=3min
+OnUnitActiveSec=10min
+AccuracySec=1min
+
+[Install]
+WantedBy=timers.target

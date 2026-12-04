@@ -1,0 +1,191 @@
+{% extends "base.html" %}
+{% block title %}Monthly Security Clinic{% endblock %}
+{% block description %}Sentinel Safeguard's Monthly Security Clinic: a free monthly hour where Kansas City residents and small businesses bring their security questions.{% endblock %}
+{% block og_title %}Monthly Security Clinic — Sentinel Safeguard{% endblock %}
+{% block og_description %}A free monthly hour where Kansas City residents and small businesses bring their security questions. First date to be announced.{% endblock %}
+{% block content %}
+<section class="pagehead rv">
+  <h1>Monthly Security <span class="grn">Clinic</span></h1>
+  <p class="sub">A free monthly hour where Kansas City residents
+  and small businesses bring their security questions — the
+  suspicious text, the router nobody has touched in years, the
+  account settings that might or might not be right — and get
+  plain-language answers from Sentinel Safeguard. No sales pitch,
+  no appointment needed beyond registering interest below, and
+  nothing to buy.</p>
+  {% if clinic and clinic.upcoming %}<p class="svc-note"><strong>First clinic date: {{ clinic.date_long }}.</strong> Register below to save your place — registered guests hear first if anything changes, and the date was picked from the interest the form collected.</p>
+  <p class="svc-note" id="clinic-countdown" data-target="{{ clinic.target_iso }}" role="timer">Counting down to the clinic&hellip;</p>{% else %}<p class="svc-note"><strong>First clinic date: to be
+  announced.</strong> The date is set once enough interest is in
+  to pick a time that works for the people coming. Register below
+  and Sentinel will email the date to everyone who registered
+  when it is set.</p>{% endif %}
+  <nav class="svc-jump" aria-label="On this page">
+    <a href="#what">What It Is</a>
+    <a href="#bring">What to Bring</a>
+    <a href="#rules">Ground Rules</a>
+    <a href="#rsvp">Register Your Interest</a>
+    <a href="#packs">Take-Home Packs</a>
+  </nav>
+</section>
+
+<section class="svc rv" id="what">
+  <p class="svc-kicker">What it is</p>
+  <h2>One hour, your questions</h2>
+  <p class="svc-what">Most security trouble starts as a small
+  question somebody did not know who to ask: Is this message a
+  scam? Should this update be installed? What does this sign-in
+  alert mean? The clinic is the place to ask them. Sentinel's
+  President runs the hour — questions are taken as they come,
+  answered in plain language, and where an answer needs a screen,
+  a demonstration uses Sentinel's own equipment and example
+  accounts, never yours.</p>
+  <p class="svc-what">The hour is general guidance for the room,
+  not work on anyone's accounts — the ground rules below say
+  exactly where that line sits, because it protects everyone in
+  it. When a question turns out to need real work, the follow-up
+  path is the same one everything at Sentinel uses: a booked
+  assessment, scoped in writing. Nobody is pitched anything at
+  the clinic itself.</p>
+  <p class="svc-what">After the main session, attendees who want
+  to can stay for a study hall: time in the same room to start,
+  or pick back up, free Sentinel Academy Best Practice lessons
+  on their own phones, with help on hand while they work. There
+  is no extra talk to sit through — just a quieter stretch to
+  turn an answer from the hour into a lesson under way, at your
+  own pace, for as much of it as you care to stay for.</p>
+</section>
+
+<section class="svc rv" id="bring">
+  <p class="svc-kicker">Before you come</p>
+  <h2>What to bring</h2>
+  <ul class="assess-list">
+    <li><strong>Your questions, written down.</strong> One or two,
+    in your own words. "My phone keeps saying this and I don't
+    know what it means" is a complete and good question.</li>
+    <li><strong>The suspicious message itself, if you have
+    one</strong> — a screenshot or the phone it arrived on. Do not
+    forward it anywhere or click anything in it first; bring it
+    as it arrived. (You can also run it through the
+    <a href="/tools#scam-check">scam checker</a> right now, from
+    home.)</li>
+    <li><strong>A note of what you use.</strong> What phone, what
+    computer, which email and bank accounts matter most. Names of
+    services, not passwords — never passwords.</li>
+    <li><strong>Nothing else.</strong> No documents with account
+    numbers, no statements, no ID. A security question never
+    needs them, and the clinic is a room with other people in
+    it.</li>
+  </ul>
+</section>
+
+<section class="svc rv" id="rules">
+  <p class="svc-kicker">Ground rules</p>
+  <h2>How the hour is run</h2>
+  <ul class="assess-list">
+    <li><strong>General guidance only.</strong> Answers are
+    education — how a thing works, what to check, what a careful
+    person does next. They are not a service performed on your
+    accounts or devices.</li>
+    <li><strong>No account access, ever.</strong> Nobody at the
+    clinic logs into your accounts, holds your phone unlocked, or
+    asks for a password or a sign-in code. If a demonstration is
+    needed, it happens on Sentinel's equipment.</li>
+    <li><strong>Nothing private gets shared in the room.</strong>
+    Describe your situation without the private parts — no
+    passwords, no codes, no account or card numbers, no full
+    email addresses read aloud. The host will gently stop a
+    sentence that is heading somewhere private; that is the rule
+    working, not a scolding.</li>
+    <li><strong>One person's question helps the whole room.</strong>
+    Questions are asked openly, because the answer usually
+    applies to five other people's phones too. Anything genuinely
+    personal gets a pointer to a private conversation instead —
+    that is what booking is for.</li>
+    <li><strong>Free means free.</strong> The clinic costs
+    nothing, and nothing is sold at it. If your situation needs
+    work beyond an answer, you will hear what the next step would
+    be — take it or leave it, afterwards, on your own time.</li>
+  </ul>
+</section>
+
+<section class="svc rv" id="rsvp">
+  <p class="svc-kicker">Register your interest</p>
+  <h2>Tell Sentinel you are coming</h2>
+  <p class="svc-what">The form below is this site's regular
+  contact form, with the subject already marked as clinic
+  interest — your note lands as a normal message to Sentinel,
+  the same as any message sent from the
+  <a href="/contact">contact page</a>, and it is how the first
+  date gets picked and announced. Say roughly how many people
+  you would bring and any question you already know you want
+  asked; that is all it needs. The first date is to be
+  announced — registering is interest, not a booking, and it
+  commits you to nothing.</p>
+  <div class="contact-panel">
+    <form class="contact-form" id="contact-form">
+      <div class="field"><label for="cf-name">Your name</label><input id="cf-name" name="name" type="text" autocomplete="name" required maxlength="120"></div>
+      <div class="field"><label for="cf-email">Email</label><input id="cf-email" name="email" type="email" autocomplete="email" required maxlength="160"></div>
+      <div class="field field-wide"><label for="cf-subject">Subject <span class="optional">(optional)</span></label><input id="cf-subject" name="subject" type="text" maxlength="160" value="Monthly Security Clinic — interest"></div>
+      <div class="field"><label for="cf-service">What is this about? <span class="optional">(optional)</span></label><select id="cf-service" name="service"><option value="">Choose one…</option><option>Penetration testing</option><option>Cybersecurity &amp; IT</option><option>Security installs</option><option>Incident response</option><option>Custom websites &amp; software</option><option>Not sure yet</option></select></div>
+      <div class="field"><label for="cf-pref-date">Preferred date <span class="optional">(optional)</span></label><input id="cf-pref-date" name="pref_date" type="date"></div>
+      <div class="field"><label for="cf-pref-window">Preferred time <span class="optional">(optional)</span></label><select id="cf-pref-window" name="pref_window"><option value="">No preference</option><option>Morning</option><option>Afternoon</option><option>Evening</option></select></div>
+      <div class="field field-wide"><label for="cf-message">Message</label><textarea id="cf-message" name="message" rows="5" required maxlength="5000" placeholder="How many people you would bring, and any question you already know you want to ask."></textarea></div>
+      {% if turnstile_enabled %}<div class="field field-wide"><div class="cf-turnstile" data-theme="dark" data-size="flexible" data-sitekey="0x4AAAAAAFuAUo_GmKdNKvjF"></div></div>{% endif %}
+      <div class="form-foot"><button class="btn-send" type="submit" id="cf-submit">Register interest</button><p class="form-status" id="cf-status" role="status" aria-live="polite"></p></div>
+      <noscript><p class="form-status">This form needs JavaScript — email sentinel@sentinelsafeguard.net or call 816-533-8418 instead, and mention the Security Clinic.</p></noscript>
+    </form>
+  </div>
+</section>
+
+<section class="svc rv" id="packs">
+  <p class="svc-kicker">Take it home</p>
+  <h2>Take-home family packs</h2>
+  <p class="svc-what">The clinic's learning does not have to end
+  when the hour does. Sentinel Academy publishes four free,
+  printable take-home family packs — one for each theme in the
+  Academy's Parents &amp; Family Pack — built from the Academy's
+  real Best Practice family courses. Each pack is a worksheet of
+  hands-on challenges to do together at home, with one
+  spot-the-scam exercise and a link to the Academy course every
+  challenge continues in. Print one from its page — the paper
+  copy is just the sheet — or work through it on screen.</p>
+  <ul class="assess-list">
+    <li><strong><a href="https://academy.sentinelsafeguard.net/family/packs/household-passwords">Household passwords &amp; account hygiene</a></strong>
+    — passphrases, a password manager, two-step sign-in, and who
+    can reach what.</li>
+    <li><strong><a href="https://academy.sentinelsafeguard.net/family/packs/kids-phones-school">Kids' accounts, phones &amp; school devices</a></strong>
+    — private information, the first-phone agreement, school
+    device rules, and the photo check.</li>
+    <li><strong><a href="https://academy.sentinelsafeguard.net/family/packs/gaming-young-players">Gaming &amp; the scams aimed at young players</a></strong>
+    — trade rules, chat boundaries, protected game accounts, and
+    fake tournament offers.</li>
+    <li><strong><a href="https://academy.sentinelsafeguard.net/family/packs/grandparent-fraud">Grandparent fraud: the scams that target grandparents</a></strong>
+    — the family code word, the hang-up-and-call-back rule, and
+    the first-24-hours card.</li>
+  </ul>
+  <p><a class="btn-link" href="https://academy.sentinelsafeguard.net/family/packs">All four take-home packs &rarr;</a>
+  &nbsp;&nbsp;
+  <a class="btn-link" href="https://academy.sentinelsafeguard.net/family">The Academy family pack &rarr;</a></p>
+</section>
+
+<section class="svc rv">
+  <p class="svc-kicker">Meanwhile</p>
+  <h2>Free help, right now</h2>
+  <p class="svc-what">You do not have to wait for a date to get
+  safer. The <a href="/protect-your-data#self-check">10-Minute Self-Check</a> walks
+  the basics one question at a time, the
+  <a href="/tools#scam-check">scam checker</a> reads a suspicious
+  message with you, and
+  <a href="https://academy.sentinelsafeguard.net">Sentinel
+  Academy</a> teaches the same material in free courses, at your
+  own pace.</p>
+  <p><a class="btn-link" href="/protect-your-data#self-check">Take the 10-Minute Self-Check &rarr;</a>
+  &nbsp;&nbsp;
+  <a class="btn-link" href="/tools#scam-check">Check a suspicious message &rarr;</a></p>
+</section>
+{% endblock %}
+{% block scripts %}
+{% if turnstile_enabled %}<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>{% endif %}
+<script src="/static/js/contact.js?v=20261031-1"></script>
+{% if clinic and clinic.upcoming %}<script src="/static/js/clinic-countdown.js?v=20261031-1"></script>{% endif %}
+{% endblock %}

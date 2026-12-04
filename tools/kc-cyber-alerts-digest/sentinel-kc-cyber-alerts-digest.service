@@ -1,0 +1,18 @@
+[Unit]
+Description=KC Cyber Alerts Weekly Digest — compiles the week's Kansas City items and sends them to confirmed KC Cyber Alerts subscribers (zero KC items or zero audience = quiet no-op; send half FEATURE-WAVE-2026-11-09 item 11)
+After=network.target postfix.service
+Wants=network.target
+
+[Service]
+Type=oneshot
+User=svclive
+Group=svclive
+WorkingDirectory=/opt/sentinel-live
+ExecStart=/usr/bin/python3 /opt/sentinel-live/tools/kc-cyber-alerts-digest/kc_cyber_alerts_digest.py --send
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/opt/sentinel-live/data
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=SENTINEL_KC_CYBER_ALERTS_UNSUB_URL=https://sentinelsafeguard.net/kc-cyber-alerts/unsubscribe

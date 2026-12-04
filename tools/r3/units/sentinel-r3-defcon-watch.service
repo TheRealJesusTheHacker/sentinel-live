@@ -1,0 +1,17 @@
+[Unit]
+Description=Sentinel DEFCON change detector (Round 3 item 8)
+After=network.target
+Wants=network.target
+
+[Service]
+Type=oneshot
+User=svclive
+Group=svclive
+WorkingDirectory=/opt/sentinel-live
+ExecStart=/usr/bin/python3 /opt/sentinel-live/tools/r3/defcon_watch.py
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/opt/sentinel-live/data
+Environment=PYTHONDONTWRITEBYTECODE=1

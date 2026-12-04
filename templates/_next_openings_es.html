@@ -1,0 +1,46 @@
+{# FEATURE-WAVE-2026-11-09 (Site Lane 2, Item 10): the Spanish twin
+   of _next_openings.html — same data (`next_openings`, computed with
+   lang="es" so weekday/date strings are Spanish), same honesty
+   rules, only the language differs. #}
+<section class="svc rv" id="next-openings">
+  <p class="svc-kicker">Disponibilidad en vivo</p>
+  <h2>Próximos horarios libres</h2>
+  {% if not next_openings.available %}
+  <p class="svc-what">La consulta del calendario en vivo no está
+  disponible en este momento, así que aquí no se muestran horarios
+  en lugar de inventarlos. Llama al
+  <a href="tel:+18165338418">816-533-8418</a> o
+  <a href="/es/reservar">reserva una cita</a>: elige la fecha y el
+  horario que te convengan, y Sentinel confirma cada cita por
+  teléfono o correo electrónico.</p>
+  {% elif next_openings.slots %}
+  <p class="svc-what">Leído del calendario de Sentinel hace un
+  momento: última actualización el {{ next_openings.updated_long }}.
+  {% if next_openings.stale %}<strong>Esa actualización es más
+  antigua de lo debido, así que trata los horarios de abajo como
+  los últimos conocidos, no como una promesa, hasta que llegue una
+  consulta más reciente.</strong>{% endif %}
+  Los próximos horarios libres son:</p>
+  <ul class="svc-what">
+    {% for s in next_openings.slots %}
+    <li><strong>{{ s.weekday }}, {{ s.date_long }}</strong> —
+    {{ s.name_es }} ({{ s.label }})</li>
+    {% endfor %}
+  </ul>
+  <p class="svc-what">Elegir un horario libre sigue enviando una
+  solicitud, no una confirmación: Sentinel confirma cada cita por
+  teléfono o correo electrónico. Los horarios son hora central
+  (America/Chicago).</p>
+  <p><a class="btn-link" href="/es/reservar#open-times">Ver la
+  semana completa &rarr;</a> &nbsp;&nbsp;
+  <a class="btn-link" href="/es/reservar">Reservar una cita
+  &rarr;</a></p>
+  {% else %}
+  <p class="svc-what">Cada horario de los próximos siete días está
+  ya reservado o ya pasó, así que no hay ningún horario libre que
+  mostrar. Llama al <a href="tel:+18165338418">816-533-8418</a> o
+  <a href="/es/reservar">reserva</a>: elige la fecha y el horario
+  que te convengan, y Sentinel confirma cada cita por teléfono o
+  correo electrónico.</p>
+  {% endif %}
+</section>

@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+{% block title %}Submit a Download — Verified Dev{% endblock %}
+{% block description %}The Verified Dev submission door: Sentinel badge holders submit product builds for the /products shelf. Nothing goes live without Admin approval.{% endblock %}
+{% block og_title %}Submit a Download — Verified Dev{% endblock %}
+{% block og_description %}Submit a build for the Sentinel Safeguard products shelf: badge sign-in, SHA-256 hashed at intake, admin-approved, landed by the release pipeline.{% endblock %}
+{% block content %}
+<section class="pagehead rv">
+  <h1>Submit a download — <span class="grn">Verified Dev</span></h1>
+  <p class="sub">This is the submission door for Sentinel Command
+  accounts carrying the <strong>Sentinel Verified Dev</strong>
+  badge. A submission is fingerprinted (SHA-256) the moment it
+  arrives and waits — invisible to the public, no listing, no
+  link — until an Admin approves it. An account holding both
+  the Admin and the Verified Dev badges publishes directly.
+  Approved builds are handed to the same release pipeline that
+  lands every other build on the
+  <a href="/products">products shelf</a>: same gates, same
+  pull-verification, same record.</p>
+</section>
+
+<div id="sub-root" data-csrf="{{ sub_csrf }}">
+{% if sub_state == "anon" %}
+<section class="svc rv" id="sub-signin">
+  <p class="svc-kicker">Sign in</p>
+  <h2>Sign in with Sentinel Command</h2>
+  <p class="svc-what">Use the same account you use for Sentinel
+  Command — this page checks your badges with Command itself,
+  server to server. Nothing about your badges is taken on this
+  page's word, and your passphrase goes only to Command.</p>
+  <div class="contact-panel">
+    <form class="contact-form" id="sub-signin-form">
+      <div class="field"><label for="sub-name">Command user name</label><input id="sub-name" name="displayName" type="text" autocomplete="username" required maxlength="120"></div>
+      <div class="field"><label for="sub-pass">Passphrase</label><input id="sub-pass" name="passphrase" type="password" autocomplete="current-password" required></div>
+      <div class="field" id="sub-totp-field" hidden><label for="sub-code">Authenticator code</label><input id="sub-code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="10"></div>
+      <div class="form-foot"><button class="btn-send" type="submit" id="sub-signin-btn">Sign in</button><p class="form-status" id="sub-signin-status" role="status" aria-live="polite"></p></div>
+      <noscript><p class="form-status">This door needs JavaScript — it signs you in with Sentinel Command in your browser session.</p></noscript>
+    </form>
+  </div>
+</section>
+{% else %}
+<section class="svc rv" id="sub-who">
+  <p class="svc-kicker">Signed in</p>
+  <h2>{{ sub_me.displayName }}</h2>
+  <p class="svc-what">Badges on this account, as Command reports
+  them right now:
+  {% if sub_me.ownerBadge %}<strong>Owner</strong> · {% endif %}
+  {% if sub_me.adminBadge %}<strong>Admin</strong> · {% endif %}
+  {% if sub_me.verifiedBadge %}<strong>Sentinel Verified</strong> · {% endif %}
+  {% if sub_me.devBadge %}<strong>Sentinel Verified Dev</strong>{% endif %}
+  </p>
+  <p><button class="btn-link" type="button" id="sub-signout">Sign out</button></p>
+</section>
+
+{% if sub_can_submit %}
+<section class="svc rv" id="sub-form-sec">
+  <p class="svc-kicker">New submission</p>
+  <h2>Submit a build</h2>
+  <p class="svc-what">Pick the product and edition the build
+  belongs to, name its version, write the release notes exactly
+  as they should render on the card, and send the file itself.
+  Files are accepted only as <strong>.apk</strong>,
+  <strong>.exe</strong>, <strong>.deb</strong> or
+  <strong>.zip</strong>, up to {{ sub_max_mb }} MB, and the
+  file's contents must match its type. Release notes cannot
+  contain apostrophes — the release pipeline cannot carry
+  them.</p>
+  <div class="contact-panel">
+    <form class="contact-form" id="sub-form">
+      <div class="field"><label for="sub-product">Product</label>
+        <select id="sub-product" name="product" required>
+          <option value="">Choose one…</option>
+          {% for p in sub_products %}<option value="{{ p.slug }}">{{ p.name }}</option>{% endfor %}
+        </select></div>
+      <div class="field"><label for="sub-edition">Edition</label>
+        <select id="sub-edition" name="edition" required>
+          <option value="">Pick a product first…</option>
+          {% for p in sub_products %}{% for e in p.editions %}<option value="{{ e.label }}" data-product="{{ p.slug }}" data-kind="{{ e.kind }}" hidden>{{ e.label }} (current {{ e.version }})</option>{% endfor %}{% endfor %}
+        </select></div>
+      <div class="field"><label for="sub-new-edition"><input id="sub-new-edition" name="newEdition" type="checkbox"> This is a new edition</label></div>
+      <div class="field" id="sub-new-edition-fields" hidden>
+        <label for="sub-edition-name">New edition name</label><input id="sub-edition-name" name="editionName" type="text" maxlength="40">
+        <label for="sub-kind">Kind</label>
+        <select id="sub-kind" name="kind">{% for k in sub_kinds %}<option value="{{ k }}">{{ k }}</option>{% endfor %}</select>
+      </div>
+      <div class="field"><label for="sub-version">Version</label><input id="sub-version" name="version" type="text" required maxlength="20" placeholder="e.g. 1.7.30"></div>
+      <div class="field" id="sub-vc-field" hidden><label for="sub-vc">Android versionCode</label><input id="sub-vc" name="versionCode" type="number" min="1" step="1"></div>
+      <div class="field field-wide"><label for="sub-notes">Release notes</label><textarea id="sub-notes" name="notes" rows="3" required maxlength="600" placeholder="Plain words, no apostrophes — this text renders on the product card."></textarea></div>
+      <div class="field"><label for="sub-file">Build file</label><input id="sub-file" name="file" type="file" accept=".apk,.exe,.deb,.zip" required></div>
+      <div class="field"><label for="sub-filename">File name on the shelf</label><input id="sub-filename" name="filename" type="text" required maxlength="124"></div>
+      <div class="form-foot"><button class="btn-send" type="submit" id="sub-send">Submit build</button><p class="form-status" id="sub-status" role="status" aria-live="polite"></p></div>
+    </form>
+  </div>
+</section>
+
+{% if sub_mine %}
+<section class="svc rv" id="sub-mine">
+  <p class="svc-kicker">Yours</p>
+  <h2>Your submissions</h2>
+  <div class="dl-rows">
+    {% for r in sub_mine %}
+    <div class="dl-row">
+      <div class="dl-meta">
+        <span class="dl-edition">{{ r.product_name }} — {{ r.edition_label }}</span>
+        <span class="dl-ver">Version {{ r.version }} · {{ r.filename }} · {{ r.status }}{% if r.manifest_name %} · manifest {{ r.manifest_name }}{% endif %}</span>
+        {% if r.sha256 %}<span class="dl-hash">SHA-256 <code title="{{ r.sha256 }}">{{ r.sha256[:16] }}&hellip;</code></span>{% endif %}
+        {% if r.status == "rejected" and r.reject_reason %}<span class="dl-note">Rejected: {{ r.reject_reason }}</span>{% endif %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+{% endif %}
+
+{% if sub_can_approve %}
+<section class="svc rv" id="sub-queue">
+  <p class="svc-kicker">Admin</p>
+  <h2>Waiting for approval</h2>
+  {% if sub_queue %}
+  <div class="dl-rows">
+    {% for r in sub_queue %}
+    <div class="dl-row">
+      <div class="dl-meta">
+        <span class="dl-edition">{{ r.product_name }} — {{ r.edition_label }} {{ r.version }}</span>
+        <span class="dl-ver">{{ r.filename }} · {{ r.size }} bytes · by {{ r.submitter_name }} · {{ r.created_at }}</span>
+        <span class="dl-hash">SHA-256 <code title="{{ r.sha256 }}">{{ r.sha256[:16] }}&hellip;</code></span>
+        <span class="dl-note">{{ r.notes }}</span>
+      </div>
+      <a class="dl-btn" href="/api/submissions/{{ r.id }}/review-file" download>Review file</a>
+      <button class="dl-btn sub-approve" type="button" data-id="{{ r.id }}">Approve</button>
+      <button class="dl-btn sub-reject" type="button" data-id="{{ r.id }}">Reject</button>
+    </div>
+    {% endfor %}
+  </div>
+  <p class="form-status" id="sub-queue-status" role="status" aria-live="polite"></p>
+  {% else %}
+  <p class="svc-what">Nothing is waiting. Pending submissions
+  appear here the moment their files arrive.</p>
+  {% endif %}
+</section>
+{% endif %}
+{% endif %}
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="/static/js/submit-download.js?v=20261126-1"></script>
+{% endblock %}

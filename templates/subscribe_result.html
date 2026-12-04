@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block robots %}noindex, nofollow{% endblock %}
+{% block title %}{{ heading }}{% endblock %}
+{% block description %}Subscription result for a Sentinel Safeguard email list.{% endblock %}
+{% block content %}
+<section class="pagehead rv">
+  <h1>{{ heading }}</h1>
+  <p class="sub">{{ message }}</p>
+{% if show_unsub_form %}
+  <div class="contact-panel">
+    <form class="contact-form" id="nl-unsub-form" method="post" action="{% if kca_unsub_form %}/kc-cyber-alerts/unsubscribe{% else %}/newsletter/unsubscribe{% endif %}">
+      <div class="field field-wide"><label for="nl-unsub-email">Email address</label><input id="nl-unsub-email" name="email" type="email" autocomplete="email" required maxlength="160"></div>
+      {% if turnstile_enabled %}<div class="field field-wide"><div class="cf-turnstile" data-theme="dark" data-size="flexible" data-sitekey="0x4AAAAAAFuAUo_GmKdNKvjF"></div></div>{% endif %}
+      <div class="form-foot"><button class="btn-send" type="submit" id="nl-unsub-submit">Email me the unsubscribe link</button><p class="form-status" id="nl-unsub-status" role="status" aria-live="polite"></p></div>
+      <noscript><p class="form-status">This form needs JavaScript — the bot check cannot run without it.</p></noscript>
+    </form>
+  </div>
+{% endif %}
+{% if cta_href %}  <p class="sub"><a href="{{ cta_href }}">{{ cta_label }} &rarr;</a></p>
+{% endif %}
+</section>
+{% endblock %}
+{% block scripts %}
+{% if show_unsub_form %}
+{% if turnstile_enabled %}<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>{% endif %}
+{% if kca_unsub_form %}<script src="/static/js/kc-cyber-unsubscribe.js?v=20261109-1"></script>{% else %}<script src="/static/js/newsletter-unsubscribe.js?v=20261102-1"></script>{% endif %}
+{% endif %}
+{% endblock %}

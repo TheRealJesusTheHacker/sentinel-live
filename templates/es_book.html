@@ -1,0 +1,175 @@
+{% extends "base_es.html" %}
+{% block title %}Reservar una cita{% endblock %}
+{% block description %}Reserva una cita con Sentinel Safeguard: pide una hora para ciberseguridad, TI o seguridad en el área metropolitana de Kansas City. Solo con cita previa.{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="/static/growth.css?v=20261107-2">
+{% endblock %}
+{% block content %}
+<section class="pagehead rv">
+  <h1>Reservar una cita — <span class="grn">pide una hora</span></h1>
+  <p class="sub">Sentinel trabaja <strong>solo con cita previa</strong> —
+  no hay atención sin cita. Este formulario envía una
+  <strong>solicitud</strong> de reserva: no confirma un horario, y
+  nada queda reservado hasta que Sentinel lo confirme.
+  <strong>Sentinel confirma cada cita por teléfono o por correo
+  electrónico</strong> — la fecha y la franja horaria que elijas
+  son la preferencia que Sentinel usa al hacer esa confirmación.
+  Los horarios de esta página son hora central
+  (America/Chicago).</p>
+  <nav class="svc-jump" aria-label="En esta página">
+    <a href="#book">Pedir una cita</a>
+    <a href="#open-times">Horarios libres</a>
+    <a href="#what-happens-next">Qué pasa después</a>
+    <a href="#after-you-book">Después de reservar</a>
+    <a href="#direct">Llama o escribe</a>
+    <a href="#emergencies">Emergencias</a>
+  </nav>
+</section>
+
+<section class="svc rv" id="book">
+  <p class="svc-kicker">El formulario</p>
+  <h2>Pide una cita</h2>
+  <p class="svc-what">Elige el servicio, una fecha y una franja
+  horaria que te convengan, y di cómo puede contactarte Sentinel —
+  un número de teléfono, un correo electrónico, o ambos. Sentinel
+  confirma cada cita por teléfono o por correo electrónico antes
+  de fijar la hora.</p>
+  {% if est_prefill %}
+  <div class="est-prefill" id="est-prefill">
+    <p class="svc-kicker">Del estimador de precios</p>
+    <p class="svc-what">Estabas calculando
+    <strong>{{ est_prefill.services | join(", ") }}</strong> en
+    el <a href="/precios#estimator">estimador rápido</a>, así
+    que esa elección viene ya puesta en este formulario. Es
+    solo una estimación: tu cotización final viene tras una
+    evaluación gratuita, por escrito, antes de que empiece
+    cualquier trabajo.</p>
+    <p class="est-out">{{ est_prefill.note }}</p>
+  </div>
+  {% endif %}
+  <div class="contact-panel">
+    <form class="contact-form" id="book-form">
+      <div class="field"><label for="bk-name">Tu nombre</label><input id="bk-name" name="name" type="text" autocomplete="name" required maxlength="120"></div>
+      <div class="field"><label for="bk-phone">Teléfono <span class="optional">(o correo electrónico)</span></label><input id="bk-phone" name="phone" type="tel" autocomplete="tel" maxlength="40"></div>
+      <div class="field"><label for="bk-email">Correo electrónico <span class="optional">(o teléfono)</span></label><input id="bk-email" name="email" type="email" autocomplete="email" maxlength="160"></div>
+      <div class="field"><label for="bk-service">Servicio</label><select id="bk-service" name="service" required><option value="">Elige uno…</option><option value="Penetration testing"{% if est_prefill and est_prefill.book_service == "Penetration testing" %} selected{% endif %}>Pruebas de penetración</option><option value="Cybersecurity &amp; IT"{% if est_prefill and est_prefill.book_service == "Cybersecurity & IT" %} selected{% endif %}>Ciberseguridad y TI</option><option value="Security installs"{% if est_prefill and est_prefill.book_service == "Security installs" %} selected{% endif %}>Instalaciones de seguridad</option><option value="Incident response"{% if est_prefill and est_prefill.book_service == "Incident response" %} selected{% endif %}>Respuesta a incidentes</option><option value="Custom websites &amp; software">Sitios web y software a medida</option><option value="Not sure yet">Todavía no lo sé</option></select></div>
+      <div class="field"><label for="bk-pref-date">Fecha preferida</label><input id="bk-pref-date" name="pref_date" type="date" required></div>
+      <div class="field"><label for="bk-pref-window">Franja horaria preferida</label><select id="bk-pref-window" name="pref_window" required><option value="">Elige una…</option><option value="Morning">Mañana</option><option value="Afternoon">Tarde</option><option value="Evening">Noche</option></select></div>
+      <div class="field field-wide"><label for="bk-details">Detalles breves <span class="optional">(opcional)</span></label><textarea id="bk-details" name="details" rows="4" maxlength="2000" placeholder="¿De qué trata la cita? Una o dos frases son suficientes.">{% if est_prefill %}{{ est_prefill.note }}{% endif %}</textarea></div>
+      <div class="field field-wide"><p class="svc-what">Las franjas horarias son hora central (America/Chicago). Hace falta al menos el teléfono o el correo electrónico — así es como se confirma la cita.</p></div>
+      {% if turnstile_enabled %}<div class="field field-wide"><div class="cf-turnstile" data-theme="dark" data-size="flexible" data-sitekey="0x4AAAAAAFuAUo_GmKdNKvjF"></div></div>{% endif %}
+      <div class="form-foot"><button class="btn-send" type="submit" id="bk-submit">Pedir cita</button><p class="form-status" id="bk-status" role="status" aria-live="polite"></p></div>
+      <noscript><p class="form-status">Este formulario necesita JavaScript — escribe a sentinel@sentinelsafeguard.net o llama al 816-533-8418.</p></noscript>
+    </form>
+  </div>
+</section>
+
+<section class="svc rv" id="open-times">
+  <p class="svc-kicker">Disponibilidad en vivo</p>
+  <h2>Horarios libres esta semana</h2>
+  {% if not booking_slots.available %}
+  <p class="svc-what">La comprobación en vivo del calendario no
+  está disponible ahora mismo, así que esta página no va a
+  adivinar horarios libres. El formulario de arriba sigue
+  funcionando: elige la fecha y la franja que te convengan, y
+  Sentinel confirma por teléfono o por correo si esa hora está
+  libre.</p>
+  {% else %}
+  <p class="svc-what">Leído del calendario de Sentinel hace un
+  momento: última actualización el {{ booking_slots.updated_long }}.
+  {% if booking_slots.stale %}<strong>Esa actualización es más
+  antigua de lo que debería, así que trata los horarios de abajo
+  como los últimos conocidos, no como una promesa, hasta que
+  llegue una comprobación más reciente.</strong>{% endif %}
+  Una franja marcada <strong>Reservado</strong> ya tiene algo en
+  el calendario; una marcada <strong>Libre</strong> todavía no
+  tiene nada. Elegir una franja libre sigue siendo una
+  solicitud, no una confirmación: Sentinel confirma cada cita
+  por teléfono o por correo electrónico.</p>
+  <div class="tablewrap">
+  <table class="status-table">
+    <thead><tr><th scope="col">Día</th><th scope="col">Mañana (8 AM – mediodía)</th><th scope="col">Tarde (mediodía – 5 PM)</th><th scope="col">Noche (5 PM – 9 PM)</th></tr></thead>
+    <tbody>
+    {% for day in booking_slots.days %}
+      <tr>
+        <td>{{ day.weekday }}, {{ day.date_long }}</td>
+        {% for w in day.windows %}
+        <td>{% if w.past %}—{% elif w.open %}<span class="badge ok">Libre</span>{% else %}<span class="badge error">Reservado</span>{% endif %}</td>
+        {% endfor %}
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  <p class="dim">Los horarios son hora central (America/Chicago).
+  Un día cuyas franjas ya pasaron por completo ya no aparece
+  aquí.</p>
+  {% endif %}
+</section>
+
+
+<section class="svc rv" id="what-happens-next">
+  <p class="svc-kicker">Qué pasa después</p>
+  <h2>Tres pasos, sin sorpresas</h2>
+  <div class="svc-cols">
+    <div><h3>1. Confirmamos la cita</h3><p>Sentinel confirma
+    cada cita por teléfono o por correo electrónico. La confirmación
+    es lo que fija la hora — si la fecha o la franja que elegiste no
+    puede funcionar, eso se resuelve en la misma conversación.</p></div>
+    <div><h3>2. Definimos el alcance juntos</h3><p>Antes de cotizar
+    nada, Sentinel mira el entorno real contigo — qué tienes, qué te
+    preocupa y cómo se ve el trabajo &ldquo;terminado&rdquo; — en
+    persona primero, donde el trabajo lo pide.</p></div>
+    <div><h3>3. Tú apruebas antes de cualquier trabajo</h3><p>El
+    alcance y la cotización se ponen por escrito para tu aprobación
+    antes de que empiece cualquier trabajo. Nada empieza con una
+    estimación verbal, y nada fuera del alcance escrito se
+    factura.</p></div>
+  </div>
+</section>
+<section class="svc rv" id="after-you-book">
+  <p class="svc-kicker">Siguiente paso</p>
+  <h2>Qué pasa después de reservar</h2>
+  <p class="svc-what">Tu solicitud llega directamente a Sentinel
+  como una solicitud de reserva — es una solicitud, no una cita
+  confirmada. Sentinel confirma cada cita por teléfono o por
+  correo electrónico: la confirmación es lo que fija la hora, y si
+  la fecha o la franja que elegiste no puede funcionar, eso se
+  resuelve en la misma conversación en vez de dejarte con la duda.
+  Nada del trabajo en sí empieza con este formulario — cómo se
+  desarrolla un encargo, paso a paso, está explicado en
+  <a href="/how-it-works">Cómo funciona</a>.</p>
+  <p><a class="btn-link" href="/how-it-works">Mira cómo se desarrolla un encargo &rarr;</a>
+  &nbsp;&nbsp;
+  <a class="btn-link" href="/es/contacto">Envía mejor un mensaje general &rarr;</a></p>
+</section>
+
+<section class="svc rv" id="direct">
+  <p class="svc-kicker">Directo</p>
+  <h2>Llama o escribe</h2>
+  <p class="svc-what">El formulario no es la única puerta. Contacta
+  a Sentinel directamente:</p>
+  <p class="svc-note">Kansas City, Misuri &middot;
+  <a href="tel:+18165338418">816-533-8418</a> &middot;
+  <a href="mailto:sentinel@sentinelsafeguard.net">sentinel@sentinelsafeguard.net</a>
+  &middot; <strong>Solo con cita previa</strong> — llama, escribe o
+  envía una solicitud de reserva, y se fija una hora.</p>
+</section>
+
+<section class="svc rv" id="emergencies">
+  <p class="svc-kicker">Emergencias</p>
+  <h2>¿Algo va mal ahora mismo?</h2>
+  <p class="svc-note"><strong>Este formulario no es el canal de
+  emergencias.</strong> Si una cuenta está comprometida, una
+  máquina se comporta como si no fuera tuya, o hay datos donde no
+  deberían estar, ve directamente a la
+  <a href="/report-issue">página de reportes</a> — está abierta a
+  toda hora y llega directamente a Sentinel — y mira
+  <a href="/es/servicios#incident-response">respuesta a incidentes</a>
+  para ver cómo se desarrolla ese trabajo.</p>
+</section>
+{% endblock %}
+{% block scripts %}
+{% if turnstile_enabled %}<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>{% endif %}
+<script src="/static/js/book.js?v=20261031-1"></script>
+{% endblock %}

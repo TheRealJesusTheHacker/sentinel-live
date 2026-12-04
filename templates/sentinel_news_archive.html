@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}{{ archive_label }} — Sentinel News archive{% endblock %}
+{% block description %}The {{ archive_label }} archive on Sentinel News: every published {{ archive_label }} item from Sentinel Safeguard, newest first.{% endblock %}
+{% block og_title %}Sentinel News — {{ archive_label }} archive{% endblock %}
+{% block og_description %}Every published {{ archive_label }} item on Sentinel News, newest first, with its own RSS feed.{% endblock %}
+{% block content %}
+<section class="pagehead rv">
+  <h1>Sentinel News: <span class="grn">{{ archive_label }}</span></h1>
+  <p class="sub">{{ archive_blurb }}
+  {{ total }} published item{{ "" if total == 1 else "s" }} in this
+  set so far. Follow this set by
+  <a href="{{ feed_url }}">RSS</a>, read
+  <a href="/sentinel-news">all Sentinel News</a>, or
+  <a href="/sentinel-news/search">search the full archive</a>.
+  Drafts are never listed here; if it is not published, it does
+  not exist on this page.</p>
+  {% if archives %}
+  <p class="sub">Browse by set:
+  {% for chip in archives %}<a href="{{ chip.url }}">{{ chip.label }}</a> ({{ chip.count }}){% if not loop.last %} &middot; {% endif %}{% endfor %}</p>
+  {% endif %}
+</section>
+
+<section class="ins-list rv stagger-list">
+  {% for item in items %}
+  <article class="ins-card">
+    <p class="ins-date"><time datetime="{{ item.date }}">{{ item.date_long }}</time><span class="news-tag">{{ item.tag }}</span>{% if item.scope %} <span class="news-tag">{{ item.scope }}</span>{% endif %}</p>
+    <h2><a href="{{ item.url }}">{{ item.title }}</a></h2>
+    <p class="ins-dek">{{ item.summary }}</p>
+    <p><a class="btn-link" href="{{ item.url }}">Read the item &rarr;</a></p>
+  </article>
+  {% else %}
+  <p class="ins-dek"><strong>Nothing published in this set yet.</strong>
+  That is the whole answer, stated plainly — when the first
+  {{ archive_label }} item is published, it will stand here.
+  Meanwhile, <a href="/sentinel-news">the latest Sentinel News</a>
+  carries everything that has been published.</p>
+  {% endfor %}
+</section>
+
+{% if pages > 1 %}
+<nav class="ins-list rv" aria-label="Archive pages">
+  <p class="ins-dek">Page {{ page }} of {{ pages }} &middot;
+  {% if has_prev %}<a class="btn-link" href="{{ prev_url }}">&larr; Newer</a>{% endif %}
+  {% if has_prev and has_next %} &middot; {% endif %}
+  {% if has_next %}<a class="btn-link" href="{{ next_url }}">Older &rarr;</a>{% endif %}</p>
+</nav>
+{% endif %}
+
+<section class="about-contact rv">
+  <h2>Talk to Sentinel</h2>
+  <p>Kansas City, Missouri &middot; <a href="tel:+18165338418">816-533-8418</a>
+  &middot; <a href="mailto:sentinel@sentinelsafeguard.net">sentinel@sentinelsafeguard.net</a>
+  &middot; <strong>By appointment only</strong> — call, email, or send
+  a message, and a time is set.</p>
+  <p>
+    <a class="btn-link" href="/contact">Send a message &rarr;</a>
+    &nbsp;&nbsp;
+    <a class="btn-link" href="/report-issue">Report an issue &rarr;</a>
+  </p>
+</section>
+{% endblock %}

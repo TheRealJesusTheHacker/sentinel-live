@@ -1,0 +1,9 @@
+[Unit]
+Description=Run Sentinel Breach Watch every six hours (the breach corpus refresh cadence)
+
+[Timer]
+OnCalendar=*-*-* 00,06,12,18:20:00 America/Chicago
+Persistent=true
+
+[Install]
+WantedBy=timers.target

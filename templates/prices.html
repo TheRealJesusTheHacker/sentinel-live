@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% block title %}Service Prices in Kansas City{% endblock %}
+{% block description %}{% if prices_has_figures %}Published starting prices for Sentinel Safeguard's cybersecurity and IT services in Kansas City — every published figure in one place.{% else %}Published starting prices for Sentinel Safeguard's cybersecurity and IT services in Kansas City — today every service is priced by assessment.{% endif %}{% endblock %}
+{% block og_title %}Published Starting Prices — Sentinel Safeguard{% endblock %}
+{% block og_description %}{% if prices_has_figures %}Every starting figure Sentinel Safeguard publishes, gathered in one place; a service with no published figure is listed as by assessment.{% else %}Every starting figure Sentinel publishes, aggregated in one place. No figure is invented: a service with no published figure is by assessment.{% endif %}{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="/static/round4.css?v=20261103-2">
+{% endblock %}
+{% block content %}
+<section class="pagehead rv">
+  <h1>Published Starting <span class="grn">Prices</span></h1>
+  <p class="sub">{% if prices_has_figures %}Every starting figure Sentinel publishes,
+  gathered in one place. The figures below are starting
+  prices published by Sentinel Safeguard — this page
+  creates none. A service with no published starting price
+  is listed the way the whole site states it: by
+  assessment.{% else %}Every starting figure Sentinel publishes,
+  gathered in one place. This page aggregates only figures that
+  already appear elsewhere on this site, on the service&rsquo;s
+  own page — it creates none. Today, Sentinel publishes no
+  starting figure for any service, so every service below is
+  listed the way the whole site states it: by assessment.{% endif %}</p>
+</section>
+
+<section class="svc rv" id="the-table">
+  <p class="svc-kicker">Service by service</p>
+  <h2>Starting prices, as published</h2>
+  <div class="tablewrap">
+  <table class="prices-table">
+    <thead>
+      <tr><th scope="col">Service</th>
+      <th scope="col">Published starting price</th></tr>
+    </thead>
+    <tbody>
+      {% for name, path, figure in prices_services %}
+      <tr class="price-row">
+        <td><a href="{{ path }}">{{ name }}</a></td>
+        <td class="prices-figure">{% if figure %}{{ figure }}{% else %}By assessment{% endif %}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  <p class="svc-what">{% if prices_has_figures %}The figures above are starting prices published by
+  Sentinel Safeguard. A service listed as &ldquo;by
+  assessment&rdquo; has no published starting price — for
+  that row, &ldquo;by assessment&rdquo; is the complete and
+  honest entry, not a placeholder for a number this page
+  declined to invent.{% else %}If a starting figure is published on a
+  service&rsquo;s own page in the future, it will appear here
+  exactly as published there. Until then, &ldquo;by
+  assessment&rdquo; is the complete and honest entry for every
+  row — not a placeholder for a number this page declined to
+  invent.{% endif %}</p>
+</section>
+
+<section class="svc rv" id="estimator">
+  <p class="svc-kicker">Ballpark estimator</p>
+  <h2>A quick ballpark, from the published prices</h2>
+  {% if estimator_items %}
+  <p class="svc-what">Pick a service and a quantity and this
+  estimator does the arithmetic on the <strong>same published
+  starting prices in the table above</strong> — the low end of
+  the range is the published starting price times your
+  quantity, and the top end adds a 50% planning cushion for
+  the unknowns an assessment finds. It is a planning range,
+  not a quote: a final quote follows a free assessment, in
+  writing, before any work begins.</p>
+  <div class="est-panel">
+    <div class="field field-wide"><label for="est-service">Service</label>
+    <select id="est-service">{% for it in estimator_items %}<option value="{{ loop.index0 }}" data-rate="{{ it.rateCents }}" data-unit="{{ it.unit }}" data-slug="{{ it.slug }}"{% if est_restore and est_restore.slug == it.slug %} selected{% endif %}>{{ it.name }} — {{ it.figure }}</option>{% endfor %}</select></div>
+    <div class="field" id="est-qty-wrap"><label for="est-qty" id="est-qty-label">Quantity</label><input id="est-qty" type="number" min="1" max="999" step="1" value="{% if est_restore %}{{ est_restore.qty }}{% else %}1{% endif %}" inputmode="numeric"></div>
+    <p class="est-out" id="est-out" role="status" aria-live="polite"></p>
+    {% if est_restore %}<p class="svc-note" id="est-restored">Restored from a shared estimate link — the choice above was carried in the link, and the figures are recomputed here from the published prices, never taken from the link.</p>{% endif %}
+    <p><a class="btn-link" id="est-book-link" href="/book">Book the free assessment &rarr;</a></p>
+    <p><button type="button" class="btn-link" id="est-share-btn">Copy my estimate link</button>
+    <span class="svc-note" id="est-share-status" role="status" aria-live="polite"></span></p>
+    <p class="svc-note" id="est-share-fallback" hidden><label for="est-share-url">Your estimate link — copy it to share this estimate:</label><br>
+    <input id="est-share-url" type="text" readonly size="52"></p>
+    <p class="svc-note">The link carries only the service and quantity in its address — nothing is stored anywhere, and opening it rebuilds this same estimate from the published prices.</p>
+  </div>
+  {% else %}
+  <p class="svc-what">No starting prices are published yet, so
+  there is nothing honest to estimate from — every service
+  above is priced by assessment. Book the free assessment and
+  the written quote follows from it.</p>
+  <p><a class="btn-link" href="/book">Book a free assessment &rarr;</a></p>
+  {% endif %}
+  <noscript><p class="svc-what">The estimator needs JavaScript; the full published price list above works without it.</p></noscript>
+</section>
+
+<section class="svc rv" id="how-pricing-works">
+  <p class="svc-kicker">How pricing works</p>
+  <h2>Estimates, then a written quote</h2>
+  <p class="svc-what">There is no honest flat price for this
+  work, because cost is driven by the scope (what is being
+  examined or built), the size (how many systems, people, and
+  places), and the systems involved (what they are and what
+  state they are in). Those are knowable after the first
+  conversation and the look at your environment. Any figure
+  discussed early is an estimate only; the price is confirmed
+  after the assessment and put in writing, in the scope, before
+  work begins. Nothing starts on a verbal estimate, and nothing
+  outside the written scope gets billed. That is the same
+  position stated on the <a href="/faq">FAQ page</a> and on
+  every service page.</p>
+  <p><a class="btn-link" href="/book">Book an appointment &rarr;</a>
+  &nbsp;&nbsp;
+  <a class="btn-link" href="/services">See the services &rarr;</a></p>
+</section>
+{% include "_hub_founding.html" %}
+{% endblock %}
+{% block scripts %}
+<script src="/static/js/estimator.js?v=20261109-1"></script>
+{% endblock %}

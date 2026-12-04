@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block title %}Audit Scores{% endblock %}
+{% block description %}Sentinel Safeguard's own security-audit scores, published with dates and scope: 77.1 at open, 82.7 final on 2026-10-27, and the 2026-10-31 re-audit.{% endblock %}
+{% block og_title %}Audit Scores — Sentinel Safeguard's own results, in public{% endblock %}
+{% block og_description %}The scores from Sentinel Safeguard's maximum-intensity self-audit and its re-audit, with the rubric named, the dates stated, and what still deducts.{% endblock %}
+{% block content %}
+<section class="pagehead rv">
+  <h1>Audit <span class="grn">Scores</span></h1>
+  <p class="sub">Our own security-audit scores, published the way
+  we would want to read anyone else&rsquo;s: the rubric named
+  before the results, every figure dated, and what still
+  deducts listed rather than buried. Unhackable is the target —
+  these scores measure the distance from it. No score on this
+  page is a claim that the work is done.</p>
+</section>
+
+<section class="tl-panel rv">
+  <h2>What was audited, and how it was scored</h2>
+  <p>On October 27, 2026, Sentinel put its own house through the
+  most intensive security audit it could run: the public website
+  and its APIs, Sentinel Command, Sentinel Mail, the server
+  hosting them, the Cloudflare edge and DNS as externally
+  observable, and the code repositories. The scoring rubric was
+  fixed in writing before any testing began, and it has not
+  been changed since:</p>
+  <ul class="tl-input-list">
+    <li><b>NIST SP 800-53</b> — 25% of the composite</li>
+    <li><b>OWASP ASVS</b> (application security verification) — 25%</li>
+    <li><b>CIS Benchmarks</b> — 15%</li>
+    <li><b>External grades</b> anyone can re-run (Qualys SSL Labs, Mozilla Observatory, securityheaders) — 15%</li>
+    <li><b>Email authentication</b> (a fixed 12-point checklist: SPF, DKIM, DMARC, MTA-STS, TLS-RPT, and more) — 10%</li>
+    <li><b>Supply chain</b> (hash-locked dependencies, vulnerability scanning, repository posture) — 10%</li>
+  </ul>
+  <p>Scope, stated honestly: this is a self-assessment against
+  named public standards, plus third-party external grades
+  anyone can re-run. It is not a certification, and no outside
+  firm was paid to produce these numbers.</p>
+  <p>One framework result worth stating on its own: OWASP ASVS
+  Level 2 came out at <b>100% for both applications</b> — 91 of
+  91 applicable requirements on the public site, 123 of 123 on
+  Sentinel Command.</p>
+</section>
+
+<section class="tl-panel rv">
+  <h2>The score timeline — October 27, 2026</h2>
+  <ul class="tl-input-list">
+    <li><b><span data-roll="77.1">77.1</span> (C+) — at open.</b> The as-found composite, before any fix pass.</li>
+    <li><b><span data-roll="81.5">81.5</span> (B−) — after the fix pass.</b> The same-day remediation pass, driven mainly by the CIS Benchmarks leg (+29.1 framework points).</li>
+    <li><b><span data-roll="82.7">82.7</span> (B−) — final.</b> The closing figure after the last verified improvements of the audit landed, including the external-grades leg.</li>
+  </ul>
+  <p>Every point between 82.7 and 100 was accounted for in the
+  audit record on the day — named, costed, and either scheduled
+  or deliberately accepted. Nothing in the gap was an unowned
+  surprise.</p>
+</section>
+
+<section class="tl-panel rv">
+  <h2>Re-audit — October 31, 2026: two numbers, on purpose</h2>
+  <ul class="tl-input-list">
+    <li><b><span data-roll="82.7">82.7</span> (B−) — frozen rubric.</b> Scored exactly as on October 27, the re-audit composite is flat: no leg regressed and no leg advanced, because every remaining deduction on the frozen scope sits behind a decision or action reserved to the owner.</li>
+    <li><b><span data-roll="71.2">71.2</span> (C−) — hard rubric.</b> The same estate scored harder: OWASP ASVS Level 3 counts instead of Level 2, and NIST SP 800-53 gives no partial credit — a family is Satisfied or it scores zero.</li>
+  </ul>
+  <p>Why two numbers? The frozen number keeps the comparison
+  with October 27 honest — same rubric, same weights, no moving
+  goalposts. The hard number counts more and forgives less, so
+  it is the better measure of the distance that remains: 28.8
+  points, every one of them named below and in the audit
+  record.</p>
+</section>
+
+<section class="tl-panel rv">
+  <h2>What still deducts</h2>
+  <p>Named as the audit records name them. Each item below is
+  real, current as of the October 31, 2026 re-audit, and waiting
+  on a decision or a sitting — not on discovery:</p>
+  <ul class="tl-input-list">
+    <li>The Cloudflare edge still allows TLS 1.0/1.1 — the one setting between this estate and an A-range edge grade; our own servers test A+ with SSL Labs while the edge-tested apex scores B.</li>
+    <li>DMARC enforcement not yet stepped up — the record is still at <i>p=none</i>, with MTA-STS and TLS-RPT not yet activated.</li>
+    <li>Backups not yet restore-tested, pending a key-custody decision — the backups are created, verified, and pulled off-box, but the decrypt-and-restore path has not been proven end to end.</li>
+    <li>No off-box alerting channel yet — alerts still land on the box itself, so a compromise could silence the alarms with it.</li>
+    <li>Branch protection not enabled in the strong sense — no required reviews or status checks on the repositories; the deploy convention is direct-to-main, scored as it stands.</li>
+    <li>HSTS preload not joined — a deliberate not-yet, and the sole remaining unclaimed ASVS Level 3 line for the public site.</li>
+  </ul>
+  <p>When any of these closes, this page&rsquo;s numbers move —
+  and only when the re-audit evidence says so.</p>
+</section>
+
+{% include "_reader_cta.html" %}
+{% endblock %}

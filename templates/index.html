@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block title %}Live Operations{% endblock %}
+{% block description %}Sentinel Safeguard live operations — public threat, geopolitical, and flight tracking for Kansas City, MO.{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="/static/vendor/leaflet/leaflet.css?v=20261031-1" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
+<script src="/static/vendor/leaflet/leaflet.js?v=20261031-1" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
+{% endblock %}
+{% block content %}
+<section class="hero rv">
+  <h1>Sentinel <span class="grn">Safeguard</span></h1>
+  <p class="sub">Real-time threat intelligence, geopolitical monitoring, flight tracking, and daily briefings &mdash; from Sentinel Safeguard LLC.</p>
+</section>
+{% if hero_intel %}<section class="hero-intel rv" aria-label="Current intelligence">
+  <div class="hi-rotator" id="hi-rotator">
+  {% for card in hero_intel %}<a class="hi-card{% if loop.first %} hi-active{% endif %}" href="{{ card.url }}" data-hi-card{% if not loop.first %} hidden{% endif %}><span class="hi-kicker">{{ card.kicker }}</span><span class="hi-title">{{ card.title }}</span></a>
+  {% endfor %}</div>
+</section>
+{% endif %}
+{% include "_morning_brief.html" %}
+<section class="cards">
+  <a class="card rv" href="/threat-map">
+    <h2>Live Threat Map</h2>
+    <p>Malicious infrastructure observed in the wild, mapped live.</p>
+    <span class="stat">{{ '{:,}'.format(threat.attacks_today or 0) }} attacks today &middot; {{ threat.status }}</span>
+  </a>
+  <a class="card rv dly-06" href="/operations#geopolitical">
+    <h2>Geopolitical Feed</h2>
+    <p>World events with hotspot mapping and impact notes.</p>
+    <span class="stat">{{ geo["items"]|length if geo else 0 }} stories &middot; {{ geo.status if geo else "" }}</span>
+  </a>
+  <a class="card rv dly-12" href="/operations#flights">
+    <h2>Flight Tracker</h2>
+    <p>Live flight status by flight number.</p>
+    <span class="stat">Search any commercial flight</span>
+  </a>
+  <a class="card rv dly-18" href="/sentinel-news">
+    <h2>Sentinel News</h2>
+    <p>Public security news: threat watch, patch alerts, KC.</p>
+    <span class="stat">Public — updated as stories publish</span>
+  </a>
+</section>
+<section class="live-previews rv" aria-label="Live data previews">
+  <div class="preview-head">
+    <h2>Live right now</h2>
+    <p class="dim">Live samples from the public trackers &mdash; refreshed automatically every minute. Open a tracker for the full picture.</p>
+  </div>
+  <div class="preview-grid">
+    <article class="preview">
+      <h3><a href="/threat-map">Cyber threats</a></h3>
+      <p class="stat" id="pv-threat-stat">Loading live data&hellip;</p>
+      <ul class="pv-list" id="pv-threat-list"></ul>
+      <a class="pv-open" href="/threat-map">Open the threat map &rarr;</a>
+    </article>
+    <article class="preview">
+      <h3><a href="/operations#geopolitical">Geopolitical</a></h3>
+      <p class="stat" id="pv-geo-stat">Loading live data&hellip;</p>
+      <ul class="pv-list" id="pv-geo-list"></ul>
+      <a class="pv-open" href="/operations#geopolitical">Open the geopolitical feed &rarr;</a>
+    </article>
+    <article class="preview">
+      <h3><a href="/operations#flights">Flight tracker</a></h3>
+      <p class="stat">Live status for any commercial flight &mdash; route map included.</p>
+      <form class="pv-flight-form" method="get" action="/operations">
+        <input name="q" placeholder="Flight number — e.g. AA100" autocomplete="off" aria-label="Flight number">
+        <button type="submit">Track</button>
+      </form>
+      <a class="pv-open" href="/operations#flights">Open the flight tracker &rarr;</a>
+    </article>
+  </div>
+</section>
+<section id="defcon-board" class="tl-panel rv">
+  <h2>DEFCON board</h2>
+  <p id="dc-cyber-level">{% if cyber_defcon %}<a href="/operations#cyber-defcon">Cyber DEFCON</a> <strong class="tl-lvl tl-lvl-{{ 6 - cyber_defcon.defcon }}">{{ cyber_defcon.defcon }} &mdash; {{ cyber_defcon.name }}</strong> &middot; {% if cyber_defcon_stale %}last computed <time datetime="{{ cyber_defcon.computed_at }}">{{ cyber_defcon.computed_at|ct_time }}</time> &mdash; treat as out of date{% else %}updated <time datetime="{{ cyber_defcon.computed_at }}">{{ cyber_defcon.computed_at|ct_time }}</time>{% endif %}{% else %}<a href="/operations#cyber-defcon">Cyber DEFCON</a> &mdash; being computed{% endif %}</p>
+  <p id="dc-cyber-driver">{% if cyber_defcon %}Score {{ cyber_defcon.score }} of 7 &mdash; KEV {{ cyber_defcon.parts.kev_points }} pts, news {{ cyber_defcon.parts.news_points }} pts, DShield {{ cyber_defcon.parts.feed_points }} pts.{% else %}The first level lands once the feeds have reported in.{% endif %}</p>
+  <p id="dc-geo-level">{% if geo_defcon %}<a href="/operations#geopolitical">Geopolitical DEFCON (open-source estimate)</a> <strong class="tl-lvl tl-lvl-{{ 6 - geo_defcon.defcon }}">{{ geo_defcon.defcon }} &mdash; {{ geo_defcon.name }}</strong> &middot; {% if geo_defcon_stale %}last computed <time datetime="{{ geo_defcon.computed_at }}">{{ geo_defcon.computed_at|ct_time }}</time> &mdash; treat as out of date{% else %}updated <time datetime="{{ geo_defcon.computed_at }}">{{ geo_defcon.computed_at|ct_time }}</time>{% endif %}{% else %}<a href="/operations#geopolitical">Geopolitical DEFCON (open-source estimate)</a> &mdash; being computed{% endif %}</p>
+  <p id="dc-geo-driver">{% if geo_defcon %}Pressure {{ geo_defcon.pressure }} &mdash; elevated families: {{ geo_defcon.elevated|join(", ") if geo_defcon.elevated else "none" }}.{% else %}The first estimate lands once the geopolitical feed has reported in.{% endif %}</p>
+  <p class="dim">The Cyber DEFCON is computed from three public cyber inputs; the Geopolitical DEFCON is an open-source estimate — the actual DEFCON level is classified. Each has its own page with its full methodology.</p>
+</section>
+{% include "_hub_internet_weather.html" %}
+{% include "_hub_cyber_defcon.html" %}
+{% include "_hub_geopolitical.html" %}
+{% include "_hub_flights.html" %}
+{% endblock %}
+{% block scripts %}
+<script src="/static/js/ops.js?v=20261031-1"></script>
+<script src="/static/js/hero-intel.js?v=20261031-1"></script>
+<div id="flight-data" hidden>{{ {"coords": airport_coords, "result": (result if result else None)}|tojson }}</div>
+<script src="/static/js/internet-weather.js?v=20261031-1"></script>
+<script src="/static/js/geopolitical.js?v=20261031-1"></script>
+<script src="/static/js/flights-map.js?v=20261031-1"></script>
+<script src="/static/js/flights-live.js?v=20261031-1"></script>
+<script src="/static/js/gps-layer.js?v=20261201-1"></script>
+{% endblock %}

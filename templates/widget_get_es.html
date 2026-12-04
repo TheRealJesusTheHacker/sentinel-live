@@ -1,0 +1,102 @@
+{% extends "base_es.html" %}
+{% block title %}Obtén el widget{% endblock %}
+{% block description %}Pon el widget gratuito de Clima Cibernético de KC en tu propio sitio web: un solo iframe para copiar y pegar, sin cookies y sin rastreo.{% endblock %}
+{% block content %}
+<section class="pagehead rv">
+  <h1>Obtén el widget de <span class="grn">Clima Cibernético de KC</span></h1>
+  <p class="sub">Los mismos niveles DEFCON y la última alerta de
+  estafa en Kansas City que se muestran en
+  <a href="/kc-cyber-weather">KC Cyber Weather</a>, como un
+  widget gratuito y pequeño para tu propio sitio web. Copia un
+  fragmento, pégalo donde tus lectores lo vean, y el widget se
+  mantiene actualizado solo — se refresca cada 15 minutos.</p>
+  <nav class="svc-jump" aria-label="En esta página">
+    <a href="#preview">Vista previa en vivo</a>
+    <a href="#snippet">El fragmento</a>
+    <a href="#terms">Términos, con claridad</a>
+  </nav>
+</section>
+
+<section class="svc rv" id="preview">
+  <p class="svc-kicker">Vista previa</p>
+  <h2>Vista previa en vivo — exactamente lo que verán tus lectores</h2>
+  <p class="svc-what">Este es el widget real, cargado de la misma
+  manera en que se carga en cualquier otro sitio:</p>
+  <iframe src="/widget/kc-weather?lang=es" width="360" height="320" title="Clima Cibernético de KC — Sentinel Safeguard" loading="lazy"></iframe>
+</section>
+
+<section class="svc rv" id="snippet">
+  <p class="svc-kicker">El fragmento</p>
+  <h2>Copia, pega y listo</h2>
+  <p class="svc-what">Español — con <code>?lang=es</code> (o la
+  dirección <code>/es</code>) el texto del widget se muestra en
+  español; los niveles y las alertas son los mismos datos en
+  vivo:</p>
+  <pre><code>&lt;iframe src="https://sentinelsafeguard.net/widget/kc-weather?lang=es" width="360" height="320" title="Clima Cibernético de KC — Sentinel Safeguard" loading="lazy"&gt;&lt;/iframe&gt;</code></pre>
+  <p class="svc-what">Inglés (predeterminado):</p>
+  <pre><code>&lt;iframe src="https://sentinelsafeguard.net/widget/kc-weather" width="360" height="320" title="KC Cyber Weather — Sentinel Safeguard" loading="lazy"&gt;&lt;/iframe&gt;</code></pre>
+  <p class="svc-what">Un consejo: colócalo en un lugar que tus
+  lectores realmente vean antes de que empiecen los problemas —
+  una página de recursos o de la comunidad funciona mejor que un
+  pie de página que nadie llega a ver.</p>
+</section>
+
+<section class="svc rv" id="sizes">
+  <p class="svc-kicker">Tamaños</p>
+  <h2>Dos tamaños — elige el que encaje en el lugar</h2>
+  <p class="svc-what"><strong>Completo</strong> es el widget
+  entero: ambos niveles DEFCON, la última alerta de estafa en
+  Kansas City con su resumen y las horas de cálculo. Encaja en
+  una página de contenido — una página de recursos o de la
+  comunidad donde los lectores tienen espacio para leer.
+  <strong>Compacto</strong> es una sola línea ajustada: la
+  etiqueta de Clima Cibernético, el nivel DEFCON cibernético
+  actual y el enlace a la página completa. Encaja en una barra
+  lateral o un pie de página, donde el espacio es escaso.
+  Ambos tamaños muestran las mismas lecturas en vivo de la
+  misma fuente; el compacto simplemente muestra menos. Si no
+  indicas ningún tamaño, obtienes el widget completo, igual
+  que siempre.</p>
+  <p class="svc-what"><label for="wg-size">Tamaño del widget:</label>
+  <select id="wg-size" data-lang="es">
+    <option value="default" selected>Completo (predeterminado)</option>
+    <option value="compact">Compacto</option>
+    <option value="full">Completo</option>
+  </select></p>
+  <iframe id="wg-size-preview" src="/widget/kc-weather?lang=es" width="360" height="320" title="Clima Cibernético de KC — Sentinel Safeguard" loading="lazy"></iframe>
+  <p class="svc-what">Fragmento para el tamaño que elegiste:</p>
+  <pre><code id="wg-size-snippet">&lt;iframe src="https://sentinelsafeguard.net/widget/kc-weather?lang=es" width="360" height="320" title="Clima Cibernético de KC — Sentinel Safeguard" loading="lazy"&gt;&lt;/iframe&gt;</code></pre>
+  <p class="svc-what">Compacto, en texto plano — añade
+  <code>&amp;size=compact</code> a la dirección del widget:</p>
+  <pre><code>&lt;iframe src="https://sentinelsafeguard.net/widget/kc-weather?lang=es&amp;size=compact" width="360" height="64" title="Clima Cibernético de KC — Sentinel Safeguard" loading="lazy"&gt;&lt;/iframe&gt;</code></pre>
+  <p class="svc-what">Completo, en texto plano — añade
+  <code>&amp;size=full</code> (el mismo widget completo que la
+  dirección predeterminada siempre ha mostrado):</p>
+  <pre><code>&lt;iframe src="https://sentinelsafeguard.net/widget/kc-weather?lang=es&amp;size=full" width="360" height="320" title="Clima Cibernético de KC — Sentinel Safeguard" loading="lazy"&gt;&lt;/iframe&gt;</code></pre>
+</section>
+
+<section class="svc rv" id="terms">
+  <p class="svc-kicker">Términos</p>
+  <h2>Los términos, con claridad</h2>
+  <p class="svc-what"><strong>Gratis.</strong> No hay ningún
+  cargo, ninguna cuenta y ningún registro — pega el fragmento y
+  funciona.</p>
+  <p class="svc-what"><strong>El enlace de atribución se
+  queda.</strong> El widget lleva un enlace de vuelta a
+  sentinelsafeguard.net — la página completa de KC Cyber
+  Weather. Ese enlace es parte del widget; déjalo en su lugar
+  para que tus lectores puedan llegar a la página completa y
+  Sentinel reciba el crédito por las lecturas.</p>
+  <p class="svc-what"><strong>No se recopilan datos.</strong> El
+  widget no instala cookies ni ejecuta rastreadores, y Sentinel
+  no recopila ningún dato de tu sitio ni de tus visitantes a
+  través de él — incrustar el widget no le dice a Sentinel nada
+  sobre quién vio tu página.</p>
+  <p class="svc-what"><strong>Lecturas honestas.</strong> El
+  widget muestra los mismos niveles que Sentinel publica en su
+  propia página, calculados de las mismas fuentes. Cuando un
+  nivel está desactualizado, el widget lo dice, en el propio
+  widget.</p>
+</section>
+{% endblock %}
+{% block scripts %}<script src="/static/js/widget_get.js?v=20261107-1"></script>{% endblock %}

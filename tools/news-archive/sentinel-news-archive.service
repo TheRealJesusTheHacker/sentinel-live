@@ -1,0 +1,14 @@
+[Unit]
+Description=Sentinel News 12-month archival (R2-11) - moves >12-month desk items to the compressed, still-searchable archive
+After=network.target
+
+[Service]
+Type=oneshot
+User=svclive
+Group=svclive
+ExecStart=/usr/bin/python3 /usr/local/sbin/sentinel-news-archive.py --news-dir /opt/sentinel-live/data/news
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/opt/sentinel-live/data/news

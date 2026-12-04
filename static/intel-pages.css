@@ -1,0 +1,136 @@
+/* LIVE-INTEL-MARKETS-DEBTCLOCK-2026-11-15 — Markets Monitor +
+   US Debt Clock. Estate tokens only (defined in style.css):
+   black/white/green; the one warm neutral is the estate amber,
+   used for down moves alongside the direction arrows so color
+   is never the only signal. No external assets. */
+
+/* ---------- Markets board ---------- */
+.mkt-search { margin-bottom: 1.2rem; }
+.mkt-search-label { display: block; font-weight: 600;
+  color: var(--ink); margin-bottom: .5rem; }
+.mkt-search-row { display: flex; gap: .6rem; flex-wrap: wrap; }
+.mkt-search-row input { flex: 1 1 260px; background: var(--surface);
+  border: 1px solid var(--line); border-radius: 8px;
+  color: var(--ink); padding: .65rem .8rem; font-size: 1rem; }
+.mkt-search-row input:focus { outline: 2px solid var(--grn-dim);
+  outline-offset: 1px; }
+.mkt-btn { background: var(--green-deep); color: #04150a;
+  border: 0; border-radius: 8px; padding: .65rem 1.2rem;
+  font-weight: 700; cursor: pointer; }
+.mkt-btn:hover { background: var(--grn); }
+.mkt-results { list-style: none; margin: 0; padding: 0; }
+.mkt-results li { border: 1px solid var(--line);
+  border-radius: 8px; margin-bottom: .5rem;
+  background: var(--panel); }
+.mkt-results a { display: flex; gap: .8rem; align-items: baseline;
+  padding: .7rem .9rem; text-decoration: none; color: var(--txt);
+  flex-wrap: wrap; }
+.mkt-results a:hover { border-color: var(--grn-dim); }
+.mkt-res-name { color: var(--ink); }
+.mkt-res-detail { color: var(--dim); font-size: .85rem;
+  margin-left: auto; }
+.mkt-none { color: var(--dim); }
+.mkt-h { color: var(--ink); margin-top: 0; }
+.mkt-board { border: 1px solid var(--line); border-radius: 10px;
+  overflow: hidden; }
+.mkt-brow { display: grid;
+  grid-template-columns: 1fr auto auto auto; gap: 1rem;
+  align-items: baseline; padding: .7rem 1rem;
+  background: var(--panel); color: var(--txt);
+  text-decoration: none; border-bottom: 1px solid var(--line); }
+.mkt-brow:last-child { border-bottom: 0; }
+a.mkt-brow:hover { background: var(--panel2); }
+.mkt-bhead { background: var(--surface-2); color: var(--dim);
+  font-size: .8rem; text-transform: uppercase;
+  letter-spacing: .06em; }
+.mkt-bname { color: var(--ink); font-weight: 600; }
+.mkt-num { text-align: right; font-variant-numeric: tabular-nums;
+  white-space: nowrap; }
+.mkt-up { color: var(--grn); }
+.mkt-down { color: var(--amber); }
+.mkt-unavail { color: var(--dim); font-size: .9rem;
+  grid-column: 2 / -1; text-align: left; }
+.mkt-src { color: var(--dim); font-size: .88rem; }
+.mkt-disc { color: var(--dim); font-size: .88rem;
+  border-top: 1px solid var(--line); padding-top: .8rem; }
+
+/* ---------- Market detail ---------- */
+.mkt-back { margin: 0 0 .4rem; }
+.mkt-price-row { display: flex; gap: 1rem; align-items: baseline;
+  flex-wrap: wrap; }
+.mkt-price { font-size: 2.4rem; font-weight: 700; color: var(--ink);
+  font-variant-numeric: tabular-nums; }
+.mkt-chg { font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+.mkt-stats { display: flex; gap: 1.6rem; flex-wrap: wrap;
+  margin: 1rem 0; }
+.mkt-stat span { display: block; color: var(--dim);
+  font-size: .8rem; text-transform: uppercase;
+  letter-spacing: .05em; }
+.mkt-stat strong { color: var(--ink); font-size: 1.05rem;
+  font-variant-numeric: tabular-nums; }
+.mkt-range { display: flex; gap: .7rem; align-items: center;
+  margin: .45rem 0; flex-wrap: wrap; }
+.mkt-range-label { color: var(--dim); font-size: .85rem;
+  min-width: 7.5rem; }
+.mkt-range-val { color: var(--txt); font-size: .9rem;
+  font-variant-numeric: tabular-nums; }
+.mkt-rangebar { width: 180px; height: 14px; flex: 0 1 180px; }
+.mkt-rb-track { fill: var(--surface-2); stroke: var(--line); }
+.mkt-rb-dot { fill: var(--grn); }
+.mkt-ranges { display: flex; gap: .4rem; flex-wrap: wrap;
+  margin: 1.2rem 0 .6rem; }
+.mkt-ranges a { border: 1px solid var(--line); border-radius: 999px;
+  padding: .3rem .8rem; color: var(--txt); text-decoration: none;
+  font-size: .9rem; }
+.mkt-ranges a:hover { border-color: var(--grn-dim); }
+.mkt-ranges a.active { background: var(--green-deep);
+  color: #04150a; border-color: var(--green-deep);
+  font-weight: 700; }
+.mkt-chart-wrap { background: var(--panel);
+  border: 1px solid var(--line); border-radius: 10px;
+  padding: .6rem; }
+.mkt-chart { width: 100%; height: auto; display: block; }
+.mkt-line { fill: none; stroke-width: 2; }
+.mkt-line-up { stroke: var(--grn); }
+.mkt-line-down { stroke: var(--amber); }
+.mkt-area-up { fill: rgba(0, 230, 118, .10); }
+.mkt-area-down { fill: rgba(255, 179, 0, .10); }
+.mkt-base { stroke: var(--dim); stroke-width: 1;
+  stroke-dasharray: 4 4; opacity: .7; }
+.mkt-ax { fill: var(--dim); font-size: 11px; }
+
+/* ---------- US Debt Clock ---------- */
+.dc-hero { text-align: left; }
+.dc-label { display: block; color: var(--dim);
+  text-transform: uppercase; letter-spacing: .07em;
+  font-size: .85rem; margin-bottom: .3rem; }
+.dc-value { display: block; color: var(--ink); font-weight: 700;
+  font-size: 1.55rem; font-variant-numeric: tabular-nums; }
+.dc-hero-value { font-size: clamp(2rem, 6.5vw, 3.4rem);
+  color: var(--grn); }
+.dc-src { display: block; color: var(--dim); font-size: .85rem;
+  margin-top: .35rem; }
+.dc-note { display: block; color: var(--dim); font-size: .88rem;
+  margin-top: .3rem; }
+.dc-gdp { color: var(--txt); font-size: 1.05rem; }
+.dc-gdp strong { color: var(--grn); }
+.dc-grid { display: grid; gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.dc-fig { background: var(--panel); border: 1px solid var(--line);
+  border-radius: 10px; padding: 1rem 1.1rem; }
+.dc-items { border: 1px solid var(--line); border-radius: 10px;
+  overflow: hidden; }
+.dc-item { display: flex; justify-content: space-between;
+  gap: 1rem; padding: .7rem 1rem; background: var(--panel);
+  border-bottom: 1px solid var(--line); }
+.dc-item:last-child { border-bottom: 0; }
+.dc-item-name { color: var(--ink); font-weight: 600; }
+.dc-item-amt { color: var(--txt);
+  font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+@media (max-width: 640px) {
+  .mkt-brow { grid-template-columns: 1fr auto auto; }
+  .mkt-brow .mkt-num:nth-child(3) { display: none; }
+  .mkt-bhead .mkt-num:nth-child(3) { display: none; }
+  .mkt-price { font-size: 1.9rem; }
+}

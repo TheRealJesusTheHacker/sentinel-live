@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% block title %}Refer a Business{% endblock %}
+{% block description %}Know a Kansas City metro business that needs cybersecurity, IT, or security help? Name them here and tell us who sent you; Sentinel takes it from there.{% endblock %}
+{% block content %}
+<section class="pagehead rv">
+  <h1>Refer a business — <span class="grn">point them our way</span></h1>
+  <p class="sub">Know a business in the Kansas City metro that
+  needs help with cybersecurity, IT, or security — and no one
+  looking after it? Tell Sentinel who they are, what they need,
+  and who sent you. <strong>A referral by itself brings no
+  discount.</strong> Friends pricing — 20% off, shown as an
+  explicit line on the quote — applies only to a client whose
+  record Skyler Henderson, Sentinel&rsquo;s owner, has
+  personally marked Friends. He alone assigns Friends and
+  Family status, per client record, and a referral never
+  assigns it: sending this form records the referral, and
+  nothing about pricing follows from it automatically.</p>
+  <nav class="svc-jump" aria-label="On this page">
+    <a href="#refer">Make a Referral</a>
+    <a href="#friends-pricing">Friends Pricing</a>
+    <a href="#after">After You Refer</a>
+    <a href="/contact">Contact Sentinel instead</a>
+  </nav>
+</section>
+
+<section class="svc rv" id="refer">
+  <p class="svc-kicker">The form</p>
+  <h2>Make a referral</h2>
+  <p class="svc-what">Four things, and only four: your name, how
+  to reach you if Sentinel needs to ask a question (optional),
+  the business you are referring, and briefly what they need.
+  Nothing here signs the business up for anything — Sentinel
+  reaches out once, introduces itself, and the business decides
+  for itself.</p>
+  <div class="contact-panel">
+    <form class="contact-form" id="refer-form">
+      <div class="field"><label for="rf-name">Your name</label><input id="rf-name" name="referrer_name" type="text" autocomplete="name" required maxlength="120"></div>
+      <div class="field"><label for="rf-contact">How to reach you <span class="optional">(optional)</span></label><input id="rf-contact" name="referrer_contact" type="text" autocomplete="email" maxlength="160" placeholder="Email or phone — only if Sentinel should follow up with you"></div>
+      <div class="field field-wide"><label for="rf-business">Business you are referring</label><input id="rf-business" name="business" type="text" required maxlength="160"></div>
+      <div class="field field-wide"><label for="rf-details">Why — what do they need?</label><textarea id="rf-details" name="details" rows="4" required maxlength="2000" placeholder="A sentence or two: what is going on, or what they have said they need."></textarea></div>
+      {% if turnstile_enabled %}<div class="field field-wide"><div class="cf-turnstile" data-theme="dark" data-size="flexible" data-sitekey="0x4AAAAAAFuAUo_GmKdNKvjF"></div></div>{% endif %}
+      <div class="form-foot"><button class="btn-send" type="submit" id="rf-submit">Send referral</button><p class="form-status" id="rf-status" role="status" aria-live="polite"></p></div>
+      <noscript><p class="form-status">This form needs JavaScript — email sentinel@sentinelsafeguard.net or call 816-533-8418 instead.</p></noscript>
+    </form>
+  </div>
+</section>
+
+<section class="svc rv" id="friends-pricing">
+  <p class="svc-kicker">The program</p>
+  <h2>Friends pricing, honestly</h2>
+  <p class="svc-what">Tell us who sent you. Here is exactly how
+  Friends pricing works, with nothing dressed up: Friends
+  status is not a referral reward, and it is never automatic.</p>
+  <p class="svc-what">The referral arrives with your name
+  recorded as the person who made it. Sentinel checks the
+  referral — that the business is real, that the referral is
+  genuine — and that check decides nothing about pricing.
+  Only Skyler Henderson, Sentinel&rsquo;s owner, personally,
+  assigns Friends or Family status, per client record —
+  nobody and nothing else does, and not every referred
+  business receives it. Submitting the form does not apply
+  any pricing by itself, and Sentinel never promises a price
+  before it has seen the work.</p>
+  <p class="svc-what">When a client whose record the owner has
+  personally marked Friends gets a quote, the 20% appears as
+  its own explicit line on that quote — the business sees the
+  standard price, the Friends line, and the total, in the
+  open. There is no payout or fee for the person who refers.</p>
+</section>
+
+<section class="svc rv" id="after">
+  <p class="svc-kicker">Next</p>
+  <h2>What happens after you refer</h2>
+  <p class="svc-what">The referral goes straight to Sentinel as a
+  referral, with your name recorded as the person who made it —
+  that is how Sentinel knows who to thank. Sentinel reaches out
+  to the business, says who pointed it their way, and offers a
+  first conversation. Whether anything follows is entirely the
+  business's call, and how an engagement runs from there is laid
+  out on <a href="/how-it-works">How It Works</a>.</p>
+  <p class="svc-what">Referring your own business? Skip the
+  middleman step — <a href="/contact">contact Sentinel
+  directly</a> or <a href="/book">book an appointment</a>.</p>
+  <p><a class="btn-link" href="/who-we-protect">See who Sentinel protects &rarr;</a></p>
+</section>
+
+<section class="svc rv" id="share">
+  <p class="svc-kicker">Share it</p>
+  <h2>The referral card</h2>
+  <p class="svc-what">Prefer to hand something over in person?
+  The <a href="/refer/card">referral card</a> is a clean
+  printable page — and a ready-made PDF
+  (<a href="/static/downloads/referral-card.pdf">referral
+  card PDF</a>) — with Sentinel&rsquo;s contact block and the
+  referral address, plus a line to write your name on so
+  Sentinel knows who sent them. You can also share the link
+  itself: <strong>sentinelsafeguard.net/refer</strong> — add
+  your name as <strong>?ref=YourName</strong> and the form
+  fills the &ldquo;your name&rdquo; field in for them. The
+  card promises nothing about pricing: it simply points a
+  business that needs help toward a business that gives it.</p>
+</section>
+{% endblock %}
+{% block scripts %}
+{% if turnstile_enabled %}<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>{% endif %}
+<script src="/static/js/refer.js?v=20261031-1"></script>
+{% endblock %}

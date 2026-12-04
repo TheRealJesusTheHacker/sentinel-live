@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="{% block description %}Practical cybersecurity, IT, penetration testing, and on-site security work for Kansas City metro businesses and homes. By appointment only.{% endblock %}">
+<meta name="robots" content="{% block robots %}index, follow{% endblock %}">
+<meta name="theme-color" content="#060806">
+<meta property="og:site_name" content="Sentinel Safeguard LLC">
+<meta property="og:title" content="{% block og_title %}Sentinel Safeguard — cybersecurity &amp; IT for the Kansas City metro{% endblock %}">
+<meta property="og:description" content="{% block og_description %}Practical cybersecurity, IT, penetration testing, and on-site security work for Kansas City metro businesses and homes. By appointment only.{% endblock %}">
+<meta property="og:type" content="{% block og_type %}website{% endblock %}">
+<meta property="og:url" content="https://sentinelsafeguard.net{{ request.url.path }}">
+<meta property="og:image" content="{% block og_image %}https://sentinelsafeguard.net/assets/sentinel-safeguard-logo.jpg{% endblock %}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{{ self.og_image() }}">
+<link rel="alternate" type="application/rss+xml" title="Sentinel Safeguard — Insights" href="/insights/feed.xml">
+<title>{% block title %}Sentinel Safeguard{% endblock %} — Sentinel Safeguard LLC</title>
+<link rel="canonical" href="https://sentinelsafeguard.net{{ request.url.path }}">
+{% if lang_paired %}<link rel="alternate" hreflang="en-US" href="https://sentinelsafeguard.net{{ en_path }}">
+<link rel="alternate" hreflang="es-US" href="https://sentinelsafeguard.net{{ es_path }}">
+<link rel="alternate" hreflang="x-default" href="https://sentinelsafeguard.net{{ en_path }}">{% endif %}
+<link rel="icon" type="image/jpeg" href="/assets/sentinel-safeguard-mark.jpg">
+<link rel="apple-touch-icon" href="/assets/sentinel-safeguard-mark.jpg">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/static/fonts.css?v=20261031-1">
+<script src="/static/js/jsclass.js?v=20261031-1"></script>
+<link rel="stylesheet" href="/static/style.css?v=20261203-1">
+<link rel="stylesheet" href="/static/round2.css?v=20261103-2">
+<link rel="stylesheet" href="/static/nav-simplify.css?v=20261129-1">
+<link rel="stylesheet" href="/static/motion.css?v=20261107-1">
+{% block head %}{% endblock %}
+{% block site_schema %}<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [
+ {"@type": "ProfessionalService", "@id": "https://sentinelsafeguard.net/#business", "name": "Sentinel Safeguard LLC", "url": "https://sentinelsafeguard.net/", "telephone": "+1-816-533-8418", "email": "sentinel@sentinelsafeguard.net", "founder": {"@id": "https://sentinelsafeguard.net/about/skyler-henderson#person"}, "logo": "https://sentinelsafeguard.net/assets/sentinel-safeguard-logo.jpg", "image": "https://sentinelsafeguard.net/assets/sentinel-safeguard-logo.jpg", "sameAs": ["https://discord.gg/zxSzHc9Z6y"], "address": {"@type": "PostalAddress", "addressLocality": "Kansas City", "addressRegion": "MO", "addressCountry": "US"}},
+ {"@type": "WebPage", "@id": {{ ("https://sentinelsafeguard.net" ~ request.url.path ~ "#webpage")|tojson }}, "url": {{ ("https://sentinelsafeguard.net" ~ request.url.path)|tojson }}, "name": {{ self.title()|striptags|tojson }}, "inLanguage": "en-US", "isPartOf": {"@id": "https://sentinelsafeguard.net/#website"}, "publisher": {"@id": "https://sentinelsafeguard.net/#business"}}
+]}
+</script>
+{% endblock %}
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="/">
+    <img class="brand-logo" src="/assets/sentinel-safeguard-mark.jpg" alt="" width="66" height="44">
+    <span class="brand-name">Sentinel <em>Safeguard</em></span>
+  </a>
+  <nav class="mainnav" aria-label="Main">
+    <details class="nav-group"{% if request.url.path == '/services' or request.url.path.startswith('/services/') or request.url.path == '/service-areas' or request.url.path.startswith('/service-areas/') or request.url.path.startswith('/kits/') %} data-active="true"{% endif %}><summary>Services</summary><div class="nav-menu" role="menu">
+    <a href="/services"{% if request.url.path == '/services' or (request.url.path.startswith('/services/') and request.url.path not in ('/services/cybersecurity-kansas-city', '/services/it-support-kansas-city', '/services/network-security-installs-kansas-city', '/services/penetration-testing', '/services/cyber-risk-assessment', '/services/security-hardening', '/services/cybersecurity-consulting', '/services/it-services', '/services/cybersecurity-education', '/services/security-camera-installation', '/services/access-control-installation', '/services/computer-network-installation', '/services/incident-response', '/services/digital-forensics', '/services/account-recovery', '/services/data-analysis', '/services/landlords-property-managers', '/services/churches', '/services/small-medical-offices', '/services/computer-repair-kansas-city')) %} class="active" aria-current="page"{% endif %}>Services</a>
+    <a href="/service-areas"{% if request.url.path == '/service-areas' or request.url.path.startswith('/service-areas/') %} class="active" aria-current="page"{% endif %}>Service Areas</a>
+    <a href="/kits/landlords"{% if request.url.path == '/kits/landlords' %} class="active" aria-current="page"{% endif %}>For Landlords</a>
+    <a href="/kits/churches"{% if request.url.path == '/kits/churches' %} class="active" aria-current="page"{% endif %}>For Churches</a>
+    <a href="/kits/medical-offices"{% if request.url.path == '/kits/medical-offices' %} class="active" aria-current="page"{% endif %}>For Medical Offices</a>
+    <a href="/services/cybersecurity-kansas-city"{% if request.url.path == '/services/cybersecurity-kansas-city' %} class="active" aria-current="page"{% endif %}>Cybersecurity in Kansas City</a>
+    <a href="/services/it-support-kansas-city"{% if request.url.path == '/services/it-support-kansas-city' %} class="active" aria-current="page"{% endif %}>IT Support in Kansas City</a>
+    <a href="/services/network-security-installs-kansas-city"{% if request.url.path == '/services/network-security-installs-kansas-city' %} class="active" aria-current="page"{% endif %}>Network Installs in Kansas City</a>
+    <a href="/services/penetration-testing"{% if request.url.path == '/services/penetration-testing' %} class="active" aria-current="page"{% endif %}>Penetration Testing</a>
+    <a href="/services/cyber-risk-assessment"{% if request.url.path == '/services/cyber-risk-assessment' %} class="active" aria-current="page"{% endif %}>Cyber Risk Assessment</a>
+    <a href="/services/security-hardening"{% if request.url.path == '/services/security-hardening' %} class="active" aria-current="page"{% endif %}>Security Hardening</a>
+    <a href="/services/cybersecurity-consulting"{% if request.url.path == '/services/cybersecurity-consulting' %} class="active" aria-current="page"{% endif %}>Cybersecurity Consulting</a>
+    <a href="/services/it-services"{% if request.url.path == '/services/it-services' %} class="active" aria-current="page"{% endif %}>IT Services</a>
+    <a href="/services/cybersecurity-education"{% if request.url.path == '/services/cybersecurity-education' %} class="active" aria-current="page"{% endif %}>Cybersecurity Education</a>
+    <a href="/services/security-camera-installation"{% if request.url.path == '/services/security-camera-installation' %} class="active" aria-current="page"{% endif %}>Security Camera Installation</a>
+    <a href="/services/access-control-installation"{% if request.url.path == '/services/access-control-installation' %} class="active" aria-current="page"{% endif %}>Access Control Installation</a>
+    <a href="/services/computer-network-installation"{% if request.url.path == '/services/computer-network-installation' %} class="active" aria-current="page"{% endif %}>Computer &amp; Network Installation</a>
+    <a href="/services/incident-response"{% if request.url.path == '/services/incident-response' %} class="active" aria-current="page"{% endif %}>Incident Response</a>
+    <a href="/services/digital-forensics"{% if request.url.path == '/services/digital-forensics' %} class="active" aria-current="page"{% endif %}>Digital Forensics</a>
+    <a href="/services/account-recovery"{% if request.url.path == '/services/account-recovery' %} class="active" aria-current="page"{% endif %}>Account Recovery</a>
+    <a href="/services/data-analysis"{% if request.url.path == '/services/data-analysis' %} class="active" aria-current="page"{% endif %}>Data Analysis</a>
+    <a href="/services/landlords-property-managers"{% if request.url.path == '/services/landlords-property-managers' %} class="active" aria-current="page"{% endif %}>For Landlords &amp; Property Managers</a>
+    <a href="/services/churches"{% if request.url.path == '/services/churches' %} class="active" aria-current="page"{% endif %}>For Churches</a>
+    <a href="/services/small-medical-offices"{% if request.url.path == '/services/small-medical-offices' %} class="active" aria-current="page"{% endif %}>For Small Medical Offices</a>
+    <a href="/services/computer-repair-kansas-city"{% if request.url.path == '/services/computer-repair-kansas-city' %} class="active" aria-current="page"{% endif %}>Computer Repair in Kansas City</a>
+    </div></details>
+    <details class="nav-group"{% if request.url.path == '/products' or request.url.path.startswith('/products/') or request.url.path == '/get-the-widget' %} data-active="true"{% endif %}><summary>Products</summary><div class="nav-menu" role="menu">
+    <a href="/products"{% if request.url.path == '/products' %} class="active" aria-current="page"{% endif %}>Products</a>
+    <a href="/products/ogre-browser"{% if request.url.path == '/products/ogre-browser' %} class="active" aria-current="page"{% endif %}>Ogre Browser</a>
+    <a href="/products/command-app"{% if request.url.path == '/products/command-app' %} class="active" aria-current="page"{% endif %}>Command App</a>
+    <a href="/products/sentinel-mail"{% if request.url.path == '/products/sentinel-mail' %} class="active" aria-current="page"{% endif %}>Sentinel Mail</a>
+    <a href="/products/sentinel-academy"{% if request.url.path == '/products/sentinel-academy' %} class="active" aria-current="page"{% endif %}>Sentinel Academy</a>
+    <a href="/products/offleash-music"{% if request.url.path == '/products/offleash-music' %} class="active" aria-current="page"{% endif %}>OffLeash Music</a>
+    <a href="/products/nitrocore"{% if request.url.path == '/products/nitrocore' %} class="active" aria-current="page"{% endif %}>NitroCore</a>
+    <a href="/products/aegis"{% if request.url.path == '/products/aegis' %} class="active" aria-current="page"{% endif %}>Aegis</a>
+    <a href="/products/hermes"{% if request.url.path == '/products/hermes' %} class="active" aria-current="page"{% endif %}>Hermes</a>
+    <a href="/get-the-widget"{% if request.url.path == '/get-the-widget' %} class="active" aria-current="page"{% endif %}>Get the Widget</a>
+    </div></details>
+    <details class="nav-group"{% if request.url.path in ('/protect-your-data', '/tools', '/hacked', '/email-in-a-breach', '/password-checkup', '/home-check', '/security-scorecard') %} data-active="true"{% endif %}><summary>Protect Yourself</summary><div class="nav-menu" role="menu">
+    <a href="/protect-your-data"{% if request.url.path == '/protect-your-data' %} class="active" aria-current="page"{% endif %}>Protect Your Data</a>
+    <a href="/tools"{% if request.url.path == '/tools' %} class="active" aria-current="page"{% endif %}>Checkers &amp; Tools</a>
+    <a href="/email-in-a-breach"{% if request.url.path == '/email-in-a-breach' %} class="active" aria-current="page"{% endif %}>Email in a Breach</a>
+    <a href="/password-checkup"{% if request.url.path == '/password-checkup' %} class="active" aria-current="page"{% endif %}>Password Checkup</a>
+    <a href="/home-check"{% if request.url.path == '/home-check' %} class="active" aria-current="page"{% endif %}>Home Check</a>
+    <a href="/security-scorecard"{% if request.url.path == '/security-scorecard' %} class="active" aria-current="page"{% endif %}>Security Scorecard</a>
+    <a href="/protect-your-data#self-check">10-Minute Self-Check</a>
+    <a href="/protect-your-data#phishing-training">Phishing Training</a>
+    <a href="/hacked"{% if request.url.path == '/hacked' %} class="active" aria-current="page"{% endif %}>Think You&rsquo;ve Been Hacked?</a>
+    </div></details>
+    <details class="nav-group"{% if request.url.path in ('/operations', '/threat-map', '/geopolitical-cameras', '/markets', '/us-debt-clock') or request.url.path.startswith('/markets/') %} data-active="true"{% endif %}><summary>Live Intel</summary><div class="nav-menu" role="menu">
+    <a href="/operations"{% if request.url.path == '/operations' %} class="active" aria-current="page"{% endif %}>Live Operations</a>
+    <a href="/threat-map"{% if request.url.path == '/threat-map' %} class="active" aria-current="page"{% endif %}>Threat Map</a>
+    <a href="/operations#internet-weather">Internet Weather</a>
+    <a href="/operations#cyber-defcon">Cyber DEFCON</a>
+    <a href="/operations#geopolitical">Geopolitical</a>
+    <a href="/geopolitical-cameras"{% if request.url.path == '/geopolitical-cameras' %} class="active" aria-current="page"{% endif %}>Geopolitical Cameras</a>
+    <a href="/markets"{% if request.url.path == '/markets' or request.url.path.startswith('/markets/') %} class="active" aria-current="page"{% endif %}>Markets</a>
+    <a href="/us-debt-clock"{% if request.url.path == '/us-debt-clock' %} class="active" aria-current="page"{% endif %}>US Debt Clock</a>
+    <a href="/operations#flights">Flights</a>
+    </div></details>
+    <details class="nav-group"{% if request.url.path in ('/kc-cyber-weather', '/kc-scam-alerts', '/clinic', '/scam-of-the-week', '/kc-cyber-week', '/scam-archive') or request.url.path.startswith('/kc-scam-alerts/') or request.url.path.startswith('/kc-cyber-week/') or request.url.path.startswith('/scam-archive/') %} data-active="true"{% endif %}><summary>Kansas City</summary><div class="nav-menu" role="menu">
+    <a href="/kc-cyber-weather"{% if request.url.path == '/kc-cyber-weather' %} class="active" aria-current="page"{% endif %}>KC Cyber Weather</a>
+    <a href="/kc-cyber-week"{% if request.url.path == '/kc-cyber-week' or request.url.path.startswith('/kc-cyber-week/') %} class="active" aria-current="page"{% endif %}>KC Cyber Week</a>
+    <a href="/kc-scam-alerts"{% if request.url.path == '/kc-scam-alerts' %} class="active" aria-current="page"{% endif %}>KC Scam Alerts</a>
+    <a href="/kc-scam-alerts/flyer"{% if request.url.path == '/kc-scam-alerts/flyer' %} class="active" aria-current="page"{% endif %}>Scam Alerts Flyer</a>
+    <a href="/scam-of-the-week"{% if request.url.path == '/scam-of-the-week' %} class="active" aria-current="page"{% endif %}>Scam of the Week</a>
+    <a href="/scam-archive"{% if request.url.path == '/scam-archive' or request.url.path.startswith('/scam-archive/') %} class="active" aria-current="page"{% endif %}>Scam Archive</a>
+    <a href="/clinic"{% if request.url.path == '/clinic' %} class="active" aria-current="page"{% endif %}>Security Clinic</a>
+    </div></details>
+    <details class="nav-group"{% if request.url.path == '/sentinel-news' or request.url.path.startswith('/sentinel-news/') or request.url.path == '/insights' or request.url.path.startswith('/insights/') or request.url.path in ('/ask-a-hacker', '/academy-for-business') or request.url.path == '/what-we-found' or request.url.path.startswith('/what-we-found/') or request.url.path == '/while-you-sleep' %} data-active="true"{% endif %}><summary>Learn</summary><div class="nav-menu" role="menu">
+    <a href="/sentinel-news"{% if request.url.path == '/sentinel-news' or request.url.path.startswith('/sentinel-news/') %} class="active" aria-current="page"{% endif %}>Sentinel News</a>
+    <a href="/sentinel-news/archive"{% if request.url.path == '/sentinel-news/archive' or request.url.path.startswith('/sentinel-news/archive/') %} class="active" aria-current="page"{% endif %}>News Archive</a>
+    <a href="/insights"{% if request.url.path == '/insights' or request.url.path.startswith('/insights/') %} class="active" aria-current="page"{% endif %}>Insights</a>
+    <a href="/library"{% if request.url.path == '/library' or request.url.path.startswith('/library/') %} class="active" aria-current="page"{% endif %}>Security Library</a>
+    <a href="/what-we-found"{% if request.url.path == '/what-we-found' or request.url.path.startswith('/what-we-found/') %} class="active" aria-current="page"{% endif %}>What We Found</a>
+    <a href="/while-you-sleep"{% if request.url.path == '/while-you-sleep' %} class="active" aria-current="page"{% endif %}>While You Sleep</a>
+    <a href="/ask-a-hacker"{% if request.url.path == '/ask-a-hacker' %} class="active" aria-current="page"{% endif %}>Ask a Hacker</a>
+    <a href="/academy-for-business"{% if request.url.path == '/academy-for-business' %} class="active" aria-current="page"{% endif %}>Academy for Business</a>
+    <a href="https://command.sentinelsafeguard.net/library">Library</a>
+    </div></details>
+    <details class="nav-group"{% if request.url.path in ('/about', '/about/skyler-henderson', '/who-we-protect', '/how-it-works', '/faq', '/reviews', '/partners', '/trust', '/support', '/verified', '/prices', '/onion') %} data-active="true"{% endif %}><summary>About</summary><div class="nav-menu" role="menu">
+    <a href="/about"{% if request.url.path == '/about' %} class="active" aria-current="page"{% endif %}>About</a>
+    <a href="/about/skyler-henderson"{% if request.url.path == '/about/skyler-henderson' %} class="active" aria-current="page"{% endif %}>Skyler Henderson</a>
+    <a href="/who-we-protect"{% if request.url.path == '/who-we-protect' %} class="active" aria-current="page"{% endif %}>Who We Protect</a>
+    <a href="/how-it-works"{% if request.url.path == '/how-it-works' %} class="active" aria-current="page"{% endif %}>How It Works</a>
+    <a href="/faq"{% if request.url.path == '/faq' %} class="active" aria-current="page"{% endif %}>FAQ</a>
+    <a href="/reviews"{% if request.url.path == '/reviews' %} class="active" aria-current="page"{% endif %}>Reviews</a>
+    <a href="/partners"{% if request.url.path == '/partners' %} class="active" aria-current="page"{% endif %}>Partners</a>
+    <a href="/trust"{% if request.url.path == '/trust' %} class="active" aria-current="page"{% endif %}>Trust Center</a>
+    <a href="/support"{% if request.url.path == '/support' %} class="active" aria-current="page"{% endif %}>Support</a>
+    <a href="/verified"{% if request.url.path == '/verified' %} class="active" aria-current="page"{% endif %}>Verified Register</a>
+    <a href="/prices"{% if request.url.path == '/prices' %} class="active" aria-current="page"{% endif %}>Prices</a>
+    <a href="/onion"{% if request.url.path == '/onion' %} class="active" aria-current="page"{% endif %}>Onion Site (Tor)</a>
+    </div></details>
+    <details class="nav-group"{% if request.url.path in ('/contact', '/start-a-project', '/refer', '/report-issue') %} data-active="true"{% endif %}><summary>Contact</summary><div class="nav-menu" role="menu">
+    <a href="/contact"{% if request.url.path == '/contact' %} class="active" aria-current="page"{% endif %}>Contact</a>
+    <a href="/start-a-project"{% if request.url.path == '/start-a-project' %} class="active" aria-current="page"{% endif %}>Start a Project</a>
+    <a href="/refer"{% if request.url.path == '/refer' %} class="active" aria-current="page"{% endif %}>Refer a Business</a>
+    <a href="/report-issue"{% if request.url.path == '/report-issue' %} class="active" aria-current="page"{% endif %}>Report an Issue</a>
+    </div></details>
+    <a class="nav-pulse{% if request.url.path == '/kc-threat-pulse' %} active{% endif %}" href="/kc-threat-pulse"{% if request.url.path == '/kc-threat-pulse' %} aria-current="page"{% endif %}>KC Threat Pulse</a>
+    <a class="nav-cta{% if request.url.path == '/book' %} active{% endif %}" href="/book"{% if request.url.path == '/book' %} aria-current="page"{% endif %}>Book an Appointment</a>
+    </nav>
+  <div class="lang-switch" role="navigation" aria-label="Language / Idioma"><a href="{{ en_path }}">EN</a><span aria-hidden="true"> | </span><a href="{{ es_path }}">ES</a></div>
+</header>
+{% if pulse %}<div class="pulse-band" id="pulse-band" role="region" aria-label="Live pulse">{% if pulse.defcon %}<span class="pulse-seg" data-pulse-seg="defcon">Cyber DEFCON <a href="/operations#cyber-defcon"><strong class="tl-lvl tl-lvl-{{ 6 - pulse.defcon.level }}">{{ pulse.defcon.level }} &mdash; {{ pulse.defcon.name }}</strong></a></span>{% endif %}{% if pulse.headline %}<span class="pulse-seg" data-pulse-seg="headline">Latest: <a href="{{ pulse.headline.url }}">{{ pulse.headline.title }}</a></span>{% endif %}{% if pulse.kc_alert %}<span class="pulse-seg" data-pulse-seg="kc_alert">Kansas City scam alert: <a href="{{ pulse.kc_alert.url }}">{{ pulse.kc_alert.title }}</a></span>{% endif %}{% if pulse.status %}<span class="pulse-seg" data-pulse-seg="status"><span class="status-dot status-{{ pulse.status.state|lower }}" aria-hidden="true"></span><a href="/book#availability">Systems: {{ pulse.status.state }}</a></span>{% endif %}</div>{% endif %}
+<div class="tl-band" id="tl-band">{# DEFCON-RESHAPE-2026-10-27: dual badge band. Chip class is tl-lvl-(6-defcon) — the severity palette is the old rising scale, inverted on purpose. #}<span class="tl-seg">Cyber DEFCON {% if cyber_defcon %}<a href="/operations#cyber-defcon"><strong class="tl-lvl tl-lvl-{{ 6 - cyber_defcon.defcon }}">{{ cyber_defcon.defcon }} &mdash; {{ cyber_defcon.name }}</strong></a>{% else %}<a href="/operations#cyber-defcon">being computed</a>{% endif %} <span class="tl-sep">&middot;</span></span><span class="tl-seg">Geopolitical DEFCON (est.) {% if geo_defcon %}<a href="/operations#geopolitical"><strong class="tl-lvl tl-lvl-{{ 6 - geo_defcon.defcon }}">{{ geo_defcon.defcon }} &mdash; {{ geo_defcon.name }}</strong></a>{% else %}<a href="/operations#geopolitical">being computed</a>{% endif %}{% if cyber_defcon %} <span class="tl-sep">&middot;</span></span><span class="tl-seg">{% if cyber_defcon_stale %}last computed <time datetime="{{ cyber_defcon.computed_at }}">{{ cyber_defcon.computed_at|ct_time }}</time> &mdash; treat as out of date{% else %}updated <time datetime="{{ cyber_defcon.computed_at }}">{{ cyber_defcon.computed_at|ct_time }}</time>{% endif %}{% if geo_defcon and geo_defcon_stale %} <span class="tl-sep">&middot;</span>{% endif %}</span>{% if geo_defcon and geo_defcon_stale %}<span class="tl-seg">Geopolitical DEFCON (est.) last computed <time datetime="{{ geo_defcon.computed_at }}">{{ geo_defcon.computed_at|ct_time }}</time> &mdash; treat as out of date</span>{% endif %}{% elif geo_defcon %} <span class="tl-sep">&middot;</span></span><span class="tl-seg">{% if geo_defcon_stale %}last computed <time datetime="{{ geo_defcon.computed_at }}">{{ geo_defcon.computed_at|ct_time }}</time> &mdash; treat as out of date{% else %}updated <time datetime="{{ geo_defcon.computed_at }}">{{ geo_defcon.computed_at|ct_time }}</time>{% endif %}</span>{% else %}</span>{% endif %}</div>
+{% if defcon_notice %}<div class="tl-band" role="region" aria-label="DEFCON change notice">{% for n in defcon_notice %}<span class="tl-seg">{{ n.engine_label }} changed: DEFCON {{ n.from_defcon }} &mdash; {{ n.from_name }} &rarr; DEFCON {{ n.to_defcon }} &mdash; {{ n.to_name }} &middot; {{ n.when_ct }}</span>{% endfor %}</div>{% endif %}
+<main id="main">
+{% block content %}{% endblock %}
+</main>
+<footer>
+  <span class="foot-brand">
+    <img class="foot-mark" src="/assets/sentinel-safeguard-mark.jpg" alt="" width="42" height="28">
+    <span>&copy; 2026 Sentinel Safeguard LLC &middot; Kansas City, MO</span>
+  </span>
+  <div class="social-links" aria-label="Sentinel Safeguard on social media"><a class="social-link" href="https://www.facebook.com/profile.php?id=61554735587784" target="_blank" rel="noopener" aria-label="Sentinel Safeguard LLC on Facebook"><svg class="social-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a><a class="social-link" href="https://www.instagram.com/jesusthehacker/" target="_blank" rel="noopener" aria-label="JesusTheHacker on Instagram"><svg class="social-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a><a class="social-link" href="https://www.youtube.com/@JesusTheHacker" target="_blank" rel="noopener" aria-label="JesusTheHacker on YouTube"><svg class="social-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg></a><a class="social-link" href="https://www.twitch.tv/therealjesusthehacker" target="_blank" rel="noopener" aria-label="Twitch"><svg class="social-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2H3v16h5v4l4-4h5l4-4V2z"/><path d="M11 11V7"/><path d="M16 11V7"/></svg></a><span class="social-item"><a class="social-link" href="https://discord.com/users/909976813923631164" target="_blank" rel="noopener" aria-label="Skyler (JesusTheHacker) on Discord — personal profile"><svg class="social-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.79 19.79 0 00-4.885-1.515.074.074 0 00-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 00-5.487-1.59.077.077 0 00-.084.028c-.462.63-.874 1.295-1.226 1.997a.076.076 0 00-.041.106 13.107 13.107 0 001.872 4.892.077.077 0 00.032.027c.598-.333 1.17-.734 1.702-1.194a.076.076 0 00.011-.118 10.13 10.13 0 01-.877-.523.077.077 0 01-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 01.078-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 01.078.01c.12.099.246.198.373.292a.077.077 0 01-.006.127 12.3 12.3 0 01-.878.523.077.077 0 00-.011.118c.533.46 1.105.861 1.702 1.194a.076.076 0 00.032-.027 13.107 13.107 0 001.872-4.892.077.077 0 00-.041-.106 19.55 19.55 0 00-1.226-1.997.076.076 0 00-.084-.028 18.282 18.282 0 00-5.487 1.59.074.074 0 00-.079-.037zM8.02 15.331c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg></a><span class="social-caption">JesusTheHacker</span></span><span class="social-item"><a class="social-link" href="https://discord.gg/zxSzHc9Z6y" target="_blank" rel="noopener" aria-label="Sentinel Safeguard LLC Discord server"><svg class="social-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.79 19.79 0 00-4.885-1.515.074.074 0 00-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 00-5.487-1.59.077.077 0 00-.084.028c-.462.63-.874 1.295-1.226 1.997a.076.076 0 00-.041.106 13.107 13.107 0 001.872 4.892.077.077 0 00.032.027c.598-.333 1.17-.734 1.702-1.194a.076.076 0 00.011-.118 10.13 10.13 0 01-.877-.523.077.077 0 01-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 01.078-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 01.078.01c.12.099.246.198.373.292a.077.077 0 01-.006.127 12.3 12.3 0 01-.878.523.077.077 0 00-.011.118c.533.46 1.105.861 1.702 1.194a.076.076 0 00.032-.027 13.107 13.107 0 001.872-4.892.077.077 0 00-.041-.106 19.55 19.55 0 00-1.226-1.997.076.076 0 00-.084-.028 18.282 18.282 0 00-5.487 1.59.074.074 0 00-.079-.037zM8.02 15.331c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg></a><span class="social-caption">Sentinel Safeguard LLC</span></span></div>
+  <nav class="foot-links" aria-label="Footer">
+    <div class="foot-col"><span class="foot-head">Services</span><a href="/services">Services</a><a href="/service-areas">Service Areas</a><a href="/kits/landlords">For Landlords</a><a href="/kits/churches">For Churches</a><a href="/kits/medical-offices">For Medical Offices</a><a href="/services/cybersecurity-kansas-city">Cybersecurity in Kansas City</a><a href="/services/it-support-kansas-city">IT Support in Kansas City</a><a href="/services/network-security-installs-kansas-city">Network Installs in Kansas City</a><a href="/services/penetration-testing">Penetration Testing</a><a href="/services/cyber-risk-assessment">Cyber Risk Assessment</a><a href="/services/security-hardening">Security Hardening</a><a href="/services/cybersecurity-consulting">Cybersecurity Consulting</a><a href="/services/it-services">IT Services</a><a href="/services/cybersecurity-education">Cybersecurity Education</a><a href="/services/security-camera-installation">Security Camera Installation</a><a href="/services/access-control-installation">Access Control Installation</a><a href="/services/computer-network-installation">Computer &amp; Network Installation</a><a href="/services/incident-response">Incident Response</a><a href="/services/digital-forensics">Digital Forensics</a><a href="/services/account-recovery">Account Recovery</a><a href="/services/data-analysis">Data Analysis</a><a href="/services/landlords-property-managers">For Landlords &amp; Property Managers</a><a href="/services/churches">For Churches</a><a href="/services/small-medical-offices">For Small Medical Offices</a><a href="/services/computer-repair-kansas-city">Computer Repair in Kansas City</a></div>
+    <div class="foot-col"><span class="foot-head">Products</span><a href="/products">Products</a><a href="/products/ogre-browser">Ogre Browser</a><a href="/products/command-app">Command App</a><a href="/products/sentinel-mail">Sentinel Mail</a><a href="/products/sentinel-academy">Sentinel Academy</a><a href="/products/offleash-music">OffLeash Music</a><a href="/products/nitrocore">NitroCore</a><a href="/products/aegis">Aegis</a><a href="/products/hermes">Hermes</a><a href="/get-the-widget">Get the Widget</a><a href="https://academy.sentinelsafeguard.net">Sentinel Academy</a></div>
+    <div class="foot-col"><span class="foot-head">Company</span><a href="/about">About</a><a href="/about/skyler-henderson">Skyler Henderson</a><a href="/who-we-protect">Who We Protect</a><a href="/how-it-works">How It Works</a><a href="/reviews">Reviews</a><a href="/partners">Partners</a><a href="/trust">Trust Center</a><a href="/verified">Verified Register</a><a href="/support">Support</a><a href="/onion">Onion Site (Tor)</a></div>
+    <div class="foot-col"><span class="foot-head">Resources</span><a href="/insights">Insights</a><a href="/sentinel-news">Sentinel News</a><a href="/sentinel-news/archive">News Archive</a><a href="/library">Security Library</a><a href="/what-we-found">What We Found</a><a href="/while-you-sleep">While You Sleep</a><a href="/ask-a-hacker">Ask a Hacker</a><a href="/academy-for-business">Academy for Business</a><a href="/faq">FAQ</a><a href="/prices">Prices</a><a href="/tools">Checkers &amp; Tools</a><a href="/operations">Live Operations</a><a href="/threat-map">Threat Map</a><a href="/kc-scam-alerts">KC Scam Alerts</a><a href="/scam-archive">Scam Archive</a><a href="/kc-cyber-week">KC Cyber Week</a><a href="/kc-threat-pulse">KC Threat Pulse</a><a href="/clinic">Security Clinic</a><a href="/hacked">Think You&rsquo;ve Been Hacked?</a></div>
+    <div class="foot-col"><span class="foot-head">Legal &amp; Help</span><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/data-sources">Data Sources</a><a href="/disclosure">Disclosure</a><a href="/protect-your-data">How We Protect Your Data</a><a href="/system-status">System Status</a><a href="/complaints">Complaints</a><a href="/contact">Contact</a><a href="/start-a-project">Start a Project</a><a href="/refer">Refer a Business</a><a href="/report-issue">Report an Issue</a><a href="/book">Book an Appointment</a></div>
+  </nav>
+  <span class="foot-contact">Kansas City, MO &middot; By appointment only &middot; 816-533-8418 &middot; sentinel@sentinelsafeguard.net</span>
+  <span class="foot-onion">Onion (Tor): <span class="mono">v5bfgcjle4jgt7ie6jr7xx6my2igirxs2wq5zxgvsk54b3vavszk7had.onion</span></span>
+  {% if status_strip %}<div class="status-strip" role="region" aria-label="Sentinel systems status"><span class="status-strip-label">Systems:</span>{% for svc in status_strip %}<span class="status-item"><span class="status-dot status-{{ svc.state|lower }}" aria-hidden="true"></span>{{ svc.label }}: {{ svc.state }}</span>{% endfor %}</div>{% endif %}
+  {% if verified_stamp %}<div class="verified-stamp" id="verified-stamp" data-checked-ms="{{ verified_stamp.checked_ms }}">Independently checked {% if verified_stamp.minutes == 0 %}less than a minute ago{% elif verified_stamp.minutes == 1 %}1 minute ago{% else %}{{ verified_stamp.minutes }} minutes ago{% endif %}</div>{% endif %}
+  </footer>
+<script src="/static/js/site.js?v=20261031-1"></script>
+<script src="/static/js/defcon.js?v=20261103-3"></script>
+<script src="/static/js/pulse.js?v=20261031-1"></script>
+<script src="/static/js/verified.js?v=20261031-1"></script>
+<script src="/static/js/nav-groups.js?v=20261107-1"></script>
+<script src="/static/js/motion.js?v=20261104-1"></script>
+{% block scripts %}{% endblock %}
+{# data-host-url="/" is load-bearing (fix 2026-11-13): empty makes the tracker post to /static/js/api/send (dead); "/" posts to this origin's /api/send. #}
+{% if analytics_website_id and request.url.path != "/tools" %}<script async src="/static/js/sentinel-analytics.js" data-website-id="{{ analytics_website_id }}" data-host-url="/"></script>{% endif %}
+</body>
+</html>

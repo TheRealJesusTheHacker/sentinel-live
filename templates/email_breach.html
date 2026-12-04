@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+{% block title %}“Your Email Appeared in a Breach”{% endblock %}
+{% block description %}An honest explainer from Sentinel Safeguard: what it means when your email appears in a data breach, what it does not mean, and what to actually do.{% endblock %}
+{% block og_title %}Your Email in a Breach — What It Means{% endblock %}
+{% block og_description %}What “your email appeared in a breach” means, what it does not mean, and the free legitimate routes to check — explained without fear-marketing.{% endblock %}
+{% block content %}
+<section class="pagehead rv">
+  <h1>Your email appeared in a <span class="grn">breach</span> — what that actually means</h1>
+  <p class="sub">Somewhere, a service you used was broken into,
+  and a copy of its user records — often just email addresses,
+  sometimes more — ended up outside. When someone says your
+  email “appeared in a breach,” that is the whole of what the
+  sentence reports. This page explains what it means, what it
+  does not mean, what to actually do, and where the free,
+  legitimate self-checks live.</p>
+  <p class="svc-note"><strong>What this page is not:</strong>
+  there is no lookup box here, on purpose. Sentinel holds no
+  breach data and queries none, and this page stores nothing —
+  there is no email field on it at all. Pages elsewhere on the
+  internet offer to “check your email” and harvest the address
+  you type; the honest version of that feature is an
+  explanation and a link to the established free services
+  below, which is what this page is.</p>
+</section>
+
+<section class="svc rv">
+  <p class="svc-kicker">What it means</p>
+  <h2>The record of you at one service, copied</h2>
+  <ul class="assess-list">
+    <li><strong>A specific service lost data at a specific
+    time.</strong> A breach is an event at one company: names,
+    email addresses, and sometimes passwords or other fields
+    were taken from that company's systems.</li>
+    <li><strong>Your address was in that service's records.</strong>
+    That is the whole finding: you had an account or a record
+    there, and the copy that escaped includes your email
+    address.</li>
+    <li><strong>What else was in it varies by breach.</strong>
+    Some breaches are email addresses only. Some include
+    passwords — usually hashed, sometimes weakly — or phone
+    numbers, or purchase history. The finding for a given
+    breach says which fields that breach carried.</li>
+    <li><strong>The data is usually old by the time you hear
+    about it.</strong> Breaches are often discovered months or
+    years after they happened, and the collections that
+    circulate mix many old incidents together.</li>
+  </ul>
+</section>
+
+<section class="svc rv">
+  <p class="svc-kicker">What it does not mean</p>
+  <h2>Not proof that you, personally, were hacked</h2>
+  <ul class="assess-list">
+    <li><strong>It is not proof your accounts are
+    compromised.</strong> Your email address appearing in a
+    company's stolen records says nothing, by itself, about
+    whether anyone has signed in as you anywhere.</li>
+    <li><strong>It is not proof your computer or phone is
+    infected.</strong> Breach data comes from servers, not from
+    your devices.</li>
+    <li><strong>It does not mean every account with that email
+    is at risk equally.</strong> The real risk concentrates in
+    one place: if the password you used at the breached service
+    is a password you reuse elsewhere, attackers will try it
+    elsewhere, automatically. Unique passwords close most of
+    what a breach opens.</li>
+    <li><strong>An empty result is not a clean bill of
+    health either.</strong> Check services know about the
+    breaches that have been found and shared with them; a
+    breach nobody has surfaced yet is invisible to every
+    checker, including the established ones below.</li>
+  </ul>
+</section>
+
+<section class="svc rv">
+  <p class="svc-kicker">What to actually do</p>
+  <h2>Four calm steps</h2>
+  <ul class="assess-list">
+    <li><strong>Change the password at the breached
+    service</strong> — from a device you trust, at the real
+    site, not through a link in a warning message.</li>
+    <li><strong>Change it anywhere you reused it.</strong>
+    This is the step that matters most; it is also the step a
+    <a href="/library/password-managers-explained">password manager</a>
+    makes painless next time.</li>
+    <li><strong>Turn on multi-factor authentication, and
+    passkeys where offered.</strong> A stolen password alone
+    should never be enough to get in. Run the free
+    <a href="/password-checkup">password-health checkup</a> for
+    your top three fixes in order.</li>
+    <li><strong>Expect phishing that uses the breach.</strong>
+    Breach data feeds scam messages that “know” things about
+    you. Read any sudden warning against the tells in the
+    <a href="/tools#scam-check">scam-message checker</a>.</li>
+  </ul>
+</section>
+
+<section class="svc rv">
+  <p class="svc-kicker">Check yourself, free</p>
+  <h2>The established routes</h2>
+  <p class="svc-what">These are the long-standing, free
+  services for checking your own address. Sentinel is not
+  affiliated with either; both were verified live when this
+  page was published.</p>
+  <ul class="assess-list">
+    <li><strong><a href="https://haveibeenpwned.com" rel="noopener">Have I Been Pwned</a></strong>
+    — the best-known breach-check service, run since 2013:
+    enter an email address and it reports which known breaches
+    that address appears in. Free for a personal check.</li>
+    <li><strong><a href="https://monitor.mozilla.org" rel="noopener">Mozilla Monitor</a></strong>
+    — Mozilla's free breach-monitoring service: scans known
+    breaches for your address and offers ongoing alerts.</li>
+  </ul>
+  <p class="svc-what">Use the services' own sites directly —
+  type the address yourself rather than following a link from
+  a message that claims you were breached; that claim, in a
+  message, is itself a common scam costume.</p>
+</section>
+
+<section class="svc rv">
+  <p class="svc-kicker">For businesses</p>
+  <h2>Exposure checks as part of Sentinel's OSINT work</h2>
+  <p class="svc-what">For a business, the useful question is
+  wider than one inbox: which company addresses, domains, and
+  credentials have surfaced, and what should change because of
+  it. That exposure review is part of Sentinel's open-source
+  intelligence (OSINT) work for businesses, done per
+  engagement and reported in plain language — including,
+  honestly, when a particular check's data source is
+  unavailable and a leg cannot be run; an honest “that check
+  could not be completed” is part of the report, never papered
+  over. It is a business service, not a self-serve lookup:
+  <a href="/book?svc=cybersecurity-consulting">book the free assessment</a>
+  and ask for the exposure review.</p>
+</section>
+{% endblock %}

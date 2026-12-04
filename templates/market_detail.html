@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}{% if detail %}{{ detail.name }} ({{ detail.slug }}) — Markets Monitor{% else %}Symbol not found — Markets Monitor{% endif %}{% endblock %}
+{% block description %}{% if detail %}Delayed quote, day and 52-week ranges, and a chart for {{ detail.name }} — Sentinel Safeguard's monitoring-only Markets board.{% else %}That symbol could not be resolved by the sources behind Sentinel Safeguard's Markets Monitor.{% endif %}{% endblock %}
+{% block og_title %}Markets Monitor — Live Intel{% endblock %}
+{% block og_description %}Delayed quotes and charts for indices, stocks, ETFs and crypto — monitoring only, sources named under every figure.{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="/static/intel-pages.css?v=20261115-1">
+{% endblock %}
+{% block content %}
+<section class="pagehead rv">
+  <p class="mkt-back"><a href="/markets">&larr; Markets Monitor</a></p>
+  {% if detail %}
+  <h1>{{ detail.name }} <span class="grn">{{ detail.slug }}</span></h1>
+  {% else %}
+  <h1>Symbol <span class="grn">not found</span></h1>
+  <p class="sub">&ldquo;{{ bad_symbol }}&rdquo; could not be resolved by
+  the sources this board uses. Most US-listed stocks and ETFs, the
+  major indices, and the large crypto pairs are covered — check the
+  symbol and try the <a href="/markets">Markets Monitor</a> lookup.</p>
+  {% endif %}
+</section>
+
+{% if detail %}
+{% set qt = detail.quote %}
+<section class="svc rv">
+  {% if qt %}
+  <div class="mkt-price-row">
+    <span class="mkt-price">{{ "{:,.4f}".format(qt.last) if detail.decimals == 4 else "{:,.2f}".format(qt.last) }}</span>
+    {% if qt.change is not none and qt.change > 0 %}
+    <span class="mkt-chg mkt-up">&#9650; {{ "%+.2f"|format(qt.change) }} ({{ "%+.2f"|format(qt.change_pct) }}%)</span>
+    {% elif qt.change is not none and qt.change < 0 %}
+    <span class="mkt-chg mkt-down">&#9660; {{ "%+.2f"|format(qt.change) }} ({{ "%+.2f"|format(qt.change_pct) }}%)</span>
+    {% elif qt.change is not none %}
+    <span class="mkt-chg">{{ "%+.2f"|format(qt.change) }} ({{ "%+.2f"|format(qt.change_pct) }}%)</span>
+    {% endif %}
+  </div>
+  <p class="mkt-src">Source: {{ qt.source }}{% if qt.asof %} · as of {{ qt.asof }}{% endif %}</p>
+  <div class="mkt-stats">
+    {% if qt.open is not none %}<div class="mkt-stat"><span>Open</span><strong>{{ "{:,.2f}".format(qt.open) }}</strong></div>{% endif %}
+    {% if qt.prev_close is not none %}<div class="mkt-stat"><span>Previous close</span><strong>{{ "{:,.2f}".format(qt.prev_close) }}</strong></div>{% endif %}
+    {% if qt.high is not none %}<div class="mkt-stat"><span>Day high</span><strong>{{ "{:,.2f}".format(qt.high) }}</strong></div>{% endif %}
+    {% if qt.low is not none %}<div class="mkt-stat"><span>Day low</span><strong>{{ "{:,.2f}".format(qt.low) }}</strong></div>{% endif %}
+    {% if qt.volume %}<div class="mkt-stat"><span>Volume</span><strong>{{ "{:,.0f}".format(qt.volume) }}</strong></div>{% endif %}
+  </div>
+  {% if qt.low is not none and qt.high is not none and qt.high > qt.low %}
+  <div class="mkt-range">
+    <span class="mkt-range-label">Day range</span>
+    <span class="mkt-range-val">{{ "{:,.2f}".format(qt.low) }}</span>
+    {{ detail.range_bar_day|safe }}
+    <span class="mkt-range-val">{{ "{:,.2f}".format(qt.high) }}</span>
+  </div>
+  {% endif %}
+  {% if qt.yr_low is not none and qt.yr_high is not none and qt.yr_high > qt.yr_low %}
+  <div class="mkt-range">
+    <span class="mkt-range-label">52-week range</span>
+    <span class="mkt-range-val">{{ "{:,.2f}".format(qt.yr_low) }}</span>
+    {{ detail.range_bar_yr|safe }}
+    <span class="mkt-range-val">{{ "{:,.2f}".format(qt.yr_high) }}</span>
+  </div>
+  {% endif %}
+  {% else %}
+  <p class="mkt-none">The quote for this instrument is temporarily
+  unavailable from our sources. The chart below shows the most
+  recent history we could load.</p>
+  {% endif %}
+
+  <nav class="mkt-ranges" aria-label="Chart range">
+    {% for r in ranges %}
+    <a href="/markets/{{ detail.slug }}?range={{ r }}"{% if detail.range == r %} class="active" aria-current="true"{% endif %}>{{ r }}</a>
+    {% endfor %}
+  </nav>
+  {% if detail.svg %}
+  <div class="mkt-chart-wrap">{{ detail.svg|safe }}</div>
+  {% elif detail.chart_note %}
+  <p class="mkt-none">{{ detail.chart_note }}</p>
+  {% endif %}
+  <p class="mkt-disc">Delayed data for monitoring and general
+  information only — not investment advice, and not a solicitation
+  to buy or sell any security or asset. Verify any figure against
+  the primary exchange before relying on it.</p>
+</section>
+{% endif %}
+{% endblock %}

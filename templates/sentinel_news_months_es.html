@@ -1,0 +1,50 @@
+{% extends "base_es.html" %}
+{% block title %}Archivo de Noticias Sentinel por mes{% endblock %}
+{% block description %}El archivo de Noticias Sentinel por mes: cada anuncio, alerta de amenaza, alerta de parches y corrección de Sentinel Safeguard, por el mes en que salieron.{% endblock %}
+{% block og_title %}Noticias Sentinel — archivo por mes{% endblock %}
+{% block og_description %}Cada artículo publicado de Noticias Sentinel, ordenado por mes, del más reciente al más antiguo.{% endblock %}
+{% block content %}
+<section class="pagehead rv">
+  <h1>Noticias Sentinel: <span class="grn">Archivo</span></h1>
+  <p class="sub">Cada artículo publicado ({{ total }} hasta
+  ahora), ordenado por el mes en que salió, del mes más reciente
+  al más antiguo. Elige un mes para leer lo que Sentinel publicó
+  en él — cada página de mes se puede filtrar por tema y ámbito.
+  ¿Buscas una palabra? <a href="/es/noticias/buscar">Busca en
+  todo el archivo</a>. Volver a
+  <a href="/sentinel-news">las últimas Noticias Sentinel</a>.
+  Los artículos se publican en inglés; esta página los organiza
+  en español y cada artículo se lee en su idioma original. Los
+  borradores nunca aparecen aquí; si no está publicado, no
+  existe en esta página.</p>
+  {% if archives %}
+  <p class="sub">Explorar por conjunto:
+  {% for chip in archives %}<a href="{{ chip.url }}">{{ chip.label }}</a> ({{ chip.count }}) &middot; <a href="{{ chip.feed_url }}">RSS</a>{% if not loop.last %} &middot; {% endif %}{% endfor %}</p>
+  {% endif %}
+</section>
+
+<section class="ins-list rv stagger-list">
+  {% for m in months %}
+  <article class="ins-card">
+    <p class="ins-date"><span class="news-tag">{{ m.count }} artículo{{ "" if m.count == 1 else "s" }}</span></p>
+    <h2><a href="{{ m.url_es }}">{{ m.label_es }}</a></h2>
+    <p><a class="btn-link" href="{{ m.url_es }}">Explorar {{ m.label_es }} &rarr;</a></p>
+  </article>
+  {% else %}
+  <p class="ins-dek">Las primeras historias están en camino.</p>
+  {% endfor %}
+</section>
+
+<section class="about-contact rv">
+  <h2>Habla con Sentinel</h2>
+  <p>Kansas City, Missouri &middot; <a href="tel:+18165338418">816-533-8418</a>
+  &middot; <a href="mailto:sentinel@sentinelsafeguard.net">sentinel@sentinelsafeguard.net</a>
+  &middot; <strong>Solo con cita</strong> — llama, escribe un
+  correo o envía un mensaje y se fija una hora.</p>
+  <p>
+    <a class="btn-link" href="/es/contacto">Enviar un mensaje &rarr;</a>
+    &nbsp;&nbsp;
+    <a class="btn-link" href="/report-issue">Reportar un problema &rarr;</a>
+  </p>
+</section>
+{% endblock %}

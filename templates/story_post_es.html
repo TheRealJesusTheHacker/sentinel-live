@@ -1,0 +1,68 @@
+{% extends "base_es.html" %}
+{% block title %}{{ story.title_es }}{% endblock %}
+{% block og_title %}{{ story.title_es }}{% endblock %}
+{% block og_description %}{{ story.dek_es|truncate(160, false, '…', 0) }}{% endblock %}
+{% block og_type %}article{% endblock %}
+{% block description %}{{ story.dek_es|truncate(160, false, '…', 0) }}{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="/static/stories.css?v=20261107-1">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": {{ story.title_es|striptags|truncate(110, True, "")|tojson }},
+  "description": {{ story.dek_es|striptags|tojson }},
+{% if story.date %}
+  "datePublished": {{ story.date|string|tojson }},
+  "dateModified": {{ story.date|string|tojson }},
+{% endif %}  "inLanguage": "es-US",
+  "mainEntityOfPage": {{ ("https://sentinelsafeguard.net" ~ request.url.path)|tojson }},
+  "image": "https://sentinelsafeguard.net/assets/sentinel-safeguard-logo.jpg",
+  "author": {"@id": "https://sentinelsafeguard.net/about/skyler-henderson#person"},
+  "publisher": {"@id": "https://sentinelsafeguard.net/#business"}
+}
+</script>
+{% endblock %}
+{% block content %}
+<article class="ins-post rv">
+  <p class="wwf-kicker"><a href="/es/lo-que-encontramos">Lo que encontramos</a> &middot; una serie de historias</p>
+  <p class="ins-date"><time datetime="{{ story.date }}">{{ story.date_long_es }}</time>
+  &middot; Sentinel Safeguard<span class="wwf-service">{{ story.service }}</span></p>
+  <p class="ins-byline">Autor: <a href="/about/skyler-henderson">Skyler Paul Henderson</a></p>
+  <h1>{{ story.title_es }}</h1>
+  <p class="ins-lede">{{ story.dek_es }}</p>
+  {% if story.cost_es %}<p class="wwf-cost">{{ story.cost_es }}</p>{% endif %}
+  <div class="ins-body">
+{{ story.html_es | safe }}
+  </div>
+  <aside class="reader-cta" aria-label="Trabaja con Sentinel Safeguard">
+    <h2>¿Te preocupa que algo así pueda pasarle a tu negocio?</h2>
+    <p>No tienes que adivinar cómo estás. Reserva una revisión y
+    háblalo directamente con Sentinel. La empresa trabaja solo con
+    cita previa, y todo trabajo empieza con una conversación.</p>
+    <p class="reader-cta-actions">
+      <a class="btn-link" href="/es/contacto">Reservar una revisión &rarr;</a>
+    </p>
+  </aside>
+  <p class="ins-fine">Las historias de Lo que encontramos describen
+  trabajo real en lenguaje sencillo. Nunca nombran al cliente, y
+  cualquier precio mostrado es la tarifa estándar de ese trabajo,
+  indicada para que el lector pueda comparar antes de llamar a
+  cualquiera.</p>
+  <p><a class="btn-link" href="/es/lo-que-encontramos">&larr; Todas las historias</a></p>
+</article>
+{% if more %}
+<section class="ins-list wwf-more rv">
+  <h2>Más de Lo que encontramos</h2>
+  {% for s in more %}
+  <article class="ins-card">
+    <p class="ins-date"><time datetime="{{ s.date }}">{{ s.date_long_es }}</time><span class="wwf-service">{{ s.service }}</span></p>
+    <h2><a href="{{ s.url_es }}">{{ s.title_es }}</a></h2>
+    <p class="ins-dek">{{ s.dek_es }}</p>
+    {% if s.cost_es %}<p class="wwf-costline">{{ s.cost_es }}</p>{% endif %}
+    <p><a class="btn-link" href="{{ s.url_es }}">Leer la historia &rarr;</a></p>
+  </article>
+  {% endfor %}
+</section>
+{% endif %}
+{% endblock %}

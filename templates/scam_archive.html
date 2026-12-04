@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Scam Archive — Columns by Type{% endblock %}
+{% block description %}The Sentinel Safeguard scam archive: every published Scam of the Week column, indexed by the kind of scam it covers. Built from the published columns only.{% endblock %}
+{% block og_title %}Scam Archive by Type — Sentinel Safeguard{% endblock %}
+{% block og_description %}Every published Scam of the Week column, indexed by scam type — derived from the published columns themselves, nothing added by hand.{% endblock %}
+{% block content %}
+<section class="pagehead rv">
+  <h1>The scam archive, <span class="grn">by type</span></h1>
+  <p class="sub">Every published
+  <a href="/scam-of-the-week">Scam of the Week</a> column,
+  indexed by the kind of scam the column itself is about. This
+  index is built from the published columns at the moment the
+  page is served — there is no separate list to keep up, and a
+  column that has not been published cannot appear here. The
+  columns are published in English; the type names below say
+  what each one covers before you open it.</p>
+</section>
+
+<section class="svc rv">
+  <p class="svc-kicker">Browse by type</p>
+  <h2>Six shelves</h2>
+  <ul class="assess-list">
+    {% for t in scam_types %}
+    <li><strong><a href="/scam-archive/{{ t.slug }}">{{ t.name }}</a></strong>
+    — {{ t.blurb }}
+    {% if t.count %}({{ t.count }} published
+    column{% if t.count != 1 %}s{% endif %}){% else %}(no
+    published columns yet){% endif %}</li>
+    {% endfor %}
+  </ul>
+  {% if not total_columns %}
+  <p class="svc-note">No Scam of the Week column has been
+  published yet, so every shelf is honestly empty — the same
+  empty state the <a href="/scam-of-the-week">archive</a>
+  shows. The shelves fill themselves, one published column at
+  a time.</p>
+  {% endif %}
+</section>
+<section class="svc rv">
+  <p class="svc-kicker">Got one in your inbox?</p>
+  <h2>Check it before you act on it</h2>
+  <p class="svc-what">The free
+  <a href="/tools#scam-check">scam-message checker</a> reads a
+  pasted message for the same tricks these columns cover — in
+  your browser, with nothing sent or stored. And when a message
+  has already cost money or an account, that is
+  <a href="/services/incident-response">incident response</a> —
+  <a href="/book">book the free assessment</a>.</p>
+</section>
+{% endblock %}

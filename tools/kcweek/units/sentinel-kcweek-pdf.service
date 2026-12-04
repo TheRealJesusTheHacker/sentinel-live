@@ -1,0 +1,18 @@
+[Unit]
+Description=Sentinel KC Week one-pager PDF — weekly generation (prior Mon-Sun week of published Kansas City news; zero-item weeks are skipped, never published hollow)
+After=network.target
+Wants=network.target
+OnFailure=sentinel-unit-failure@%n.service
+
+[Service]
+Type=oneshot
+User=svclive
+Group=svclive
+WorkingDirectory=/opt/sentinel-live
+ExecStart=/usr/bin/python3 /opt/sentinel-live/tools/kcweek/kcweek_regen.py
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/opt/sentinel-live/static/downloads/kc-week /opt/sentinel-live/data
+Environment=PYTHONDONTWRITEBYTECODE=1

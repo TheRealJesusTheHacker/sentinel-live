@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block title %}Think You&rsquo;ve Been Hacked?{% endblock %}
+{% block description %}A calm five-step checklist for the first hour after you think you have been hacked: isolate the device, secure your accounts, preserve evidence, then get help.{% endblock %}
+{% block og_title %}Think You&rsquo;ve Been Hacked? — Five calm first steps{% endblock %}
+{% block og_description %}Something feels wrong with a device or an account. These five steps, in this order, protect what matters first. Plain language, no scare tactics.{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="/static/round4.css?v=20261103-2">
+{% endblock %}
+{% block content %}
+<section class="hacked-sheet rv">
+  <p class="svc-kicker">Emergency checklist &middot; Sentinel Safeguard</p>
+  <h1>Think you&rsquo;ve been <span class="grn">hacked?</span></h1>
+  <p class="svc-what">Take a breath. You do not have to fix
+  everything right now, and you do not have to understand what
+  happened before you act. Work through these five steps in
+  order — they are arranged so the steps that protect you most
+  come first. Each one is something you can do yourself, with
+  things you already have.</p>
+
+  <ol class="hacked-steps">
+    <li><strong>Disconnect and isolate.</strong> Unplug the
+    network cable, or turn off Wi-Fi and Bluetooth, on the device
+    that is acting strangely. Getting it off the network stops it
+    talking to anyone else while you work. Leave the device
+    switched on — just disconnected — unless it is actively doing
+    something destructive, like deleting files in front of you.</li>
+    <li><strong>Change passwords from a clean device, and turn
+    on MFA.</strong> Use a different device — one you trust and
+    that is not acting strangely — to change the passwords that
+    matter most, starting with email, then banking and other
+    money accounts, then everything else. Email first because
+    password resets for other accounts go there. Wherever a
+    service offers multi-factor authentication (MFA) — a second
+    step at sign-in, such as a code or an app prompt — turn it
+    on. Do not change passwords from the suspect device itself.</li>
+    <li><strong>If money is involved, call your bank and card
+    companies.</strong> If you see charges you do not recognize,
+    sent money you now doubt, or cannot get into a money account,
+    call the number on the back of your card or on the bank&rsquo;s
+    own website — never a number from a suspicious message. Tell
+    them what you saw and ask them to watch the account, freeze
+    what needs freezing, and walk you through their steps. Banks
+    handle this every day; calling early is what gives them the
+    most to work with.</li>
+    <li><strong>Preserve evidence — do not wipe anything.</strong>
+    Do not factory-reset, reinstall, or delete things yet, even
+    though that can be tempting. Take photos or screenshots of
+    anything odd — messages, warnings, charges, changed settings —
+    and write down roughly when you noticed each thing. That
+    record is what anyone helping you will need, and it cannot be
+    recreated once it is gone.</li>
+    <li><strong>Get help.</strong> You do not have to sort out the
+    rest alone. Tell Sentinel what happened through the report
+    page below, or book an appointment — and if a workplace
+    device or account is involved, tell your workplace&rsquo;s IT
+    contact as well, promptly and plainly. Saying &ldquo;I think
+    something is wrong and here is what I noticed&rdquo; is a
+    complete and useful report.</li>
+  </ol>
+
+  <h2>If this is a business</h2>
+  <p class="svc-what">The same five steps apply. Add two things:
+  tell whoever leads the business, in plain words, as soon as you
+  have isolated the device — and keep the suspect device and its
+  records untouched until someone qualified has looked, because a
+  business may have obligations about what happened to customer
+  information. One person should keep the written timeline from
+  step 4.</p>
+
+  <h2>What Sentinel will and will not say</h2>
+  <p class="svc-what">Sentinel will look at what you preserved,
+  tell you plainly what can be established from it, and help you
+  secure what comes next. No honest helper can promise a
+  particular outcome before looking — be wary of anyone who
+  does, especially anyone who contacts you first and asks for
+  payment or remote access. Real help starts with the steps
+  above, and those are already yours.</p>
+
+  <div class="hacked-cta">
+    <p><a class="btn-link" href="/report-issue">Report an issue &rarr;</a>
+    &nbsp;&nbsp;
+    <a class="btn-link" href="/book">Book an appointment &rarr;</a></p>
+    <p class="svc-what">To print this checklist: use your
+    browser&rsquo;s print command (Ctrl+P or Cmd+P) — it is laid
+    out to print cleanly, without the site header or footer.</p>
+  </div>
+  <p class="hacked-print-url">Sentinel Safeguard LLC &middot; Kansas City, MO &middot; 816-533-8418 &middot; By appointment only &middot; sentinelsafeguard.net/hacked</p>
+</section>
+{% endblock %}

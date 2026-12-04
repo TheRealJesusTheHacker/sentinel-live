@@ -1,0 +1,179 @@
+{% extends "base.html" %}
+{% block title %}Products — Catalog & Downloads{% endblock %}
+{% block description %}The Sentinel Safeguard catalog: the current product builds to download — Ogre Browser, Command, Sentinel Mail, Academy, OffLeash, and NitroCore.{% endblock %}
+{% block og_title %}Products — Catalog & Downloads{% endblock %}
+{% block og_description %}Every Sentinel Safeguard product and project in one catalog: the current builds with their SHA-256 fingerprints, the full shelf, and the Developer section.{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="/static/downloads.css?v=20261202-1">
+{% endblock %}
+{% block content %}
+<section class="pagehead rv">
+  <h1>Products — <span class="grn">the full catalog</span></h1>
+  <p class="sub">Sentinel Safeguard does the work itself, and builds
+  the tools it works with — one pair of hands, one rule:
+  <strong>Security For Everyone</strong>. This page is the whole
+  shelf in one place: the finished builds, ready to download; every
+  project in the fleet, listed with the standing it carried; and
+  the Developer section, where the work in progress lives.</p>
+  <nav class="svc-jump" aria-label="On this page">
+    <a href="#downloads">Downloads</a>
+    <a href="#catalog">Project Catalog</a>
+    <a href="#developer">Developer Section</a>
+    <a href="#support">Support</a>
+  </nav>
+</section>
+
+<section class="svc rv" id="downloads">
+  <p class="svc-kicker">Finished builds</p>
+  <h2>Downloads</h2>
+  <p class="svc-what">Every current Sentinel Safeguard build lives
+  here, served from this site — no app-store middleman, no
+  third-party mirror. Each file carries its SHA-256 fingerprint:
+  download the file, hash it, and compare. If the fingerprints
+  match, the file on your machine is byte-for-byte the file
+  published here. The newest build of each product is listed
+  first; earlier builds stay under each product's Previous
+  versions, so a published build never disappears from the
+  record and existing installs keep working.</p>
+  <div class="dl-grid">
+    {% for p in downloads_products %}
+    <article class="dl-card" id="{{ p.slug }}">
+      <h3 class="dl-name">{{ p.name }}</h3>
+      <p class="dl-tag">{{ p.tagline }}</p>
+      {% if p.slug in flagship_by_dl %}
+      {% if flagship_by_dl[p.slug].verified %}<p class="vb-mark">Verified build — Android edition signed &middot; downloads hash-verified &middot; source published</p>{% endif %}
+      <p class="dl-pagelink"><a href="/products/{{ flagship_by_dl[p.slug].page }}">Full product page &rarr;</a></p>
+      {% endif %}
+      {% if p.publisher %}<p class="dl-pub">Publisher: {{ p.publisher }}</p>{% endif %}
+      {% if p.updated_display %}<p class="dl-updated">Last updated {{ p.updated_display }}</p>{% endif %}
+      <div class="dl-rows">
+        {% for e in p.editions %}
+        <div class="dl-row">
+          <div class="dl-meta">
+            <span class="dl-edition">{{ e.label }}</span>
+            <span class="dl-ver">Version {{ e.version }} &middot; {{ e.kind }} &middot; {{ e.size_display }}</span>
+            <span class="dl-hash">SHA-256 <code title="{{ e.sha256 }}">{{ e.sha256[:16] }}&hellip;</code></span>
+            {% if e.note %}<span class="dl-note">{{ e.note }}</span>{% endif %}
+          </div>
+          <a class="dl-btn" href="/static/downloads/{{ e.file }}" download>Download</a>
+        </div>
+        {% endfor %}
+      </div>
+      {% for r in p.releases or [] %}
+      <div class="dl-notes">
+        <span class="dl-notes-h">What's new in {{ r.version }}</span>
+        <span class="dl-notes-d">{{ r.date_display }}</span>
+        <p>{{ r.notes }}</p>
+      </div>
+      {% endfor %}
+      {% if p.previous %}
+      <details class="dl-prev">
+        <summary>Previous versions — archive</summary>
+        <p class="dl-prev-note">Archived builds, kept for reference. The current version is the download at the top.</p>
+        <div class="dl-rows">
+          {% for e in p.previous %}
+          <div class="dl-row dl-row-prev">
+            <div class="dl-meta">
+              <span class="dl-edition">{{ e.label }}</span><span class="dl-arch">Archive</span>
+              <span class="dl-ver">Version {{ e.version }} &middot; {{ e.kind }} &middot; {{ e.size_display }}{% if e.date_display %} &middot; {{ e.date_display }}{% endif %}</span>
+              <span class="dl-hash">SHA-256 <code title="{{ e.sha256 }}">{{ e.sha256[:16] }}&hellip;</code></span>
+              {% if e.note %}<span class="dl-note">{{ e.note }}</span>{% endif %}
+            </div>
+            <a class="dl-arch-link" href="/static/downloads/{{ e.file }}" download>Download archived build</a>
+          </div>
+          {% endfor %}
+        </div>
+      </details>
+      {% endif %}
+    </article>
+    {% endfor %}
+  </div>
+  <p class="dl-asof">Current builds as of {{ downloads_as_of }}.
+  Android builds install as updates over the same app — same
+  package, same signing key, your data stays put.</p>
+</section>
+
+<section class="svc rv" id="catalog">
+  <p class="svc-kicker">The project shelf</p>
+  <h2>Project catalog</h2>
+  <p class="svc-what">Every project in the fleet — the flagships,
+  the small utilities, and the systems that were never public —
+  each listed with what it is and its standing on this site's
+  own shelf. This fleet was built in the open on GitHub until
+  November 2026; the shelf now lives here. The public projects
+  carry their actual files right on their cards, served from
+  this site: a source archive and the full git bundle — the
+  repo itself, clone-able. Each archive is a snapshot of its
+  project, regenerated by the release pipeline as new builds
+  ship; every card shows its snapshot's version, date, and
+  commit, so anyone can check the source here is current.
+  The private and local-only projects carry no
+  files; their source lives behind the Developer section
+  below.</p>
+  <div class="cards proof-cards">
+    {% for r in products_catalog %}
+    <div class="card">
+      <h3>{{ r.display_name or r.name }}</h3>
+      <p>{{ r.description }}</p>
+      {% if r.repo_files %}
+      <div class="dl-rows">
+        {% for f in r.repo_files %}
+        <div class="dl-row">
+          <div class="dl-meta">
+            <span class="dl-edition">{{ f.label }}</span>
+            <span class="dl-ver">{{ f.size_display }}</span>
+            <span class="dl-hash">SHA-256 <code title="{{ f.sha256 }}">{{ f.sha256[:16] }}&hellip;</code></span>
+          </div>
+          <a class="dl-btn" href="/static/downloads/{{ f.file }}" download>Download</a>
+        </div>
+        {% endfor %}
+      </div>
+      {% endif %}
+      {% if r.repo_snapshot %}
+      <p class="dl-note">Source snapshot: {% if r.repo_snapshot.version %}version {{ r.repo_snapshot.version }} &middot; {% endif %}{{ r.repo_snapshot.date_display }} &middot; commit <code>{{ r.repo_snapshot.commit_short }}</code></p>
+      {% endif %}
+      {% if r.repo_note %}<p>{{ r.repo_note }}</p>{% endif %}
+      {% if r.repo_locked %}<p><a href="#developer">Source locked — behind the Developer section</a></p>{% endif %}
+      <p class="stat">{% if r.standing == "Local only" %}Local only — never published{% elif r.standing == "Private" %}Private — in the Developer section{% else %}Public — source served from this site{% endif %}</p>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="svc rv" id="developer">
+  <p class="svc-kicker">Developers</p>
+  <h2>Developer section</h2>
+  <p class="svc-what">The fleet's work in progress — dev branches,
+  experiments, and project source — lives in the Developer
+  section. The section is public to see; what is inside it is
+  not.</p>
+  <div class="contact-panel">
+    <h3>Locked — Sentinel Verified Dev badge required</h3>
+    <p>The Developer section opens only for Sentinel Command
+    accounts carrying the <strong>Sentinel Verified Dev</strong>
+    badge. Without the badge there is nothing to see inside — no
+    listings, no files. With it, sign in to Sentinel Command and
+    the section is simply there.</p>
+    <p><a class="btn-link" href="https://command.sentinelsafeguard.net/#developer">Sign in to Sentinel Command &rarr;</a></p>
+    <p>Carrying the badge and shipping a build for this shelf?
+    Submit it through the
+    <a class="btn-link" href="/submit-download">Verified Dev
+    submission door</a> — fingerprinted at intake, published
+    only with Admin approval (or directly, for accounts holding
+    both badges), and landed by the same release pipeline as
+    every other build here.</p>
+  </div>
+</section>
+
+<section class="svc rv" id="support">
+  <p class="svc-kicker">Support the work</p>
+  <h2>Support Sentinel</h2>
+  <p class="svc-what">The tools and builds on this page are free
+  — that is the point of building them in the open. Support
+  keeps them coming, and every support channel lives in one
+  place now: <strong>Bitcoin</strong>, the <strong>Throne
+  wishlist</strong>, and <strong>Patreon</strong>.</p>
+  <p><a class="btn-link" href="/support">Support Sentinel &rarr;</a></p>
+  <p class="svc-note">Support is a gift toward the work; it buys no service and promises nothing in return.</p>
+</section>
+{% endblock %}

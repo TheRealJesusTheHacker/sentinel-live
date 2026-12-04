@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}What We Found{% endblock %}
+{% block description %}What We Found: short, plain-language stories from real Sentinel Safeguard work — what was wrong, what was done, what it cost, and the lesson.{% endblock %}
+{% block og_title %}What We Found — stories from the work{% endblock %}
+{% block og_description %}Short, plain-language stories from real work: what was wrong, what was done, what it cost at the standard rate, and the lesson for the reader.{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="/static/stories.css?v=20261107-1">
+{% endblock %}
+{% block content %}
+<section class="pagehead rv">
+  <p class="wwf-kicker">Insights &middot; a story series</p>
+  <h1>What We <span class="grn">Found</span></h1>
+  <p class="sub">Short stories from real work, told plainly: what was
+  wrong, what was done about it, what it cost at the standard rate
+  where that rate is documented, and the lesson a reader can use
+  before they ever need to call. Stories never name the customer —
+  the work is the point.</p>
+</section>
+
+<section class="ins-list stagger-list rv">
+  {% for story in stories %}
+  <article class="ins-card">
+    <p class="ins-date"><time datetime="{{ story.date }}">{{ story.date_long }}</time><span class="wwf-service">{{ story.service }}</span></p>
+    <h2><a href="{{ story.url }}">{{ story.title_en }}</a></h2>
+    <p class="ins-dek">{{ story.dek_en }}</p>
+    {% if story.cost_en %}<p class="wwf-costline">{{ story.cost_en }}</p>{% endif %}
+    <p><a class="btn-link" href="{{ story.url }}">Read the story &rarr;</a></p>
+  </article>
+  {% else %}
+  <p class="wwf-empty">The first stories are on their way. Until they
+  land, the <a href="/insights">Insights notebook</a> carries the
+  plain-language notes from the daily watch.</p>
+  {% endfor %}
+</section>
+
+<section class="about-contact rv">
+  <h2>Talk to Sentinel</h2>
+  <p>Kansas City, Missouri &middot; <a href="tel:+18165338418">816-533-8418</a>
+  &middot; <a href="mailto:sentinel@sentinelsafeguard.net">sentinel@sentinelsafeguard.net</a>
+  &middot; <strong>By appointment only</strong> — call, email, or send
+  a message, and a time is set.</p>
+  <p>
+    <a class="btn-link" href="/contact">Send a message &rarr;</a>
+    &nbsp;&nbsp;
+    <a class="btn-link" href="/report-issue">Report an issue &rarr;</a>
+  </p>
+</section>
+{% endblock %}

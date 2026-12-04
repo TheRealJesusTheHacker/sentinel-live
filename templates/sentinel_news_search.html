@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}Search Sentinel News{% endblock %}
+{% block description %}Search the full Sentinel News archive — every published announcement, threat watch, patch alert, and correction — or browse it by topic and scope.{% endblock %}
+{% block og_title %}Search Sentinel News — the full archive{% endblock %}
+{% block og_description %}Search the full Sentinel News archive, or browse published items by topic and scope.{% endblock %}
+{% block content %}
+<section class="pagehead rv">
+  <h1>Search <span class="grn">Sentinel News</span></h1>
+  <p class="sub">Every published item in the archive
+  ({{ total }} so far) — search the words, or browse by topic and
+  scope. Drafts are never listed here; if it is not published, it
+  does not exist on this page. Back to
+  <a href="/sentinel-news">the latest Sentinel News</a>.</p>
+</section>
+
+<section class="svc rv">
+  <form class="contact-form" method="get" action="/sentinel-news/search">
+    <div class="field field-wide"><label for="ns-q">Search the archive</label>
+    <input id="ns-q" name="q" type="search" maxlength="200" value="{{ q }}" placeholder="e.g. ransomware, Synology, CVE-2026-…"></div>
+    <div class="field"><label for="ns-tag">Topic</label>
+      <select id="ns-tag" name="tag">
+        <option value="">All topics</option>
+        {% for f in tag_facets %}<option value="{{ f.name }}"{% if tag == f.name %} selected{% endif %}>{{ f.name }} ({{ f.count }})</option>{% endfor %}
+      </select></div>
+    <div class="field"><label for="ns-scope">Scope</label>
+      <select id="ns-scope" name="scope">
+        <option value="">All scopes</option>
+        {% for f in scope_facets %}<option value="{{ f.name }}"{% if scope == f.name %} selected{% endif %}>{{ f.name }} ({{ f.count }})</option>{% endfor %}
+      </select></div>
+    <div class="form-foot"><button class="btn-send" type="submit">Search</button></div>
+  </form>
+  <p class="svc-what">Browse by topic:
+  {% for f in tag_facets %}<a href="/sentinel-news/search?tag={{ f.name | urlencode }}">{{ f.name }}</a> ({{ f.count }}){% if not loop.last %} &middot; {% endif %}{% endfor %}<br>
+  Browse by scope:
+  {% for f in scope_facets %}<a href="/sentinel-news/search?scope={{ f.name | urlencode }}">{{ f.name }}</a> ({{ f.count }}){% if not loop.last %} &middot; {% endif %}{% endfor %}</p>
+</section>
+
+{% if searched %}
+<section class="ins-list rv stagger-list">
+  <h2>{{ results | length }} item{{ "" if results | length == 1 else "s" }} found</h2>
+  {% for item in results %}
+  <article class="ins-card">
+    <p class="ins-date"><time datetime="{{ item.date }}">{{ item.date_long }}</time><span class="news-tag">{{ item.tag }}</span>{% if item.scope %} <span class="news-tag">{{ item.scope }}</span>{% endif %}</p>
+    <h3><a href="{{ item.url }}">{{ item.title }}</a></h3>
+    <p class="ins-dek">{{ item.summary }}</p>
+    <p><a class="btn-link" href="{{ item.url }}">Read the item &rarr;</a></p>
+  </article>
+  {% else %}
+  <p class="ins-dek"><strong>No results.</strong> Nothing published
+  matches that search yet — that is the whole answer, stated
+  plainly.</p>
+  <div class="search-suggestions">
+    <h3>Suggestions — separate from the results</h3>
+    <p class="ins-dek">These are not results; they are other ways
+    into the archive:</p>
+    <p><a class="btn-link" href="/sentinel-news/search">Clear the search and browse the whole archive &rarr;</a><br>
+    <a class="btn-link" href="/sentinel-news">Read the latest Sentinel News &rarr;</a><br>
+    <a class="btn-link" href="/insights">Browse Insights instead &rarr;</a></p>
+    <p class="ins-dek">Or try fewer words above — one or two terms
+    usually find more than a full sentence.</p>
+  </div>
+  {% endfor %}
+</section>
+{% endif %}
+
+<section class="about-contact rv">
+  <h2>Talk to Sentinel</h2>
+  <p>Kansas City, Missouri &middot; <a href="tel:+18165338418">816-533-8418</a>
+  &middot; <strong>By appointment only</strong> — call, email, or send
+  a message, and a time is set.</p>
+  <p><a class="btn-link" href="/contact">Send a message &rarr;</a></p>
+</section>
+{% endblock %}

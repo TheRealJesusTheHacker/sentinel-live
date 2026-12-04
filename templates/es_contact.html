@@ -1,0 +1,131 @@
+{% extends "base_es.html" %}
+{% block title %}Contacto{% endblock %}
+{% block description %}Contacto de Sentinel Safeguard: llama, escribe un correo o envía el formulario para ayuda de ciberseguridad y TI en Kansas City. Solo con cita previa.{% endblock %}
+{% block content %}
+<section class="pagehead rv">
+  <h1>Contacto — <span class="grn">habla con Sentinel</span></h1>
+  <p class="sub">Sentinel trabaja <strong>solo con cita previa</strong> —
+  no hay atención sin cita. Llama, escribe o envía el formulario de
+  abajo, y se fija una hora. El formulario puede llevar una fecha y
+  una franja horaria preferidas — una preferencia, no una reserva:
+  nada queda confirmado hasta que Sentinel responda y se fije una
+  hora en esa respuesta. Esta página es todas las formas de
+  contactar a la empresa, dichas con claridad.</p>
+  <nav class="svc-jump" aria-label="En esta página">
+    <a href="#message">Enviar un mensaje</a>
+    <a href="/es/reservar">Reservar una cita</a>
+    <a href="/protect-your-data#self-check">¿No sabes qué necesitas? Haz la autoevaluación</a>
+    <a href="#direct">Llama o escribe</a>
+    <a href="#what-to-include">Qué incluir</a>
+    <a href="#emergencies">Emergencias</a>
+    <a href="#after-you-write">Después de escribir</a>
+  </nav>
+</section>
+
+<section class="svc rv" id="message">
+  <p class="svc-kicker">El formulario</p>
+  <h2>Envía un mensaje</h2>
+  <p class="svc-what">Cuéntale a Sentinel qué estás construyendo,
+  qué se está rompiendo o qué te quita el sueño. El formulario de
+  abajo es el mismo que lleva la página principal, y va al mismo
+  sitio.</p>
+  <div class="contact-panel">
+    <form class="contact-form" id="contact-form">
+      <div class="field"><label for="cf-name">Tu nombre</label><input id="cf-name" name="name" type="text" autocomplete="name" required maxlength="120"></div>
+      <div class="field"><label for="cf-email">Correo electrónico</label><input id="cf-email" name="email" type="email" autocomplete="email" required maxlength="160"></div>
+      <div class="field field-wide"><label for="cf-subject">Asunto <span class="optional">(opcional)</span></label><input id="cf-subject" name="subject" type="text" maxlength="160"></div>
+      <div class="field"><label for="cf-service">¿De qué trata? <span class="optional">(opcional)</span></label><select id="cf-service" name="service"><option value="">Elige uno…</option><option value="Penetration testing">Pruebas de penetración</option><option value="Cybersecurity &amp; IT">Ciberseguridad y TI</option><option value="Security installs">Instalaciones de seguridad</option><option value="Incident response">Respuesta a incidentes</option><option value="Custom websites &amp; software">Sitios web y software a medida</option><option value="Not sure yet">Todavía no lo sé</option></select></div>
+      <div class="field"><label for="cf-pref-date">Fecha preferida <span class="optional">(opcional)</span></label><input id="cf-pref-date" name="pref_date" type="date"></div>
+      <div class="field"><label for="cf-pref-window">Hora preferida <span class="optional">(opcional)</span></label><select id="cf-pref-window" name="pref_window"><option value="">Sin preferencia</option><option value="Morning">Mañana</option><option value="Afternoon">Tarde</option><option value="Evening">Noche</option></select></div>
+      <div class="field field-wide"><label for="cf-message">Mensaje</label><textarea id="cf-message" name="message" rows="5" required maxlength="5000" placeholder="¿Qué estás construyendo, qué se está rompiendo o qué te quita el sueño?"></textarea></div>
+      {% if turnstile_enabled %}<div class="field field-wide"><div class="cf-turnstile" data-theme="dark" data-size="flexible" data-sitekey="0x4AAAAAAFuAUo_GmKdNKvjF"></div></div>{% endif %}
+      <div class="form-foot"><button class="btn-send" type="submit" id="cf-submit">Enviar mensaje</button><p class="form-status" id="cf-status" role="status" aria-live="polite"></p></div>
+      <noscript><p class="form-status">Este formulario necesita JavaScript — escribe a sentinel@sentinelsafeguard.net o llama al 816-533-8418.</p></noscript>
+    </form>
+  </div>
+</section>
+
+<section class="svc rv" id="direct">
+  <p class="svc-kicker">Directo</p>
+  <h2>Llama o escribe</h2>
+  <p class="svc-what">El formulario no es la única puerta. Contacta
+  a Sentinel directamente:</p>
+  <p class="svc-what">Para ayuda con un trabajo ya en curso, o una
+  pregunta sobre un producto, escribe a
+  <a href="mailto:sentinel@sentinelsafeguard.net">sentinel@sentinelsafeguard.net</a>
+  — la única dirección pública para todo, encargos nuevos y
+  soporte por igual; indícalo en el asunto. Algo roto ahora mismo llega más rápido como
+  <a href="/report-issue">ticket</a>: se abre sin cuenta y llega
+  directamente a Sentinel.</p>
+  <p class="svc-note">Kansas City, Misuri &middot;
+  <a href="tel:+18165338418">816-533-8418</a> &middot;
+  <a href="mailto:sentinel@sentinelsafeguard.net">sentinel@sentinelsafeguard.net</a>
+  &middot; <strong>Solo con cita previa</strong> — llama, escribe o
+  envía un mensaje, y se fija una hora.</p>
+</section>
+
+<section class="svc rv" id="what-to-include">
+  <p class="svc-kicker">Antes de escribir</p>
+  <h2>Qué incluir en tu mensaje</h2>
+  <p class="svc-what">Tres cosas hacen que un primer mensaje sea
+  fácil de atender. Ninguna tiene que ser larga, y ninguna tiene
+  que ser técnica:</p>
+  <div class="svc-cols">
+    <div>
+      <h3>Qué necesitas proteger</h3>
+      <p>El negocio, el edificio, los sistemas, los registros — con
+      tus propias palabras. «Probablemente todo» es una respuesta
+      honesta y un buen punto de partida.</p>
+    </div>
+    <div>
+      <h3>Dónde está</h3>
+      <p>Un negocio o una casa, y en qué parte del área
+      metropolitana de Kansas City se encuentra. Sentinel trabaja
+      primero en persona, así que el dónde importa tanto como el
+      qué.</p>
+    </div>
+  </div>
+  <p class="svc-what"><strong>Cualquier cosa que ya vaya mal.</strong>
+  Una cuenta bloqueada, una cámara que dejó de grabar, una máquina
+  que se comporta como si no fuera tuya — dilo con claridad. Si
+  está pasando ahora mismo, no esperes a este formulario: usa la
+  página de reportes de la nota de emergencias de abajo.</p>
+</section>
+
+<section class="svc rv" id="emergencies">
+  <p class="svc-kicker">Emergencias</p>
+  <h2>¿Algo va mal ahora mismo?</h2>
+  <p class="svc-note"><strong>Este formulario no es el canal de
+  emergencias.</strong> Si una cuenta está comprometida, una
+  máquina se comporta como si no fuera tuya, o hay datos donde no
+  deberían estar, ve directamente a la
+  <a href="/report-issue">página de reportes</a> — está abierta a
+  toda hora y llega directamente a Sentinel — y mira
+  <a href="/es/servicios#incident-response">respuesta a incidentes</a>
+  para ver cómo se desarrolla ese trabajo.</p>
+</section>
+
+<section class="svc rv" id="after-you-write">
+  <p class="svc-kicker">Siguiente paso</p>
+  <h2>Qué pasa después de que escribas</h2>
+  <p class="svc-what">El proceso completo — la primera
+  conversación, la revisión de tu entorno, el alcance por escrito
+  antes de que empiece cualquier trabajo — está explicado paso a
+  paso en <a href="/how-it-works">Cómo funciona</a>, para que
+  sepas exactamente qué pone en marcha un mensaje aquí. Y si te
+  preguntas si Sentinel acepta trabajos como el tuyo: protege
+  negocios y hogares por igual — mira
+  <a href="/who-we-protect">A quién protegemos</a>.</p>
+  <p class="svc-what">¿Prefieres fijar una hora en vez de escribir
+  primero? <a href="/es/reservar">Reserva una cita</a> — elige un
+  servicio, una fecha y una franja horaria, y Sentinel lo confirma
+  por teléfono o por correo electrónico.</p>
+  <p><a class="btn-link" href="/how-it-works">Mira cómo se desarrolla un encargo &rarr;</a>
+  &nbsp;&nbsp;
+  <a class="btn-link" href="/who-we-protect">Mira a quién protege Sentinel &rarr;</a></p>
+</section>
+{% endblock %}
+{% block scripts %}
+{% if turnstile_enabled %}<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>{% endif %}
+<script src="/static/js/contact.js?v=20261031-1"></script>
+{% endblock %}

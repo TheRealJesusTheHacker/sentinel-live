@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Onion Address{% endblock %}
+{% block description %}The official Tor onion address of Sentinel Safeguard LLC, with the PGP fingerprint and signed statement to verify it.{% endblock %}
+{% block og_title %}Sentinel Safeguard on Tor — official onion address{% endblock %}
+{% block og_description %}The official Tor onion address of Sentinel Safeguard LLC, with the PGP fingerprint and signed statement to verify it.{% endblock %}
+{% block content %}
+<section class="pagehead rv">
+  <h1>Sentinel Safeguard <span class="grn">on Tor</span></h1>
+  <p class="sub">Sentinel Safeguard LLC runs a public onion
+  service — a full mirror of this website on the Tor network,
+  for anyone who prefers to reach us privately. No account, no
+  authorization, nothing extra: open it in Tor Browser, exactly
+  like this site.</p>
+  <nav class="svc-jump" aria-label="On this page">
+    <a href="#address">The address</a>
+    <a href="#verify">Verify it</a>
+    <a href="#contents">What is on it</a>
+  </nav>
+</section>
+
+<section class="svc rv" id="address">
+  <p class="svc-kicker">Official onion address</p>
+  <h2>The address</h2>
+  <p class="svc-what"><code>http://v5bfgcjle4jgt7ie6jr7xx6my2igirxs2wq5zxgvsk54b3vavszk7had.onion/</code></p>
+  <p class="svc-what"><a href="http://v5bfgcjle4jgt7ie6jr7xx6my2igirxs2wq5zxgvsk54b3vavszk7had.onion/">Open the onion site (Tor Browser required)</a></p>
+</section>
+
+<section class="svc rv" id="verify">
+  <p class="svc-kicker">Verify</p>
+  <h2>Verify it before you trust it</h2>
+  <p class="svc-what">Onion addresses cannot be looked up in a
+  registry, so we publish the proof here:</p>
+  <ul>
+    <li>PGP key fingerprint: <code>FBC7 563D 577F 7C28 742E 84DC 9929 DA58 007C F29B</code></li>
+    <li>Signed statement: the onion site itself carries a
+    PGP-signed statement of this address at
+    <code>/onion-statement.txt</code>, and the public key at
+    <code>/sentinel-pgp-public.asc</code> on the onion site.</li>
+    <li>Rule: if an onion address does not match this page and
+    the signed statement, do not use it.</li>
+  </ul>
+</section>
+
+<section class="svc rv" id="contents">
+  <p class="svc-kicker">Contents</p>
+  <h2>What is on it</h2>
+  <p class="svc-what">Everything on sentinelsafeguard.net —
+  services, products, the Trust Center, Sentinel News, guides,
+  and the Spanish site — mirrored as fast, static pages with no
+  JavaScript, no trackers, and no cookies, refreshed daily.
+  Forms and live tools still run here on the clearnet site; the
+  onion pages say so and link back.</p>
+  <p class="svc-what">Questions:
+  <a href="mailto:sentinel@sentinelsafeguard.net">sentinel@sentinelsafeguard.net</a>
+  · (816) 533-8418 · Kansas City, Missouri · By appointment only</p>
+</section>
+{% endblock %}

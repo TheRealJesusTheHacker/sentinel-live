@@ -1,0 +1,224 @@
+{% extends "base.html" %}
+{% block title %}Security Self-Assessment{% endblock %}
+{% block description %}Sentinel Safeguard’s security self-assessment: ten plain-language questions about the basics, scored in your browser — nothing you answer leaves this page.{% endblock %}
+{% block content %}
+<section class="pagehead rv">
+  <h1>Security self-assessment — <span class="grn">ten questions, answered honestly</span></h1>
+  <p class="sub">Ten plain-language questions about the basics that
+  decide whether a bad day stays a bad day. Answer for how things
+  actually are today — not how they are supposed to be — and you get
+  a score and a short checklist built from your answers, right here
+  on the page.</p>
+  <p class="svc-note"><strong>Nothing you answer leaves this
+  page.</strong> The scoring runs in your browser, on your device.
+  Nothing is sent to Sentinel, stored, or tracked — reload the page
+  and it is gone. If you want to talk about the result, that is what
+  the <a href="/contact">contact page</a> is for, and what you share
+  there is your call.</p>
+</section>
+
+<section class="svc rv" id="self-check">
+  <p class="svc-kicker">The 10-minute self-check</p>
+  <h2>Prefer a guided walk? Ten questions, one at a time</h2>
+  <p class="svc-what">This walk asks the same ten questions as the
+  checklist below, one at a time, in plain language — most people
+  finish in about ten minutes. Answer for how things actually are
+  today. Your answers are scored in your browser, on your device:
+  nothing is sent to Sentinel, stored, or tracked — the walk's
+  script makes no network calls at all. At the end you get a plain
+  read of what is solid and what to fix first, in order.</p>
+  <noscript><p class="svc-note"><strong>The step-by-step walk
+  needs JavaScript</strong> to move between questions. Without it,
+  the same ten questions are in the full checklist below — reading
+  them needs no JavaScript at all.</p></noscript>
+  <div id="sc-walk">
+    <p class="sc-progress-line"><progress id="sc-progress" max="10" value="0"></progress>
+    <span id="sc-progress-text" role="status" aria-live="polite">Question 1 of 10</span></p>
+    <div class="sc-step" data-key="router">
+      <h3 class="sc-q">1. Has the admin password on your router or firewall been changed from the one it shipped with?</h3>
+      <p class="assess-means"><strong>&ldquo;Yes&rdquo; means:</strong> the password printed in the manual — the one anyone can look up — is no longer the password on the box that guards your network.</p>
+      <div class="sc-answers" role="group" aria-label="Answer for question 1">
+        <button type="button" class="sc-answer" data-value="yes">Yes</button>
+        <button type="button" class="sc-answer" data-value="no">No</button>
+        <button type="button" class="sc-answer" data-value="unsure">Not sure</button>
+      </div>
+    </div>
+    <div class="sc-step" data-key="updates">
+      <h3 class="sc-q">2. Do your computers and your router install updates on their own, without someone remembering to run them?</h3>
+      <p class="assess-means"><strong>&ldquo;Yes&rdquo; means:</strong> automatic updates are on for operating systems, browsers, and the router or firewall.</p>
+      <div class="sc-answers" role="group" aria-label="Answer for question 2">
+        <button type="button" class="sc-answer" data-value="yes">Yes</button>
+        <button type="button" class="sc-answer" data-value="no">No</button>
+        <button type="button" class="sc-answer" data-value="unsure">Not sure</button>
+      </div>
+    </div>
+    <div class="sc-step" data-key="backups">
+      <h3 class="sc-q">3. If every computer died tonight, could you get your files back — and have you actually tried restoring them?</h3>
+      <p class="assess-means"><strong>&ldquo;Yes&rdquo; means:</strong> backups run on their own, a copy lives somewhere an attacker in your network cannot reach, and a restore has been tested for real.</p>
+      <div class="sc-answers" role="group" aria-label="Answer for question 3">
+        <button type="button" class="sc-answer" data-value="yes">Yes</button>
+        <button type="button" class="sc-answer" data-value="no">No</button>
+        <button type="button" class="sc-answer" data-value="unsure">Not sure</button>
+      </div>
+    </div>
+    <div class="sc-step" data-key="mfa">
+      <h3 class="sc-q">4. Does signing in to email and banking ask for a second step — a code or a prompt on your phone?</h3>
+      <p class="assess-means"><strong>&ldquo;Yes&rdquo; means:</strong> multi-factor authentication is on for email, banking, and every account that matters, for every person who uses them.</p>
+      <div class="sc-answers" role="group" aria-label="Answer for question 4">
+        <button type="button" class="sc-answer" data-value="yes">Yes</button>
+        <button type="button" class="sc-answer" data-value="no">No</button>
+        <button type="button" class="sc-answer" data-value="unsure">Not sure</button>
+      </div>
+    </div>
+    <div class="sc-step" data-key="passwords">
+      <h3 class="sc-q">5. Does every person use a different password for every account, kept in a password manager?</h3>
+      <p class="assess-means"><strong>&ldquo;Yes&rdquo; means:</strong> no password is reused between accounts, and a password manager (or an equally reliable system) keeps track of them.</p>
+      <div class="sc-answers" role="group" aria-label="Answer for question 5">
+        <button type="button" class="sc-answer" data-value="yes">Yes</button>
+        <button type="button" class="sc-answer" data-value="no">No</button>
+        <button type="button" class="sc-answer" data-value="unsure">Not sure</button>
+      </div>
+    </div>
+    <div class="sc-step" data-key="wifi">
+      <h3 class="sc-q">6. Is your guest Wi-Fi a separate network from the one your work computers and records live on?</h3>
+      <p class="assess-means"><strong>&ldquo;Yes&rdquo; means:</strong> visitors and personal phones get their own network; work machines and records sit on another.</p>
+      <div class="sc-answers" role="group" aria-label="Answer for question 6">
+        <button type="button" class="sc-answer" data-value="yes">Yes</button>
+        <button type="button" class="sc-answer" data-value="no">No</button>
+        <button type="button" class="sc-answer" data-value="unsure">Not sure</button>
+      </div>
+    </div>
+    <div class="sc-step" data-key="locks">
+      <h3 class="sc-q">7. Do screens lock themselves when someone walks away, and is the network gear kept behind a locked door?</h3>
+      <p class="assess-means"><strong>&ldquo;Yes&rdquo; means:</strong> screens lock on a timer, doors and closets with network gear stay locked, and keys and codes are not shared around.</p>
+      <div class="sc-answers" role="group" aria-label="Answer for question 7">
+        <button type="button" class="sc-answer" data-value="yes">Yes</button>
+        <button type="button" class="sc-answer" data-value="no">No</button>
+        <button type="button" class="sc-answer" data-value="unsure">Not sure</button>
+      </div>
+    </div>
+    <div class="sc-step" data-key="training">
+      <h3 class="sc-q">8. Could everyone here spot a fake invoice email or a phony &ldquo;your account is locked&rdquo; message?</h3>
+      <p class="assess-means"><strong>&ldquo;Yes&rdquo; means:</strong> the people who open email and pay bills know the tells of a phishing message — and know it is safe to stop and ask.</p>
+      <div class="sc-answers" role="group" aria-label="Answer for question 8">
+        <button type="button" class="sc-answer" data-value="yes">Yes</button>
+        <button type="button" class="sc-answer" data-value="no">No</button>
+        <button type="button" class="sc-answer" data-value="unsure">Not sure</button>
+      </div>
+    </div>
+    <div class="sc-step" data-key="antivirus">
+      <h3 class="sc-q">9. Is protective software running and up to date on every computer — including the one in the back office?</h3>
+      <p class="assess-means"><strong>&ldquo;Yes&rdquo; means:</strong> every machine runs current antivirus or endpoint protection, not just most of them.</p>
+      <div class="sc-answers" role="group" aria-label="Answer for question 9">
+        <button type="button" class="sc-answer" data-value="yes">Yes</button>
+        <button type="button" class="sc-answer" data-value="no">No</button>
+        <button type="button" class="sc-answer" data-value="unsure">Not sure</button>
+      </div>
+    </div>
+    <div class="sc-step" data-key="plan">
+      <h3 class="sc-q">10. If a machine started behaving like it was not yours tomorrow morning, does everyone know the first call to make?</h3>
+      <p class="assess-means"><strong>&ldquo;Yes&rdquo; means:</strong> there is a short written plan — who to call, what to unplug, what not to touch — and people know where it is.</p>
+      <div class="sc-answers" role="group" aria-label="Answer for question 10">
+        <button type="button" class="sc-answer" data-value="yes">Yes</button>
+        <button type="button" class="sc-answer" data-value="no">No</button>
+        <button type="button" class="sc-answer" data-value="unsure">Not sure</button>
+      </div>
+    </div>
+    <div class="sc-nav">
+      <button type="button" class="btn-link sc-back" id="sc-back">&larr; Back</button>
+    </div>
+  </div>
+  <div id="sc-results" hidden>
+    <h3 id="sc-band" tabindex="-1"></h3>
+    <p class="svc-what" id="sc-count"></p>
+    <div id="sc-solid-wrap">
+      <h3>What is solid</h3>
+      <ul class="assess-list" id="sc-solid"></ul>
+    </div>
+    <div id="sc-fix-wrap">
+      <h3>Fix first, in this order</h3>
+      <ol class="assess-list" id="sc-fix"></ol>
+    </div>
+    <p class="svc-what" id="sc-all-solid" hidden>Every answer came
+    back &ldquo;yes.&rdquo; Keep the restore tests and the updates
+    honest, and walk through this again when anything changes.</p>
+    <p class="svc-what">Want a hand closing the gaps? Booking is a
+    request, not a commitment — Sentinel confirms every appointment
+    by phone or email.</p>
+    <p><a class="btn-link" href="/book">Book an appointment &rarr;</a>
+    &nbsp;&nbsp;
+    <a class="btn-link" href="#questions">See the same questions as a full checklist &rarr;</a>
+    &nbsp;&nbsp;
+    <button type="button" class="btn-link" id="sc-restart">Start the walk again</button></p>
+  </div>
+</section>
+
+<section class="svc rv" id="questions">
+  <p class="svc-kicker">The questions</p>
+  <h2>How does your business stand today?</h2>
+  <form id="assess-form" class="assess-form">
+    {% set qs = [
+      ("router", "Has the admin password on your router or firewall been changed from the one it shipped with?",
+       "The password printed in the manual — the one anyone can look up — is no longer the password on the box that guards your network."),
+      ("updates", "Do your computers and your router install updates on their own, without someone remembering?",
+       "Automatic updates are on for operating systems, browsers, and the router or firewall — nobody has to remember patch day."),
+      ("backups", "If every computer in the building died tonight, could you get your files back — and have you actually tried?",
+       "Backups run on their own, a copy lives somewhere an attacker in your network cannot reach, and a restore has been tested for real, not just scheduled."),
+      ("mfa", "Does signing in to email and banking take a second step — a code or a prompt on your phone?",
+       "Multi-factor authentication is on for email, banking, and every account that matters, for every person who uses them."),
+      ("passwords", "Does every person here use a different password for every account — ideally kept in a password manager?",
+       "No password is reused between accounts, and a password manager (or an equally reliable system) keeps track of them."),
+      ("wifi", "Is your guest Wi-Fi a separate network from the one your work computers and records live on?",
+       "Visitors and personal phones get their own network; the till, the files, and the work machines sit on another."),
+      ("locks", "Do screens lock themselves when someone walks away, and can only the right people get into the building and the server or network gear?",
+       "Screens lock on a timer, doors and closets with network gear stay locked, and keys and codes are not shared around."),
+      ("training", "Could everyone here spot a fake invoice email or a phony “your account is locked” message?",
+       "The people who open email and pay bills know the tells of a phishing message — and know it is safe to stop and ask. Try the practice round on the <a href=\"/protect-your-data#phishing-training\">phishing training page</a>."),
+      ("antivirus", "Is protective software running and current on every computer — not just most of them?",
+       "Every machine runs up-to-date antivirus or endpoint protection, including the one in the back office nobody thinks about."),
+      ("plan", "If you found a machine behaving like it was not yours at 9 a.m. tomorrow, does everyone know the first call to make?",
+       "There is a short written plan — who to call, what to unplug, what not to touch — and the people here know where it is."),
+    ] %}
+    {% for key, question, yes_means in qs %}
+    <fieldset class="assess-q" data-key="{{ key }}">
+      <legend>{{ loop.index }}. {{ question }}</legend>
+      <p class="assess-means"><strong>“Yes” means:</strong> {{ yes_means | safe }}</p>
+      <div class="assess-opts" role="radiogroup" aria-label="Question {{ loop.index }}">
+        <label><input type="radio" name="q-{{ key }}" value="yes"> Yes</label>
+        <label><input type="radio" name="q-{{ key }}" value="partly"> Partly</label>
+        <label><input type="radio" name="q-{{ key }}" value="no"> No</label>
+        <label><input type="radio" name="q-{{ key }}" value="unsure"> Not sure</label>
+      </div>
+    </fieldset>
+    {% endfor %}
+    <div class="form-foot">
+      <button class="btn-send" type="submit" id="assess-submit">See my score</button>
+      <p class="form-status" id="assess-status" role="status" aria-live="polite"></p>
+    </div>
+  </form>
+</section>
+
+<section class="svc rv" id="results" hidden>
+  <p class="svc-kicker">Your result</p>
+  <h2>Score: <span id="assess-score" class="grn"></span> / 100</h2>
+  <p class="svc-what" id="assess-verdict"></p>
+  <h3>Your checklist — start at the top</h3>
+  <ul class="assess-list" id="assess-list"></ul>
+  <p class="svc-what" id="assess-clean" hidden>Every question came
+  back “yes.” Keep the restore tests and the updates honest, and
+  re-run this check when anything in the business changes.</p>
+  <p class="svc-what">One page to keep:
+  <a href="/assets/kc-business-security-basics.pdf" download>The KC
+  Business Security Basics checklist (PDF)</a> — the same basics on
+  one printable page.</p>
+  <p><a class="btn-link" href="/contact">Talk to Sentinel about the gaps &rarr;</a>
+  &nbsp;&nbsp;
+  <a class="btn-link" href="/protect-your-data#phishing-training">Practice spotting phishing &rarr;</a>
+  &nbsp;&nbsp;
+  <a class="btn-link" href="/insights/ten-questions-answered-honestly">What the ten questions are really asking &rarr;</a></p>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="/static/js/assessment.js?v=20261031-1"></script>
+<script src="/static/js/self-check.js?v=20261031-1"></script>
+{% endblock %}

@@ -1,0 +1,76 @@
+{% extends "base_es.html" %}
+{% block title %}Estado de los servicios{% endblock %}
+{% block description %}Si los servicios públicos de Sentinel Safeguard están respondiendo ahora — sitio web, Academy, demo, Command y correo — con una revisión cada diez minutos.{% endblock %}
+{% block og_title %}Estado de los servicios — Sentinel Safeguard{% endblock %}
+{% block og_description %}Si los servicios públicos de Sentinel Safeguard están respondiendo ahora mismo, desde una comprobación independiente que se ejecuta cada diez minutos.{% endblock %}
+{% block content %}
+<section class="pagehead rv">
+  <p class="svc-kicker">Estado de los servicios &middot; Sentinel Safeguard</p>
+  <h1>¿Están <span class="grn">respondiendo</span> los servicios de Sentinel?</h1>
+  <p class="sub">Un comprobador independiente, en otra máquina,
+  revisa estos servicios públicos cada diez minutos. Esta página
+  muestra la última comprobación publicada: si cada servicio está
+  respondiendo y cuándo se comprobó por última vez. Aquí no se
+  publica nada más: ni direcciones, ni detalle de las pruebas, ni
+  datos internos.</p>
+</section>
+
+<section class="svc rv">
+  {% if not public_status.available %}
+  <h2>La información de estado no está disponible ahora mismo</h2>
+  <p class="svc-what">La última comprobación no ha llegado a esta
+  página, así que no se muestra el estado de ningún servicio en
+  lugar de inventarlo. Es muy posible que los servicios estén
+  bien: simplemente, esta página no tiene nada verdadero que decir
+  en este momento. Para algo urgente, llama al
+  <a href="tel:+18165338418">816-533-8418</a> o escribe a
+  <a href="mailto:sentinel@sentinelsafeguard.net">sentinel@sentinelsafeguard.net</a>.</p>
+  {% else %}
+  <p class="svc-what">Última comprobación:
+  <strong>{{ public_status.checked_long }}</strong> (hora central).
+  {% if public_status.stale %}<strong>Esta comprobación es más
+  antigua de lo debido, así que trata los estados de abajo como
+  los últimos conocidos, no como la verdad actual, hasta que
+  llegue una comprobación más reciente.</strong>{% endif %}
+  {% if public_status.all_up %}Todos los servicios de abajo
+  estaban respondiendo en esa comprobación.{% else %}Al menos un
+  servicio de abajo no estaba respondiendo en esa comprobación:
+  se muestra tal como se encontró, sin adornos.{% endif %}</p>
+  <div class="tablewrap">
+  <table class="status-table">
+    <thead><tr><th scope="col">Servicio</th>
+    <th scope="col">En la última comprobación</th></tr></thead>
+    <tbody>
+    {% for row in public_status.rows %}
+      <tr>
+        <td>{{ row.label }}</td>
+        <td>{% if row.up %}<span class="badge ok">Respondiendo</span>{% else %}<span class="badge error">Sin respuesta</span>{% endif %}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  <p class="svc-what">La comprobación de entrega de correo
+  confirma que el correo enviado a Sentinel llega de verdad:
+  vigila el camino de entrega, no solo la puerta principal del
+  servidor de correo. La salud del conjunto es la autocomprobación
+  del propio conjunto (cosas como la caducidad de certificados y
+  la frescura de las copias de seguridad), y aquí se muestra solo
+  como respondiendo o no.</p>
+  {% endif %}
+  <p class="svc-what">El historial más largo — disponibilidad en
+  las últimas 24 horas, 7, 30 y 90 días — está en el
+  <a href="/es/confianza">registro de disponibilidad del Centro de
+  Confianza</a>, al que alimentan las comprobaciones de esta
+  página.</p>
+</section>
+
+<section class="about-contact rv">
+  <h2>¿Algo no te funciona?</h2>
+  <p>Kansas City, Missouri &middot; <a href="tel:+18165338418">816-533-8418</a>
+  &middot; <strong>Solo con cita previa</strong></p>
+  <p><a class="btn-link" href="/report-issue">Reportar un problema &rarr;</a>
+  &nbsp;&nbsp;
+  <a class="btn-link" href="/es/reservar">Reservar una cita &rarr;</a></p>
+</section>
+{% endblock %}

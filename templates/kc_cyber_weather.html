@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+{% block title %}KC Cyber Weather{% endblock %}
+{% block description %}KC Cyber Weather: this week's cyber risk for the Kansas City metro in plain English — Sentinel's DEFCON posture, the latest scam alerts, one protective step.{% endblock %}
+{% block og_title %}KC Cyber Weather — Kansas City cyber risk in plain English{% endblock %}
+{% block og_description %}A plain-English weekly picture of cyber risk for Kansas City metro businesses and homes, built from Sentinel Safeguard's own published posture and alerts.{% endblock %}
+{% block content %}
+<section class="pagehead rv">
+  <h1>KC <span class="grn">Cyber Weather</span></h1>
+  <p class="sub">This week&rsquo;s cyber risk for the Kansas City
+  metro, in plain English. Like a weather report, most weeks are
+  unremarkable — this page exists so the week that is not, is not
+  a surprise. Everything here is drawn from what Sentinel already
+  publishes: its two DEFCON levels, the Kansas City scam alerts,
+  and Kansas City items on Sentinel News. Nothing is added from
+  outside, and nothing is made up to fill space. The same
+  seven days, gathered as one weekly picture — the week&rsquo;s
+  Kansas City items beside the week&rsquo;s readings — live on
+  <a href="/kc-cyber-week">KC Cyber Week</a>.</p>
+</section>
+
+{% include "_morning_brief.html" %}
+
+<section class="tl-panel rv">
+  <h2>Current posture</h2>
+  {% if cyber_defcon or geo_defcon %}
+  <ul class="tl-input-list">
+    {% if cyber_defcon %}<li>Cyber DEFCON: <strong class="tl-lvl tl-lvl-{{ 6 - cyber_defcon.defcon }}"><span data-roll="{{ cyber_defcon.defcon }}">{{ cyber_defcon.defcon }}</span> &mdash; {{ cyber_defcon.name }}</strong> &middot; {% if cyber_defcon_stale %}last computed <time datetime="{{ cyber_defcon.computed_at }}">{{ cyber_defcon.computed_at|ct_time }}</time> &mdash; treat as out of date{% else %}updated <time datetime="{{ cyber_defcon.computed_at }}">{{ cyber_defcon.computed_at|ct_time }}</time>{% endif %} &middot; <a href="/operations#cyber-defcon">how this level is set</a></li>{% endif %}
+    {% if geo_defcon %}<li>Geopolitical DEFCON (estimate): <strong class="tl-lvl tl-lvl-{{ 6 - geo_defcon.defcon }}"><span data-roll="{{ geo_defcon.defcon }}">{{ geo_defcon.defcon }}</span> &mdash; {{ geo_defcon.name }}</strong> &middot; {% if geo_defcon_stale %}last computed <time datetime="{{ geo_defcon.computed_at }}">{{ geo_defcon.computed_at|ct_time }}</time> &mdash; treat as out of date{% else %}updated <time datetime="{{ geo_defcon.computed_at }}">{{ geo_defcon.computed_at|ct_time }}</time>{% endif %} &middot; <a href="/operations#geopolitical">how this estimate is set</a></li>{% endif %}
+  </ul>
+  <p>In plain English: DEFCON 5 (ROUTINE) is a quiet picture and
+  DEFCON 1 (SEVERE) is the worst — the smaller the number, the
+  more serious the picture. The cyber level is computed from
+  public inputs (CISA&rsquo;s known-exploited-vulnerabilities
+  catalog, Sentinel News threat reporting, and DShield attacking
+  sources). The geopolitical level is Sentinel&rsquo;s
+  open-source estimate — the official U.S. DEFCON level is
+  classified and is not published.</p>
+  {% else %}
+  <p>The current levels are being computed — the first readings
+  land once the feeds have reported in. The
+  <a href="/operations#cyber-defcon">Cyber DEFCON</a> and
+  <a href="/operations#geopolitical">Geopolitical DEFCON</a> pages
+  show each level as soon as it is set.</p>
+  {% endif %}
+</section>
+
+<section class="rv">
+  <h2>Latest KC scam alerts</h2>
+  {% if kc_items %}
+  <div class="ins-list stagger-list">
+    {% for item in kc_items %}
+    <article class="ins-card">
+      <p class="ins-date"><time datetime="{{ item.date }}">{{ item.date_long }}</time><span class="news-tag">{{ item.tag }}</span></p>
+      <h3><a href="{{ item.url }}">{{ item.title }}</a></h3>
+      <p class="ins-dek">{{ item.summary }}</p>
+      {% if item.source_name %}<p class="ins-dek">Source: {{ item.source_name }}</p>{% endif %}
+      <p><a class="btn-link" href="{{ item.url }}">Read the alert &rarr;</a></p>
+    </article>
+    {% endfor %}
+  </div>
+  <p><a class="btn-link" href="/kc-scam-alerts">All KC Scam Alerts &rarr;</a></p>
+  {% else %}
+  <p>No alerts posted yet. Alerts appear here when a Kansas
+  City&ndash;area scam or fraud warning is published on Sentinel
+  News — see the <a href="/kc-scam-alerts">KC Scam Alerts</a>
+  page. Nothing posted means nothing new has been flagged for
+  the Kansas City metro.</p>
+  {% endif %}
+</section>
+
+{% if kc_headlines %}
+<section class="rv">
+  <h2>More Kansas City items from Sentinel News</h2>
+  <div class="ins-list stagger-list">
+    {% for item in kc_headlines %}
+    <article class="ins-card">
+      <p class="ins-date"><time datetime="{{ item.date }}">{{ item.date_long }}</time><span class="news-tag">{{ item.tag }}</span></p>
+      <h3><a href="{{ item.url }}">{{ item.title }}</a></h3>
+      <p class="ins-dek">{{ item.summary }}</p>
+      <p><a class="btn-link" href="{{ item.url }}">Read the item &rarr;</a></p>
+    </article>
+    {% endfor %}
+  </div>
+  <p><a class="btn-link" href="/sentinel-news">All Sentinel News &rarr;</a></p>
+</section>
+{% endif %}
+
+{% if weather_history and weather_history.rows %}
+<section class="tl-panel rv">
+  <h2>Readings history</h2>
+  <p>Every daily reading Sentinel has recorded, charted over
+  time — the green line is the Cyber DEFCON, the white line is
+  the Geopolitical DEFCON estimate. DEFCON 1 (SEVERE) is the
+  worst, so it sits at the top: a line climbing is a worsening
+  picture. Readings are recorded daily and kept from
+  <time datetime="{{ weather_history.since }}">{{ weather_history.since_long }}</time>
+  — that is the true start of the record; nothing before it is
+  reconstructed or filled in.</p>
+  {{ weather_chart | safe }}
+  <ul class="tl-input-list">
+    <li>Cyber DEFCON — the green line</li>
+    <li>Geopolitical DEFCON (estimate) — the white line</li>
+  </ul>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th scope="col">Date</th><th scope="col">Cyber DEFCON</th><th scope="col">Geopolitical DEFCON (est.)</th></tr></thead>
+    <tbody>
+    {% for row in weather_history.rows | reverse %}
+      <tr><td><time datetime="{{ row.date }}">{{ row.date_long }}</time></td>
+      <td>{% if row.cyber %}{{ row.cyber }} &mdash; {{ row.cyber_name }}{% else %}—{% endif %}</td>
+      <td>{% if row.geo %}{{ row.geo }} &mdash; {{ row.geo_name }}{% else %}—{% endif %}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</section>
+{% endif %}
+
+<section class="tl-panel rv">
+  <h2>Fix of the week</h2>
+  <h3>{{ fix.title }}</h3>
+  <p>{{ fix.body }}</p>
+</section>
+
+<section class="tl-panel rv" id="embed">
+  <h2>Put KC Cyber Weather on your own site</h2>
+  <p>This page also comes as a small free widget you can embed
+  on your own website — it shows the same DEFCON levels and the
+  latest Kansas City scam alert shown here, refreshes itself,
+  sets no cookies, and runs no tracking. Copy this snippet into
+  your page where the widget should appear:</p>
+  <pre><code>&lt;iframe src="https://sentinelsafeguard.net/widget/kc-weather" width="360" height="320" title="KC Cyber Weather — Sentinel Safeguard" loading="lazy"&gt;&lt;/iframe&gt;</code></pre>
+  <p>One line of guidance: place it somewhere your readers will
+  actually see it before trouble starts — a resources or
+  community page beats a footer nobody scrolls to.</p>
+  <p><a class="btn-link" href="/get-the-widget">Get the Widget — live preview, the Spanish snippet, and the terms &rarr;</a></p>
+</section>
+
+{% include "_reader_cta.html" %}
+
+<section class="about-contact rv">
+  <h2>Prefer to book it?</h2>
+  <p>Sentinel works by appointment only in the Kansas City metro.
+  <a class="btn-link" href="/book">Book an appointment &rarr;</a>
+  &nbsp;&nbsp;
+  <a class="btn-link" href="/protect-your-data#self-check">Run the free self-assessment &rarr;</a></p>
+</section>
+{% endblock %}

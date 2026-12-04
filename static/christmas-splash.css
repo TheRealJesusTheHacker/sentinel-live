@@ -1,0 +1,136 @@
+/* Sentinel Christmas splash — living scene engine (shared, all directions).
+   Built to the Thanksgiving v4 standard: layered parallax band plates,
+   DOM living layer, logo flash front-and-center (mix-blend screen),
+   greeting letter-built center-bottom. Palette: #060806 / emerald /
+   white ONLY. Direction C3 carries ONE labeled exception (hearth fire
+   amber, scoped to .xm-glow--warm / .xm-ember inside that build only).
+   Timing family (v4): flash 4.5s, greeting 7.25s + 45ms stagger,
+   fade 9.8s / hard release 10.6s / watchdog 12s (JS timers). */
+.xm-splash{position:fixed;inset:0;z-index:2000;background:#060806;overflow:hidden;
+  font-family:Archivo,'Segoe UI',Arial,sans-serif;opacity:1;transition:opacity .8s ease;
+  -webkit-tap-highlight-color:transparent}
+.xm-splash.xm-exit{opacity:0;pointer-events:none}
+.xm-stage{position:absolute;inset:0;overflow:hidden;background:#060806}
+.xm-field{position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(120% 90% at 50% 30%,rgba(0,230,118,.10) 0%,rgba(0,230,118,.03) 42%,transparent 70%),
+             radial-gradient(90% 70% at 50% 110%,rgba(190,255,220,.05) 0%,transparent 60%);
+  animation:xmBreathe 9s ease-in-out infinite alternate}
+@keyframes xmBreathe{from{opacity:.75}to{opacity:1}}
+.xm-card{position:absolute;inset:0;overflow:hidden;container-type:size;
+  box-shadow:inset 0 0 18vmax rgba(0,0,0,.55);animation:xmCardGlow 6s ease-in-out infinite alternate}
+@keyframes xmCardGlow{from{box-shadow:inset 0 0 18vmax rgba(0,0,0,.55),inset 0 0 4vmax rgba(0,230,118,.05)}
+  to{box-shadow:inset 0 0 16vmax rgba(0,0,0,.5),inset 0 0 5vmax rgba(0,230,118,.10)}}
+.xm-band{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;will-change:transform}
+.xm-band--bg{animation:xmPushBg 12s cubic-bezier(.25,.6,.3,1) both}
+.xm-band--mid{animation:xmPushMid 12s cubic-bezier(.25,.6,.3,1) both}
+.xm-band--fg{animation:xmPushFg 12s cubic-bezier(.25,.6,.3,1) both}
+@keyframes xmPushBg{from{transform:scale(1.05)}to{transform:scale(1.13)}}
+@keyframes xmPushMid{from{transform:scale(1.02) translateY(0)}to{transform:scale(1.09) translateY(-.6%)}}
+@keyframes xmPushFg{from{transform:scale(1.0) translateY(0)}to{transform:scale(1.05) translateY(-1.2%)}}
+.xm-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.xm-exposure{position:absolute;inset:0;background:#000;opacity:.55;pointer-events:none;animation:xmExposure 1.6s ease-out both}
+@keyframes xmExposure{from{opacity:.55}to{opacity:0}}
+.xm-sheen{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;opacity:0;
+  background:linear-gradient(100deg,transparent 40%,rgba(220,255,235,.10) 50%,transparent 60%);
+  background-size:280% 100%;background-position:130% 0;animation:xmSheen 7.5s ease-in-out 1.2s infinite}
+@keyframes xmSheen{0%{background-position:130% 0;opacity:0}12%{opacity:1}32%{background-position:-40% 0;opacity:0}100%{background-position:-40% 0;opacity:0}}
+.xm-moonh{position:absolute;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;mix-blend-mode:screen;
+  background:radial-gradient(circle,rgba(240,255,246,.22) 0%,rgba(200,240,215,.07) 45%,transparent 68%);
+  animation:xmMoonPulse 7s ease-in-out infinite alternate}
+@keyframes xmMoonPulse{from{opacity:.7;transform:translate(-50%,-50%) scale(1)}to{opacity:1;transform:translate(-50%,-50%) scale(1.05)}}
+.xm-glow{position:absolute;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;mix-blend-mode:screen;
+  background:radial-gradient(circle,rgba(0,230,118,.34) 0%,rgba(0,230,118,.10) 45%,transparent 68%)}
+.xm-glow--soft{background:radial-gradient(circle,rgba(0,230,118,.16) 0%,rgba(0,230,118,.05) 45%,transparent 68%)}
+.xm-glow--white{background:radial-gradient(circle,rgba(245,255,249,.30) 0%,rgba(220,250,232,.08) 45%,transparent 68%)}
+/* C3 labeled exception only: hearth-fire amber */
+.xm-glow--warm{background:radial-gradient(circle,rgba(255,178,84,.42) 0%,rgba(255,140,40,.14) 45%,transparent 68%)}
+.xm-flicker{animation:xmFlicker 1.6s ease-in-out infinite alternate}
+@keyframes xmFlicker{from{opacity:.72}to{opacity:1}}
+.xm-mist{position:absolute;left:-20%;width:140%;height:26%;pointer-events:none;mix-blend-mode:screen;opacity:.5;
+  background:radial-gradient(60% 100% at 50% 50%,rgba(215,245,226,.13) 0%,transparent 70%)}
+.xm-mist--a{bottom:16%;animation:xmMistA 26s ease-in-out infinite alternate}
+.xm-mist--b{bottom:30%;animation:xmMistB 38s ease-in-out infinite alternate}
+@keyframes xmMistA{from{transform:translateX(-4%)}to{transform:translateX(4%)}}
+@keyframes xmMistB{from{transform:translateX(3%)}to{transform:translateX(-3%)}}
+.xm-smoke{position:absolute;width:9%;aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none;mix-blend-mode:screen}
+.xm-smoke i{position:absolute;inset:0;border-radius:50%;display:block;
+  background:radial-gradient(circle,rgba(235,248,240,.20) 0%,transparent 65%);animation:xmSmokeRise 7s linear infinite}
+.xm-smoke i:nth-child(2){animation-delay:2.3s}.xm-smoke i:nth-child(3){animation-delay:4.6s}
+@keyframes xmSmokeRise{0%{transform:translate(0,0) scale(.5);opacity:0}18%{opacity:.8}
+  100%{transform:translate(38%,-190%) scale(1.7);opacity:0}}
+.xm-aurora{position:absolute;left:-10%;top:-6%;width:120%;height:52%;pointer-events:none;mix-blend-mode:screen;opacity:.5;
+  background:linear-gradient(100deg,transparent 5%,rgba(0,230,118,.14) 30%,rgba(120,255,190,.20) 50%,rgba(0,230,118,.12) 70%,transparent 95%);
+  filter:blur(6px);animation:xmAurora 11s ease-in-out infinite alternate}
+@keyframes xmAurora{from{transform:translateX(-2%) skewX(-4deg);opacity:.35}to{transform:translateX(2%) skewX(3deg);opacity:.6}}
+.xm-star{position:absolute;border-radius:50%;background:#f4fff8;pointer-events:none;animation:xmTwinkle 3s ease-in-out infinite alternate}
+@keyframes xmTwinkle{from{opacity:.25}to{opacity:.95}}
+.xm-snow,.xm-winsnow,.xm-embers{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.xm-flake{position:absolute;top:-4%;border-radius:50%;background:#fff;display:block;will-change:transform}
+.xm-flake i{display:block;width:100%;height:100%;border-radius:50%;background:inherit;animation:xmSway 2.8s ease-in-out infinite alternate}
+.xm-flake--far{opacity:.45}.xm-flake--mid{opacity:.75}.xm-flake--near{opacity:.95;filter:blur(.6px)}
+@keyframes xmFall{from{transform:translate3d(0,-6%,0)}to{transform:translate3d(2.2%,108vh,0)}}
+@keyframes xmSway{from{transform:translateX(-9px)}to{transform:translateX(9px)}}
+.xm-ember{position:absolute;border-radius:50%;display:block;pointer-events:none;mix-blend-mode:screen;
+  background:radial-gradient(circle,rgba(255,196,100,.95) 0%,rgba(255,140,40,.35) 55%,transparent 75%);
+  animation:xmEmberRise 4.4s linear infinite}
+@keyframes xmEmberRise{0%{transform:translate(0,0) scale(1);opacity:0}12%{opacity:.95}
+  100%{transform:translate(14px,-17vh) scale(.35);opacity:0}}
+.xm-brand{position:absolute;top:3.4%;left:0;right:0;z-index:6;text-align:center;pointer-events:none;
+  font-size:2.05cqw;letter-spacing:.34em;text-indent:.34em;font-weight:600;color:rgba(240,255,246,.92);
+  text-shadow:0 1px 14px rgba(0,0,0,.8);animation:xmBrandIn 1.4s ease .3s both}
+@keyframes xmBrandIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.xm-dim{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:5}
+.xm-flash-on .xm-dim{animation:xmDim 2.2s linear both}
+@keyframes xmDim{0%{opacity:0}18%{opacity:.38}70%{opacity:.38}100%{opacity:0}}
+.xm-flash{position:absolute;inset:0;z-index:8;display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:0}
+.xm-flash__bloom{position:absolute;left:50%;top:48.3%;width:66%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(circle,rgba(190,255,215,.5) 0%,rgba(0,230,118,.16) 45%,transparent 68%);mix-blend-mode:screen;opacity:0}
+.xm-ring{position:absolute;left:50%;top:48.3%;width:12%;aspect-ratio:1;border:2px solid rgba(210,255,228,.85);border-radius:50%;
+  transform:translate(-50%,-50%) scale(.25);opacity:0;mix-blend-mode:screen;pointer-events:none}
+.xm-flash__box{position:relative;height:70%;aspect-ratio:390/475;margin-top:-3%;transform:scale(1.17)}
+.xm-flash__img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.xm-flash__img--a,.xm-flash__img--b{opacity:0}
+.xm-flash__box::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;
+  background:linear-gradient(105deg,transparent 42%,rgba(225,255,238,.5) 50%,transparent 58%);
+  background-size:280% 100%;background-position:130% 0}
+.xm-flash.is-flash{animation:xmLogoEnv 2.05s linear both}
+.xm-flash.is-flash .xm-flash__bloom{animation:xmBloom 2.05s linear both}
+.xm-flash.is-flash .xm-ring--a{animation:xmRing .9s cubic-bezier(.2,.6,.3,1) both}
+.xm-flash.is-flash .xm-ring--b{animation:xmRing .9s cubic-bezier(.2,.6,.3,1) .14s both}
+.xm-flash.is-flash .xm-flash__box{animation:xmLogoPunch 2.05s linear both}
+.xm-flash.is-flash .xm-flash__box::after{animation:xmShimmer .95s ease .45s both}
+.xm-flash.is-flash .xm-flash__img--base{animation:xmFlashBase 2.05s linear both}
+.xm-flash.is-flash .xm-flash__img--a{animation:xmFlashSliceA 2.05s linear both}
+.xm-flash.is-flash .xm-flash__img--b{animation:xmFlashSliceB 2.05s linear both}
+@keyframes xmLogoEnv{0%{opacity:0}10%{opacity:1}78%{opacity:1}100%{opacity:0}}
+@keyframes xmBloom{0%{opacity:0;transform:translate(-50%,-50%) scale(.7)}22%{opacity:.95;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.12)}}
+@keyframes xmRing{0%{opacity:.9;transform:translate(-50%,-50%) scale(.25)}100%{opacity:0;transform:translate(-50%,-50%) scale(2.6)}}
+@keyframes xmLogoPunch{0%{transform:scale(1.32);filter:brightness(2.1)}16%{transform:scale(1.15);filter:brightness(1.35)}30%{transform:scale(1.17);filter:brightness(1.1)}100%{transform:scale(1.17);filter:brightness(1)}}
+@keyframes xmShimmer{0%{background-position:130% 0;opacity:0}25%{opacity:1}100%{background-position:-40% 0;opacity:0}}
+@keyframes xmFlashBase{0%{opacity:0}8%{opacity:1}80%{opacity:1}100%{opacity:0}}
+@keyframes xmFlashSliceA{0%,12%{opacity:0}16%{opacity:.85;transform:translate(-7px,0);clip-path:inset(16% 0 62% 0)}24%{opacity:.6;transform:translate(4px,0);clip-path:inset(16% 0 62% 0)}32%,100%{opacity:0}}
+@keyframes xmFlashSliceB{0%,20%{opacity:0}24%{opacity:.85;transform:translate(6px,0);clip-path:inset(58% 0 19% 0)}32%{opacity:.55;transform:translate(-3px,0);clip-path:inset(58% 0 19% 0)}40%,100%{opacity:0}}
+.xm-greet{position:absolute;left:0;right:0;bottom:5.2%;z-index:10;margin:0;text-align:center;pointer-events:none;
+  font-family:Georgia,'Times New Roman',serif;font-size:5.4cqw;font-weight:700;letter-spacing:.16em;text-indent:.16em;
+  color:#eafff3;visibility:hidden;text-shadow:0 2px 18px rgba(0,0,0,.85)}
+.xm-greet::before{content:"";position:absolute;left:12%;right:12%;top:-38%;bottom:-38%;z-index:-1;
+  background:radial-gradient(60% 100% at 50% 50%,rgba(0,0,0,.5) 0%,transparent 72%)}
+.xm-greet.is-on{visibility:visible;animation:xmGreetGlow 3.4s ease-in-out 8.8s infinite alternate}
+@keyframes xmGreetGlow{from{text-shadow:0 2px 18px rgba(0,0,0,.85),0 0 12px rgba(0,230,118,.25)}to{text-shadow:0 2px 18px rgba(0,0,0,.85),0 0 26px rgba(0,230,118,.5)}}
+.xm-greet__ch{display:inline-block;opacity:0;background:linear-gradient(180deg,#f2fff7 0%,#a9f6cb 55%,#00e676 105%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#eafff3}
+.xm-greet.is-on .xm-greet__ch{animation:xmGreetIn .38s cubic-bezier(.22,.61,.21,1) both}
+@keyframes xmGreetIn{from{opacity:0;transform:translateY(14px) scale(.92)}to{opacity:1;transform:none}}
+.xm-greet__sp{display:inline-block;width:.3em}
+.xm-skip{position:absolute;right:14px;bottom:10px;z-index:11;margin:0;font-size:11px;letter-spacing:.16em;
+  text-transform:uppercase;color:#d7e0d8;opacity:.55;pointer-events:none}
+/* Reduced motion: static poster + static greeting, NO flash, NO particles */
+.xm-splash.xm-reduced .xm-band,.xm-splash.xm-reduced .xm-snow,.xm-splash.xm-reduced .xm-winsnow,
+.xm-splash.xm-reduced .xm-embers,.xm-splash.xm-reduced .xm-flash,.xm-splash.xm-reduced .xm-mist,
+.xm-splash.xm-reduced .xm-smoke,.xm-splash.xm-reduced .xm-aurora,.xm-splash.xm-reduced .xm-star{display:none!important}
+.xm-splash.xm-reduced .xm-greet{visibility:visible}
+.xm-splash.xm-reduced .xm-greet__ch{opacity:1;animation:none}
+.xm-splash.xm-reduced *{animation-duration:.01s!important;animation-iteration-count:1!important}
+@media (prefers-reduced-motion:reduce){
+  .xm-band,.xm-flake,.xm-ember,.xm-mist,.xm-smoke i,.xm-aurora,.xm-star{animation:none!important}
+}

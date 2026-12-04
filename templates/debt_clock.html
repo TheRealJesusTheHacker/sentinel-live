@@ -1,0 +1,164 @@
+{% extends "base.html" %}
+{% block title %}US Debt Clock | Live Intel{% endblock %}
+{% block description %}The United States national debt, debt per citizen and per taxpayer, federal revenue, spending and deficit — every figure from an official source, labeled.{% endblock %}
+{% block og_title %}US Debt Clock — Live Intel{% endblock %}
+{% block og_description %}The national debt and the federal books, rebuilt from Treasury, World Bank, BLS and Trustees Report data — every figure sourced and dated.{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="/static/intel-pages.css?v=20261115-1">
+{% endblock %}
+{% block content %}
+<section class="pagehead rv">
+  <h1>US Debt <span class="grn">Clock</span></h1>
+  <p class="sub">The federal books at a glance. Every figure on this
+  page comes from an official source — the US Treasury, the Bureau
+  of Labor Statistics, the World Bank, the IRS, and the Social
+  Security and Medicare Trustees — and carries its source and
+  as-of date with it.</p>
+  <p class="svc-note"><strong>How to read the ticking numbers:</strong>
+  official figures publish daily, monthly, or yearly — never
+  second-by-second. The counters advance each figure at the pace
+  its own official history implies (the note under the national
+  debt says exactly how its pace was derived). Treat every number
+  here as a modeled estimate between official releases, not a
+  live Treasury feed.</p>
+</section>
+
+{% if snap.figures %}
+{% set hero = snap.figures[0] %}
+<section class="svc rv">
+  <div class="dc-hero">
+    <span class="dc-label">{{ hero.label }}</span>
+    <span class="dc-value dc-hero-value"{% if hero.rate %} data-dc-base="{{ hero.value }}" data-dc-rate="{{ hero.rate }}" data-dc-dec="{{ hero.decimals }}"{% endif %}>${{ "{:,.0f}".format(hero.value) }}</span>
+    <span class="dc-src">{{ hero.source }} · as of {{ hero.asof }}</span>
+    {% if hero.note %}<span class="dc-note">{{ hero.note }}</span>{% endif %}
+  </div>
+  {% if snap.debt_gdp %}
+  <p class="dc-gdp">That is <strong>{{ "%.1f"|format(snap.debt_gdp) }}%</strong>
+  of US gross domestic product (${{ "{:,.0f}".format(snap.gdp.value) }},
+  World Bank, {{ snap.gdp.year }}).</p>
+  {% endif %}
+</section>
+
+<section class="svc rv">
+  <div class="dc-grid">
+    {% for f in snap.figures[1:] %}
+    <div class="dc-fig">
+      <span class="dc-label">{{ f.label }}</span>
+      <span class="dc-value"{% if f.rate %} data-dc-base="{{ f.value }}" data-dc-rate="{{ f.rate }}" data-dc-dec="{{ f.decimals }}"{% endif %}>${{ "{:,.0f}".format(f.value) if f.decimals == 0 else "{:,.2f}".format(f.value) }}</span>
+      <span class="dc-src">{{ f.source }} · as of {{ f.asof }}</span>
+      {% if f.note %}<span class="dc-note">{{ f.note }}</span>{% endif %}
+    </div>
+    {% endfor %}
+    {% if snap.population %}
+    <div class="dc-fig">
+      <span class="dc-label">US Population</span>
+      <span class="dc-value">{{ "{:,.0f}".format(snap.population.value) }}</span>
+      <span class="dc-src">World Bank · {{ snap.population.year }}</span>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endif %}
+
+{% if snap.functions %}
+<section class="svc rv">
+  <h2 class="mkt-h">Largest budget items — FY{{ snap.functions_fy }} (final)</h2>
+  <div class="dc-items">
+    {% for fn in snap.functions %}
+    <div class="dc-item">
+      <span class="dc-item-name">{{ fn.name }}</span>
+      <span class="dc-item-amt">${{ "{:,.0f}".format(fn.amount) }}</span>
+    </div>
+    {% endfor %}
+  </div>
+  <p class="mkt-src">US Treasury, Monthly Treasury Statement —
+  net outlays by budget function for the fiscal year ended
+  September 30, {{ snap.functions_fy }}.</p>
+</section>
+{% endif %}
+
+{% if snap.labor %}
+<section class="svc rv">
+  <h2 class="mkt-h">The workforce</h2>
+  <div class="dc-grid">
+    <div class="dc-fig">
+      <span class="dc-label">Labor force</span>
+      <span class="dc-value">{{ "{:,.0f}".format(snap.labor.force) }}</span>
+      <span class="dc-src">Bureau of Labor Statistics · {{ snap.labor.asof }}</span>
+    </div>
+    <div class="dc-fig">
+      <span class="dc-label">Employed</span>
+      <span class="dc-value">{{ "{:,.0f}".format(snap.labor.employed) }}</span>
+      <span class="dc-src">Bureau of Labor Statistics · {{ snap.labor.asof }}</span>
+    </div>
+    <div class="dc-fig">
+      <span class="dc-label">Unemployed</span>
+      <span class="dc-value">{{ "{:,.0f}".format(snap.labor.unemployed) }}</span>
+      <span class="dc-src">Bureau of Labor Statistics · {{ snap.labor.asof }}</span>
+    </div>
+    <div class="dc-fig">
+      <span class="dc-label">Unemployment rate</span>
+      <span class="dc-value">{{ snap.labor.rate }}%</span>
+      <span class="dc-src">Bureau of Labor Statistics · {{ snap.labor.asof }}</span>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="svc rv">
+  <h2 class="mkt-h">The long-term shortfalls</h2>
+  <div class="dc-grid">
+    <div class="dc-fig">
+      <span class="dc-label">Social Security shortfall</span>
+      <span class="dc-value">${{ "%.1f"|format(snap.trustees.ss_unfunded / 1000000000000) }} trillion</span>
+      <span class="dc-note">{{ snap.trustees.ss_note }}</span>
+      <span class="dc-src">{{ snap.trustees.asof }}</span>
+    </div>
+    <div class="dc-fig">
+      <span class="dc-label">Medicare Part A shortfall</span>
+      <span class="dc-value">${{ "%.1f"|format(snap.trustees.hi_unfunded / 1000000000000) }} trillion</span>
+      <span class="dc-note">{{ snap.trustees.hi_note }}</span>
+      <span class="dc-src">{{ snap.trustees.asof }}</span>
+    </div>
+    <div class="dc-fig">
+      <span class="dc-label">Combined shortfall</span>
+      <span class="dc-value">${{ "%.1f"|format((snap.trustees.ss_unfunded + snap.trustees.hi_unfunded) / 1000000000000) }} trillion</span>
+      <span class="dc-note">The two trust-fund shortfalls above,
+      added. Medicare Parts B and D are financed from premiums and
+      general revenue by law, so the Trustees do not publish a
+      comparable unfunded figure for them — this panel does not
+      invent one.</span>
+      <span class="dc-src">{{ snap.trustees.asof }}</span>
+    </div>
+  </div>
+  <p class="mkt-src">{{ snap.trustees.depletion }}</p>
+</section>
+
+<section class="svc rv">
+  <h2 class="mkt-h">Sources &amp; method</h2>
+  <p class="mkt-src">National debt: US Treasury Fiscal Data,
+  &ldquo;Debt to the Penny&rdquo; (published daily). Revenue,
+  spending, deficit and largest items: US Treasury, Monthly
+  Treasury Statement (latest complete fiscal year). GDP and
+  population: World Bank (annual). Workforce: Bureau of Labor
+  Statistics (monthly). Taxpayer count: IRS Statistics of Income,
+  tax year 2023. Shortfalls: the 2026 Social Security and
+  Medicare Trustees Reports. Figures refresh on each source's
+  own publishing cadence.</p>
+  <p class="mkt-src">Two figures the familiar debt-clock sites
+  show are <strong>not</strong> shown here: all-sector US total
+  debt and total household debt. The official series behind them
+  (Federal Reserve data served through FRED) could not be reached
+  reliably from this server, and this page does not publish
+  numbers it cannot source. If that changes, they will appear —
+  with their source named, like everything else here.</p>
+  {% if snap.unavailable %}
+  <p class="mkt-src">Temporarily unavailable from its source
+  right now: {{ snap.unavailable|join('; ') }}. The rest of the
+  page is unaffected; figures return when the source does.</p>
+  {% endif %}
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="/static/js/debt-clock.js?v=20261115-1" defer></script>
+{% endblock %}

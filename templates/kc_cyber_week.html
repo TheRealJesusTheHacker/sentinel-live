@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+{% block title %}KC Cyber Week{% endblock %}
+{% block description %}KC Cyber Week: the last seven days of Kansas City cyber news and KC Cyber Weather readings, from Sentinel Safeguard's published record only.{% endblock %}
+{% block og_title %}KC Cyber Week — the week's Kansas City picture{% endblock %}
+{% block og_description %}The last seven days in Kansas City: the published Kansas City Sentinel News items and the recorded KC Cyber Weather levels for the same days, nothing added.{% endblock %}
+{% block content %}
+<section class="pagehead rv">
+  <h1>KC <span class="grn">Cyber Week</span></h1>
+  <p class="sub">The week&rsquo;s Kansas City picture, in one place.
+  &ldquo;The week&rdquo; here means the last seven days —
+  <time datetime="{{ start.isoformat() }}">{{ start_long }}</time>
+  through <time datetime="{{ end.isoformat() }}">{{ end_long }}</time>
+  (today) — and this page is drawn live, at the moment you open
+  it, from what Sentinel has already published: the Kansas City
+  items on Sentinel News dated in those seven days, and the
+  <a href="/kc-cyber-weather">KC Cyber Weather</a> readings
+  recorded for the same days. Headlines stand exactly as
+  published and levels stand exactly as recorded; nothing is
+  rewritten, recomputed, or added to fill space.</p>
+</section>
+
+<section class="rv">
+  <h2>Kansas City items this week</h2>
+  <p>{{ items | length }} published Kansas City item{{ "" if items | length == 1 else "s" }} in the last seven days.</p>
+  {% if items %}
+  <div class="ins-list stagger-list">
+    {% for item in items %}
+    <article class="ins-card">
+      <p class="ins-date"><time datetime="{{ item.date }}">{{ item.date_long }}</time><span class="news-tag">{{ item.tag }}</span></p>
+      <h3><a href="{{ item.url }}">{{ item.title }}</a></h3>
+      <p class="ins-dek">{{ item.summary }}</p>
+      {% if item.source_name %}<p class="ins-dek">Source: {{ item.source_name }}</p>{% endif %}
+      <p><a class="btn-link" href="{{ item.url }}">Read the item &rarr;</a></p>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p>No Kansas City items were published in the last seven days.
+  That is the whole picture for the week — nothing posted means
+  nothing new was flagged for the Kansas City metro. The full
+  record stands on <a href="/sentinel-news/scope/kansas-city">the
+  Kansas City archive</a> and <a href="/kc-scam-alerts">KC Scam
+  Alerts</a>.</p>
+  {% endif %}
+</section>
+
+<section class="rv">
+  <p><a class="btn-link" href="/kc-cyber-week/archive">Browse past weeks in the archive &rarr;</a></p>
+</section>
+
+{% if week_pdf %}
+<section class="rv">
+  <h2>The one-page KC Week (PDF)</h2>
+  <p>The week of {{ week_pdf.monday_long }} &ndash; {{ week_pdf.sunday_long }}
+  as a single printable page: that week&rsquo;s published Kansas City
+  items only, headlines and summaries exactly as published. A new
+  one-pager is made every Monday for the week just ended; a week
+  with no published Kansas City items gets no sheet. Free to print
+  and share — no email required, ever.</p>
+  <p><a class="btn-link" href="{{ week_pdf.url }}">Download the week of {{ week_pdf.monday_long }} one-pager (PDF) &rarr;</a></p>
+</section>
+{% endif %}
+
+<section class="tl-panel rv">
+  <h2>KC Cyber Weather readings this week</h2>
+  {% if weather.rows %}
+  <p>The daily readings Sentinel recorded for these seven days —
+  the same record the
+  <a href="/kc-cyber-weather">KC Cyber Weather</a> page charts in
+  full{% if weather.since %} (kept from
+  <time datetime="{{ weather.since }}">{{ weather.since_long }}</time>){% endif %}.
+  DEFCON 5 (ROUTINE) is a quiet picture and DEFCON 1 (SEVERE) is
+  the worst — the smaller the number, the more serious the
+  picture.</p>
+  {{ weather_chart | safe }}
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th scope="col">Date</th><th scope="col">Cyber DEFCON</th><th scope="col">Geopolitical DEFCON (est.)</th></tr></thead>
+    <tbody>
+    {% for row in weather.rows | reverse %}
+      <tr><td><time datetime="{{ row.date }}">{{ row.date_long }}</time></td>
+      <td>{% if row.cyber %}{{ row.cyber }} &mdash; {{ row.cyber_name }}{% else %}—{% endif %}</td>
+      <td>{% if row.geo %}{{ row.geo }} &mdash; {{ row.geo_name }}{% else %}—{% endif %}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% else %}
+  <p>No readings were recorded in the last seven days. The full
+  record stands on the
+  <a href="/kc-cyber-weather">KC Cyber Weather</a> page.</p>
+  {% endif %}
+</section>
+
+<section class="svc rv" id="kc-cyber-alerts-signup">
+  <p class="svc-kicker">By email</p>
+  <h2>KC Cyber Alerts</h2>
+  <p class="svc-what">A weekly email with the Kansas City items
+  Sentinel publishes — Kansas City&ndash;scoped Sentinel News
+  stories and scam alerts, gathered once a week. It is sent
+  only in weeks when there is something to send: a week with
+  no Kansas City items published means no email. KC Cyber
+  Alerts is its own list, separate from the Sentinel News
+  newsletter — signing up for one does not sign you up for
+  the other. Sign up with an email address and Sentinel sends
+  a confirmation link — the subscription starts only when
+  that link is opened (double opt-in), and an address that
+  never confirms is never mailed.</p>
+  <div class="contact-panel">
+    <form class="contact-form" id="kc-cyber-form" data-lang="en">
+      <div class="field field-wide"><label for="kc-cyber-email">Email address</label><input id="kc-cyber-email" name="email" type="email" autocomplete="email" required maxlength="160"></div>
+      {% if turnstile_enabled %}<div class="field field-wide"><div class="cf-turnstile" data-theme="dark" data-size="flexible" data-sitekey="0x4AAAAAAFuAUo_GmKdNKvjF"></div></div>{% endif %}
+      <div class="form-foot"><button class="btn-send" type="submit" id="kc-cyber-submit">Sign up</button><p class="form-status" id="kc-cyber-status" role="status" aria-live="polite"></p></div>
+      <noscript><p class="form-status">This form needs JavaScript — the same items are on this page every week.</p></noscript>
+    </form>
+  </div>
+  <p class="svc-what">Already subscribed and want to stop?
+  <a href="/kc-cyber-alerts/unsubscribe">Unsubscribe</a> — enter
+  the address and one emailed link ends it, no login.</p>
+</section>
+
+<section class="about-contact rv">
+  <h2>Talk to Sentinel</h2>
+  <p>Kansas City, Missouri &middot; <a href="tel:+18165338418">816-533-8418</a>
+  &middot; <a href="mailto:sentinel@sentinelsafeguard.net">sentinel@sentinelsafeguard.net</a>
+  &middot; <strong>By appointment only</strong> — call, email, or send
+  a message, and a time is set.</p>
+  <p>
+    <a class="btn-link" href="/contact">Send a message &rarr;</a>
+    &nbsp;&nbsp;
+    <a class="btn-link" href="/report-issue">Report an issue &rarr;</a>
+  </p>
+</section>
+{% endblock %}
+{% block scripts %}
+{% if turnstile_enabled %}<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>{% endif %}
+<script src="/static/js/kc-cyber-signup.js?v=20261109-1"></script>
+{% endblock %}

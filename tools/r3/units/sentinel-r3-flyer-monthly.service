@@ -1,0 +1,19 @@
+[Unit]
+Description=Sentinel KC Scam Alert Flyer — monthly snapshot generator (Round 4 item 5)
+After=network.target
+Wants=network.target
+
+[Service]
+Type=oneshot
+User=svclive
+Group=svclive
+WorkingDirectory=/opt/sentinel-live
+ExecStart=/usr/bin/python3 /opt/sentinel-live/tools/r3/flyer_monthly.py
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/opt/sentinel-live/data /opt/sentinel-live/static/downloads
+# ESTATE-PROGRAM-2026-11-02 (Item 13): the job also writes the
+# stable public PDF at static/downloads/scam-alert-flyer.pdf.
+Environment=PYTHONDONTWRITEBYTECODE=1

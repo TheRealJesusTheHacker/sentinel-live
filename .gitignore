@@ -1,0 +1,42 @@
+# --- Runtime data: the server writes these beside the code. Never commit. ---
+data/
+logs/
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# Local config with real keys (the tracked config.yaml is an empty template)
+config.local.yaml
+
+# Internal token file — lives only on the server, never in the repo
+# (owner disposition decided 2026-11-02).
+internal_token.txt
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+.venv-sentinel-live/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+
+# --- Build artifacts ---
+dist/
+build/
+
+# --- OS / editor junk ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# --- Secrets (Hoeg-19 F-D, 2026-11-09: pattern was absent) ---
+.env
+.env.*
+!.env.example

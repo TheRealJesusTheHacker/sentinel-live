@@ -1,0 +1,17 @@
+[Unit]
+Description=Sentinel Breach Watch — diff the breach corpus and notify confirmed domain watchers
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=svclive
+Group=svclive
+WorkingDirectory=/opt/sentinel-live
+ExecStart=/opt/sentinel-live/.venv/bin/python3 /opt/sentinel-live/tools/breach_watch_diff.py
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/opt/sentinel-live/data /opt/sentinel-live/logs
+Environment=PYTHONDONTWRITEBYTECODE=1

@@ -1,0 +1,18 @@
+[Unit]
+Description=Sentinel News Weekly Digest — compiles the week-in-review and sends it to confirmed newsletter subscribers (zero audience = quiet no-op; send half added 2026-11-08, census F-02)
+After=network.target postfix.service
+Wants=network.target
+
+[Service]
+Type=oneshot
+User=svclive
+Group=svclive
+WorkingDirectory=/opt/sentinel-live
+ExecStart=/usr/bin/python3 /opt/sentinel-live/tools/newsletter-digest/newsletter_digest.py --send
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/opt/sentinel-live/data
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=SENTINEL_NEWSLETTER_UNSUB_URL=https://sentinelsafeguard.net/newsletter/unsubscribe

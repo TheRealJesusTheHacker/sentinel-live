@@ -1,0 +1,9 @@
+[Unit]
+Description=Run Sentinel KC Scam Alert Flyer snapshot monthly on the 1st ~06:15 America/Chicago
+
+[Timer]
+OnCalendar=*-*-01 06:15:00 America/Chicago
+Persistent=true
+
+[Install]
+WantedBy=timers.target

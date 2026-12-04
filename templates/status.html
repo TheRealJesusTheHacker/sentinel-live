@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block robots %}noindex, nofollow{% endblock %}
+{% block title %}Server Status{% endblock %}
+{% block content %}
+<h1>Server Status</h1>
+<div class="status-grid">
+  <div class="stat-card ok">
+    <div class="stat-label">Server</div>
+    <div class="stat-value"><span class="pulse"></span> ONLINE</div>
+    <div class="stat-sub">Started {{ started }} UTC</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Uptime</div>
+    <div class="stat-value" id="uptime" data-t0="{{ uptime }}">{{ uptime }}s</div>
+    <div class="stat-sub">since last start</div>
+  </div>
+</div>
+<h2>Feeds</h2>
+<table class="status-table">
+  <tr><th>Feed</th><th>Status</th><th>Last updated</th></tr>
+  {% for f in feeds %}
+  <tr>
+    <td>{{ f.name }}</td>
+    <td><span class="badge {{ f.status }}">{{ f.status }}</span></td>
+    <td>{{ f.updated or "—" }}</td>
+  </tr>
+  {% endfor %}
+</table>
+<p class="dim">Ping endpoint for machines: <code>/health</code> (JSON)</p>
+{% endblock %}
+{% block scripts %}
+<script src="/static/js/status.js?v=20261031-1"></script>
+{% endblock %}

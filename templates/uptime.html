@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}Uptime History{% endblock %}
+{% block description %}Sentinel Safeguard's public uptime history, computed day by day from the same check log behind the availability page — the range stated honestly.{% endblock %}
+{% block head %}<meta http-equiv="refresh" content="300">{% endblock %}
+{% block content %}
+<section class="pagehead rv">
+  <h1>Uptime history — <span class="grn">day by day, from the check log</span></h1>
+  <p class="sub">This page is the history behind the
+  <a href="/book#availability">availability page</a>: the same monitor
+  checks each service below about every five minutes, and this
+  page adds those checks up day by day. Nothing is estimated or
+  filled in for days the checks were not running.</p>
+</section>
+
+{% if not uptime.available %}
+<section class="svc rv">
+  <p class="svc-note"><strong>No history yet.</strong> The
+  monitor's log does not have entries yet, so this page has
+  nothing honest to show. History begins the day the checks do,
+  and this page grows as the records accumulate toward 90
+  days.</p>
+</section>
+{% else %}
+<section class="svc rv">
+  <p class="svc-kicker">History since {{ uptime.since_long }}</p>
+  <h2>The record so far</h2>
+  <p class="svc-what">History since {{ uptime.since_long }} — this
+  page grows as records accumulate toward 90 days; it never shows
+  a day the checks did not cover. Last check:
+  {{ uptime.last_long }} (America/Chicago).
+  {% if uptime.stale %}<strong>That is longer ago than the checks
+  should take</strong> — treat the latest day as the last known,
+  not the current, until a newer check lands.{% endif %}
+  A day's percentage is that service's share of check cycles that
+  came back fully answering that day. An incident is one stretch
+  of checks that did not fully answer, counted once however long
+  it ran.</p>
+  <div class="tablewrap">
+  <table class="status-table">
+    <thead><tr><th scope="col">Service</th><th scope="col">Uptime over this record</th><th scope="col">Checks</th><th scope="col">Incidents</th></tr></thead>
+    <tbody>
+    {% for row in uptime.totals %}
+      <tr>
+        <td>{{ row.label }}</td>
+        <td>{% if row.pct is not none %}<span data-roll="{{ row.pct }}">{{ row.pct }}%</span>{% else %}—{% endif %}</td>
+        <td>{{ row.checks }}</td>
+        <td>{{ row.incidents }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section class="svc rv">
+  <p class="svc-kicker">By day</p>
+  <h2>Each day, as recorded</h2>
+  <div class="tablewrap">
+  <table class="status-table">
+    <thead><tr><th scope="col">Day</th>{% for row in uptime.totals %}<th scope="col">{{ row.label }}</th>{% endfor %}<th scope="col">Incidents</th></tr></thead>
+    <tbody>
+    {% for day in uptime.days %}
+      <tr>
+        <td>{{ day.date_long }}</td>
+        {% for cell in day.cells %}<td>{% if cell.pct is not none %}{{ cell.pct }}%{% else %}—{% endif %}</td>{% endfor %}
+        <td>{{ day.incidents }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  <p class="dim">A dash means the monitor recorded no check for
+  that service that day — the day is shown as it is, not smoothed
+  over. Days are America/Chicago days.</p>
+  <p><a class="btn-link" href="/book#availability">See current availability &rarr;</a>
+  &nbsp;&nbsp;
+  <a class="btn-link" href="/trust">Visit the Trust Center &rarr;</a></p>
+</section>
+{% endif %}
+{% endblock %}

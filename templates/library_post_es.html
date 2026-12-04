@@ -1,0 +1,57 @@
+{% extends "base_es.html" %}
+{% block title %}{{ item.title_es }}{% endblock %}
+{% block og_title %}{{ item.title_es }}{% endblock %}
+{% block og_description %}{{ item.dek_es|truncate(160, false, '…', 0) }}{% endblock %}
+{% block og_type %}article{% endblock %}
+{% block description %}{{ item.dek_es|truncate(160, false, '…', 0) }}{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="/static/stories.css?v=20261107-1">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": {{ item.title_es|striptags|truncate(110, True, "")|tojson }},
+  "description": {{ item.dek_es|striptags|tojson }},
+{% if item.date %}
+  "datePublished": {{ item.date|string|tojson }},
+  "dateModified": {{ item.date|string|tojson }},
+{% endif %}  "inLanguage": "es-US",
+  "mainEntityOfPage": {{ ("https://sentinelsafeguard.net" ~ request.url.path)|tojson }},
+  "image": "https://sentinelsafeguard.net/assets/sentinel-safeguard-logo.jpg",
+  "author": {"@id": "https://sentinelsafeguard.net/about/skyler-henderson#person"},
+  "publisher": {"@id": "https://sentinelsafeguard.net/#business"}
+}
+</script>
+{% endblock %}
+{% block content %}
+<article class="ins-post rv">
+  <p class="wwf-kicker"><a href="/es/biblioteca">Biblioteca de seguridad en lenguaje sencillo</a> &middot; una explicación</p>
+  <h1>{{ item.title_es }}</h1>
+  <p class="ins-lede">{{ item.dek_es }}</p>
+  <p class="ins-byline">Autor: <a href="/about/skyler-henderson">Skyler Paul Henderson</a></p>
+  <div class="ins-body">
+{{ item.html_es | safe }}
+  </div>
+  <p><a class="btn-link" href="{{ item.service_path }}">{{ item.service }} — el servicio detrás de este tema &rarr;</a>
+  &nbsp;&nbsp;
+  <a class="btn-link" href="/es/evaluacion-de-seguridad">Haz la Evaluación de seguridad gratuita &rarr;</a></p>
+  <p><a class="btn-link" href="/static/downloads/home-network-safety-es.pdf" download>Lista de seguridad para la red de tu casa (PDF, gratis) &rarr;</a>
+  &nbsp;&nbsp;
+  <a class="btn-link" href="/static/downloads/small-business-first-week-es.pdf" download>Lista de la primera semana para negocios (PDF, gratis) &rarr;</a></p>
+  <p><a class="btn-link" href="/es/biblioteca">&larr; Todas las explicaciones</a></p>
+</article>
+{% if related_stories %}
+<section class="ins-list wwf-more rv">
+  <h2>De Lo que encontramos — {{ item.service }}</h2>
+  {% for s in related_stories %}
+  <article class="ins-card">
+    <p class="ins-date"><time datetime="{{ s.date }}">{{ s.date_long_es }}</time><span class="wwf-service">{{ s.service }}</span></p>
+    <h2><a href="{{ s.url_es }}">{{ s.title_es }}</a></h2>
+    <p class="ins-dek">{{ s.dek_es }}</p>
+    {% if s.cost_es %}<p class="wwf-costline">{{ s.cost_es }}</p>{% endif %}
+    <p><a class="btn-link" href="{{ s.url_es }}">Leer la historia &rarr;</a></p>
+  </article>
+  {% endfor %}
+</section>
+{% endif %}
+{% endblock %}

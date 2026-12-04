@@ -1,0 +1,66 @@
+/* GROWTH-2026-11-07 (Lane SITE-A): scorecard + estimator
+   surfaces. Brand palette only — black / white / green, the
+   same tokens the design language already defines
+   (--green, --ink, --muted, --line). No purple. Motion follows
+   the site's reveal system (.rv in the shared sheets); the
+   rules here add no animation of their own, and the
+   reduced-motion guard below stills the option transitions. */
+
+.sc-q { border: 1px solid var(--line); border-radius: 12px;
+  padding: 18px 20px; margin: 0 0 18px; background: rgba(255,255,255,.02); }
+.sc-q legend { padding: 0 6px; font-weight: 600; color: var(--ink); }
+.sc-qnum { display: block; font-size: .78rem; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+.sc-opts { display: grid; gap: 10px; margin-top: 10px; }
+.sc-opt { display: flex; gap: 10px; align-items: flex-start;
+  border: 1px solid var(--line); border-radius: 10px;
+  padding: 12px 14px; cursor: pointer; color: var(--ink);
+  transition: border-color .18s ease, background .18s ease; }
+.sc-opt:hover { border-color: var(--green); }
+.sc-opt input { margin-top: 3px; accent-color: var(--green); }
+.sc-opt:has(input:checked) { border-color: var(--green);
+  background: rgba(0,230,118,.07); }
+.sc-teaser { border: 1px solid var(--green); border-radius: 12px;
+  padding: 20px; margin-top: 8px; }
+.sc-grade { font-size: 2.2rem; font-weight: 800; color: var(--ink);
+  margin: 6px 0 10px; }
+.sc-grade-pct { color: var(--green); }
+.sc-results { border: 1px solid var(--green); border-radius: 12px;
+  padding: 20px; margin-top: 22px; }
+.sc-areas { list-style: none; padding: 0; margin: 0 0 14px; }
+.sc-areas li { padding: 6px 0; border-bottom: 1px solid var(--line);
+  color: var(--ink); }
+.sc-fixes li { margin-bottom: 10px; color: var(--ink); }
+.sc-print { background: none; border: none; cursor: pointer;
+  font: inherit; padding: 0; }
+
+/* ELEVATION-2026-11-07 (Lane FEAT-F1/F2): the estimator
+   prefill banner on the booking pages and the scorecard's
+   previous-score block. Same tokens, same restraint. */
+.est-prefill { border: 1px solid var(--green); border-radius: 12px;
+  padding: 18px 20px; margin: 0 0 18px;
+  background: rgba(0,230,118,.05); }
+.sc-prev { border-top: 1px solid var(--line);
+  margin-top: 16px; padding-top: 14px; }
+
+.est-panel { border: 1px solid var(--line); border-radius: 12px;
+  padding: 20px; background: rgba(255,255,255,.02); }
+.est-out { font-size: 1.12rem; font-weight: 600; color: var(--ink);
+  margin: 14px 0; min-height: 1.4em; }
+
+@media print {
+  .sc-q, .sc-teaser { break-inside: avoid; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sc-opt { transition: none; }
+}
+
+/* FEATURE-WAVE-2026-11-09 (Site Lane 2, Item 18): the guided
+   home check's question blocks. Same tokens as the scorecard
+   (.sc-*) family above; the walkthrough's radios stay native. */
+.hc-check { border: 1px solid var(--line); border-radius: 12px;
+  padding: 16px 20px; margin: 0 0 14px;
+  background: rgba(255,255,255,.02); }
+.hc-check legend { padding: 0 6px; }
+.hc-check label { color: var(--ink); cursor: pointer; }

@@ -1,0 +1,30 @@
+/* PERSON-PAGE-BATCH-2026-12-03 — scoped styles for the person
+   page (/about/skyler-henderson) only: the template loads this
+   sheet from its head block, nothing else does.
+
+   The portrait: the owner-supplied photo is a tall mirror selfie
+   (1153x2048). The page displays it in a square slot in the page
+   head, framed head-and-shoulders by CSS alone — object-fit:
+   cover with object-position set near the top of the frame, so
+   the head and shoulders fill the slot. The hosted asset itself
+   is the untouched original; the framing is layout only, no
+   crop is baked in and no filter is added or removed. */
+
+/* The slot: a centered square in the page head, using the site's
+   panel language (hairline border, standard radius). */
+.person-photo {
+  margin: 0 auto 1.25rem;
+  width: min(280px, 70vw);
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border: 1px solid var(--grn-dim, rgba(0, 230, 118, .25));
+  border-radius: var(--r-m, 12px);
+}
+
+.person-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 10%;
+}

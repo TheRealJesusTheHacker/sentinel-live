@@ -1,0 +1,195 @@
+/* DOWNLOADS-2026-11-14: the /downloads page. Estate tokens only
+   (style.css :root): base #060806, surfaces #0a0d0a/#0e130e,
+   green #00e676, green-deep #00c853, ink #f2f7f2. No new fonts,
+   no images, no third-party anything — type and space do the
+   work. */
+.dl-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+  gap: 22px;
+  margin-top: 8px;
+}
+.dl-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: var(--card-shadow);
+  padding: 26px 26px 20px;
+  display: flex;
+  flex-direction: column;
+}
+.dl-name {
+  margin: 0 0 8px;
+  font-size: 1.45rem;
+  color: var(--ink);
+  letter-spacing: .01em;
+}
+.dl-tag {
+  margin: 0 0 6px;
+  color: var(--txt);
+  line-height: 1.55;
+}
+.dl-pub {
+  margin: 0 0 4px;
+  color: var(--muted);
+  font-size: .86rem;
+}
+.dl-updated {
+  margin: 0 0 4px;
+  color: var(--muted);
+  font-size: .86rem;
+}
+.dl-rows {
+  margin-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.dl-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--line);
+}
+.dl-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.dl-edition {
+  color: var(--ink);
+  font-weight: 600;
+}
+.dl-ver {
+  color: var(--muted);
+  font-size: .9rem;
+}
+.dl-hash {
+  color: var(--muted);
+  font-size: .82rem;
+}
+.dl-hash code {
+  color: var(--green);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: .82rem;
+  cursor: help;
+}
+.dl-note {
+  color: var(--muted);
+  font-size: .85rem;
+  line-height: 1.5;
+  margin-top: 4px;
+}
+.dl-btn {
+  flex: none;
+  background: var(--green-deep);
+  color: #04150a;
+  font-weight: 700;
+  text-decoration: none;
+  padding: 10px 18px;
+  border-radius: 10px;
+  box-shadow: var(--card-highlight);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dl-btn { transition: background .15s ease, transform .15s ease; }
+}
+.dl-btn:hover, .dl-btn:focus-visible {
+  background: var(--green);
+}
+/* RELEASE-AUTOMATION-2026-11-20: release notes under each
+   product's current version, and the quiet Previous versions
+   fold — same tokens, same type, no new chrome. */
+.dl-notes {
+  margin-top: 14px;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.dl-notes-h {
+  color: var(--ink);
+  font-weight: 600;
+  font-size: .92rem;
+}
+.dl-notes-d {
+  color: var(--muted);
+  font-size: .85rem;
+  margin-left: 8px;
+}
+.dl-notes p {
+  margin: 4px 0 0;
+  color: var(--txt);
+  font-size: .9rem;
+  line-height: 1.55;
+}
+.dl-prev {
+  margin-top: 14px;
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+.dl-prev summary {
+  color: var(--muted);
+  font-size: .88rem;
+  cursor: pointer;
+}
+.dl-prev .dl-rows {
+  margin-top: 6px;
+  border-top: none;
+}
+.dl-row-prev {
+  padding: 10px 0;
+}
+/* PRODUCTS-HISTORY-ARCHIVE-2026-12-02: archived builds must not
+   read as current downloads — the fold's links are quiet text
+   links, never the .dl-btn button treatment. */
+.dl-arch-link {
+  flex: none;
+  color: var(--muted);
+  font-size: .88rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  padding: 4px 0;
+}
+.dl-arch-link:hover, .dl-arch-link:focus-visible {
+  color: var(--green);
+}
+.dl-arch {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 7px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+.dl-prev-note {
+  color: var(--muted);
+  font-size: .88rem;
+  line-height: 1.5;
+  margin: 8px 0 2px;
+}
+.dl-row-prev .dl-edition {
+  color: var(--muted);
+}
+.dl-src {
+  margin: 14px 0 0;
+  font-size: .9rem;
+}
+.dl-src a {
+  color: var(--green);
+}
+.dl-asof {
+  margin-top: 22px;
+  color: var(--muted);
+  font-size: .92rem;
+  line-height: 1.55;
+}
+@media (max-width: 640px) {
+  .dl-grid { grid-template-columns: 1fr; }
+  .dl-card { padding: 22px 18px 16px; }
+  .dl-row { flex-direction: column; align-items: stretch; }
+  .dl-btn { text-align: center; }
+}

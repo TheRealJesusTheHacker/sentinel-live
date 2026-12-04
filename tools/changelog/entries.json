@@ -1,0 +1,203 @@
+{
+ "comment": "Curated public-safe source for /changelog. Hand-written when a public-facing change ships; never generated from private records. Run tools/changelog/generate_changelog.py after editing. The generator lint refuses entries carrying IP addresses, CVE identifiers, internal hostnames, or (in Security entries) version numbers.",
+ "entries": [
+  {
+   "category": "Security",
+   "date": "2026-11-17",
+   "title": "Bot check removed from Command sign-in",
+   "summary": "A third-party bot check on the Sentinel Command sign-in page was removed after it blocked legitimate sign-ins. Sign-in protection is the passphrase and failed-attempt rate limits. The details are kept general on purpose."
+  },
+  {
+   "category": "Improvement",
+   "date": "2026-11-17",
+   "title": "November product releases",
+   "summary": "New builds shipped across the fleet in November — Ogre Browser for Android and desktop and the Command App's latest Android release among them — each listed on the Products page with its size and SHA-256 fingerprint."
+  },
+  {
+   "category": "Security",
+   "date": "2026-11-16",
+   "title": "Command sign-in reached directly",
+   "summary": "Sentinel Command's sign-in page is now reached directly, without a third-party access gate in front of it. The details are kept general on purpose."
+  },
+  {
+   "category": "Improvement",
+   "date": "2026-11-16",
+   "title": "The project catalog moved home",
+   "summary": "Sentinel's full project catalog — 28 projects with their source archives and git bundles — now lives on the Products page of this site, served from our own shelf. The Developer section opened alongside it, visible to everyone, its contents behind the Sentinel Verified Dev badge."
+  },
+  {
+   "category": "New page",
+   "date": "2026-11-15",
+   "title": "Live Intel: Markets and the US Debt Clock",
+   "summary": "Two Live Intel pages joined the site: a markets lookup covering stocks, crypto and indexes, and a US Debt Clock page carrying the national debt figures. Both are monitoring only — nothing is bought or sold there."
+  },
+  {
+   "category": "New page",
+   "date": "2026-10-31",
+   "summary": "A plain-English page gathering the Kansas City metro's current cyber risk picture in one place.",
+   "title": "KC Cyber Weather"
+  },
+  {
+   "category": "New page",
+   "date": "2026-10-31",
+   "summary": "Sentinel published its own security-audit scores, with the scoring rubric named first, every figure dated, and what still deducts listed in plain English.",
+   "title": "Audit Scores, published"
+  },
+  {
+   "category": "Improvement",
+   "date": "2026-10-31",
+   "summary": "Every page footer now carries a small live status strip for Sentinel's public services, fed by checks that run about every five minutes.",
+   "title": "Live systems status in the footer"
+  },
+  {
+   "category": "New page",
+   "date": "2026-10-31",
+   "summary": "A guided tool for checking whether a message or call looks like a scam, and a page for the monthly security clinic, joined the public site.",
+   "title": "Scam Check and the Monthly Security Clinic"
+  },
+  {
+   "category": "New page",
+   "date": "2026-10-31",
+   "summary": "Visitors can now request an appointment with a preferred date and time window. Sentinel confirms every appointment by phone or email.",
+   "title": "Book an Appointment"
+  },
+  {
+   "category": "New page",
+   "date": "2026-10-31",
+   "summary": "A plain-language page describing how Sentinel handles backups, access, and the systems its work runs on.",
+   "title": "How We Protect Your Data"
+  },
+  {
+   "category": "New page",
+   "date": "2026-10-31",
+   "summary": "An account recovery service page and pages for the Kansas City metro areas Sentinel serves joined the site.",
+   "title": "Account Recovery and service-area pages"
+  },
+  {
+   "category": "Security",
+   "date": "2026-10-31",
+   "summary": "Sign-in protections across Sentinel's services were hardened. The details are kept general on purpose.",
+   "title": "Hardened sign-in protections"
+  },
+  {
+   "category": "New page",
+   "date": "2026-10-31",
+   "summary": "One hub linking Sentinel's published audit scores, data-protection notes, the Academy exam-integrity page, live systems status, and the security contact record.",
+   "title": "Trust Center"
+  },
+  {
+   "category": "New page",
+   "date": "2026-10-31",
+   "summary": "Anyone can now point a Kansas City metro business that needs help Sentinel's way. Thanks is the whole of it \u2014 nothing is attached to referring.",
+   "title": "Refer a Business"
+  },
+  {
+   "category": "New page",
+   "date": "2026-10-31",
+   "summary": "A public, day-by-day history of Sentinel's service checks. It states the actual range the records cover and grows as the records accumulate.",
+   "title": "Uptime History"
+  },
+  {
+   "category": "New page",
+   "date": "2026-10-31",
+   "summary": "The public estate changelog opened, so changes to the public estate are recorded where anyone can read them.",
+   "title": "This changelog"
+  },
+  {
+   "category": "New page",
+   "date": "2026-10-31",
+   "title": "The site, in Spanish",
+   "summary": "Core pages \u2014 services, booking, contact, and the guides for landlords and property managers, churches, and small medical offices \u2014 are now published in Spanish, with a language switcher at the top of every page."
+  },
+  {
+   "category": "New page",
+   "date": "2026-10-31",
+   "title": "One-page starter checklists",
+   "summary": "Each service guide now links a printable one-page starter checklist: twelve plain-language checks for landlords and property managers, churches, and small medical offices."
+  },
+  {
+   "category": "Improvement",
+   "date": "2026-10-31",
+   "title": "A Kansas City lens for the threat map",
+   "summary": "The threat map can now be narrowed to items scoped to Kansas City. When nothing in the current feed is Kansas City-specific, the lens says so plainly instead of dressing up global data as local."
+  },
+  {
+   "category": "Improvement",
+   "date": "2026-10-31",
+   "title": "Take-home family packs at the Clinic",
+   "summary": "The Monthly Security Clinic page now links four take-home family packs that families can work through at home."
+  },
+  {
+   "category": "Improvement",
+   "date": "2026-10-31",
+   "title": "Audio briefs on Sentinel News",
+   "summary": "The Sentinel News page can now play Sentinel's audio cyber brief episodes right on the page, as episodes are published."
+  },
+  {
+   "category": "Improvement",
+   "date": "2026-10-31",
+   "title": "Think you've been hacked? page",
+   "summary": "A calm five-step checklist for the first hour after a hack or scam: isolate, secure your accounts, call your bank, keep the evidence, then get help."
+  },
+  {
+   "category": "New page",
+   "date": "2026-10-31",
+   "title": "Domain posture check",
+   "summary": "Enter a domain and see a plain-language report built from public records only: email authentication, encryption grade, and breach listings."
+  },
+  {
+   "category": "New page",
+   "date": "2026-10-31",
+   "title": "Founding Clients program",
+   "summary": "A limited founding group of Kansas City businesses can receive their initial assessment free while the program is open."
+  },
+  {
+   "category": "Improvement",
+   "date": "2026-10-31",
+   "title": "How each service is priced, on one page",
+   "summary": "A single page gathers how every service is priced, so the answer is never buried."
+  },
+  {
+   "category": "New page",
+   "date": "2026-10-31",
+   "title": "Monthly scam-alert flyer",
+   "summary": "Kansas City Scam Alerts now publish a printable monthly flyer edition for bulletin boards."
+  },
+  {
+   "category": "New page",
+   "date": "2026-10-31",
+   "title": "Ask a Hacker",
+   "summary": "Send in a security question; answered questions are published for everyone to learn from."
+  },
+  {
+   "category": "New page",
+   "date": "2026-10-31",
+   "title": "Breach Watch",
+   "summary": "Register an email and a domain, and get one notice if a newly listed breach names that domain."
+  },
+  {
+   "category": "New page",
+   "date": "2026-10-31",
+   "title": "KC weather widget",
+   "summary": "The Kansas City Cyber Weather panel is now available as a small embeddable widget for other local sites."
+  },
+  {
+   "category": "New page",
+   "date": "2026-10-31",
+   "title": "Sentinel Verified lookup",
+   "summary": "Anyone can check a Sentinel Verified badge by its code and see exactly what was verified and when."
+  },
+  {
+   "category": "New page",
+   "date": "2026-10-31",
+   "title": "Reviews page",
+   "summary": "A reviews page is open. Reviews will appear there as clients leave them."
+  },
+  {
+   "category": "Improvement",
+   "date": "2026-10-31",
+   "title": "Social links, one design everywhere",
+   "summary": "The social links in the footer are now the same round buttons on every page of the site."
+  }
+ ]
+}

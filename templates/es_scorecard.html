@@ -1,0 +1,121 @@
+{% extends "base_es.html" %}
+{% block title %}Evaluación de seguridad de KC{% endblock %}
+{% block description %}La evaluación de seguridad gratuita de Sentinel Safeguard para pequeños negocios de Kansas City: diez preguntas sencillas y las tres mejoras de mayor impacto.{% endblock %}
+{% block og_title %}Evaluación de seguridad para negocios de KC — Sentinel Safeguard{% endblock %}
+{% block og_description %}Diez preguntas sencillas, una calificación honesta: una nota, un desglose por área y las tres mejoras de mayor impacto para tu negocio.{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="/static/round4.css?v=20261103-2">
+<link rel="stylesheet" href="/static/growth.css?v=20261107-2">
+{% endblock %}
+{% block content %}
+<section class="pagehead rv">
+  <h1>Evaluación de seguridad para <span class="grn">negocios de KC</span></h1>
+  <p class="sub">Diez preguntas sencillas sobre cómo tu negocio
+  maneja las contraseñas, las copias de seguridad, las
+  actualizaciones, el correo, el Wi-Fi y los dispositivos. Un
+  toque por respuesta. Al final recibes una calificación, un
+  desglose por área y las tres mejoras que más ayudarían a
+  <em>tus</em> respuestas: se eligen de lo que realmente
+  contestaste, no son consejos genéricos. Sin tácticas de miedo
+  y sin estadísticas inventadas: la nota son tus respuestas,
+  calificadas.</p>
+  <nav class="svc-jump" aria-label="En esta página">
+    <a href="#scorecard">Hacer la evaluación</a>
+    <a href="#how-grading-works">Cómo se califica</a>
+    <a href="/es/reservar">Reservar una evaluación gratuita</a>
+  </nav>
+</section>
+
+<section class="svc rv" id="scorecard">
+  <p class="svc-kicker">La evaluación</p>
+  <h2>Responde diez preguntas</h2>
+  <p class="svc-what">Responde según cómo están las cosas hoy,
+  no cómo deberían estar: la calificación solo sirve si es
+  honesta. Tus respuestas no se guardan a menos que pidas la
+  evaluación completa aquí abajo.</p>
+  <p class="svc-what">¿La harás de nuevo más adelante? Si
+  repites la evaluación en este mismo navegador, tu
+  puntuación anterior aparecerá junto a la nueva para que
+  veas el cambio. Esa puntuación anterior se guarda solo en
+  este navegador, en este dispositivo — no en los servidores
+  de Sentinel — y se borra si limpias los datos del
+  navegador.</p>
+  <form id="scorecard-form" data-lang="es" data-max="{{ scorecard_max }}" novalidate>
+    {% for qid, area, q_en, q_es, options, fix_en, fix_es in scorecard_questions %}
+    <fieldset class="sc-q" data-qid="{{ qid }}" data-area="{{ area }}">
+      <legend><span class="sc-qnum">{{ loop.index }} de 10</span> {{ q_es }}</legend>
+      <div class="sc-opts">
+        {% for label_en, label_es, points in options %}
+        <label class="sc-opt"><input type="radio" name="q-{{ qid }}" value="{{ loop.index0 }}" data-points="{{ points }}"> <span>{{ label_es }}</span></label>
+        {% endfor %}
+      </div>
+    </fieldset>
+    {% endfor %}
+    <div class="field field-wide" aria-hidden="true" style="display:none"><label for="sc-website">Deja este campo vacío</label><input id="sc-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+    <div class="sc-teaser" id="sc-teaser" hidden>
+      <p class="svc-kicker">Tu calificación hasta ahora</p>
+      <p class="sc-grade"><span id="sc-grade-letter">–</span> <span class="sc-grade-pct" id="sc-grade-pct"></span></p>
+      <p class="svc-what">Esa es la nota principal. La
+      evaluación completa — el desglose por área y tus tres
+      mejoras de mayor impacto — llega por correo. Escribe tu
+      correo y Sentinel te envía la evaluación completa, guarda
+      tus respuestas como un contacto para poder ayudarte si lo
+      deseas, y te suscribe al boletín por correo de Sentinel
+      News. El boletín es de doble confirmación: primero llega
+      un correo de confirmación, y nada queda suscrito hasta
+      que hagas clic en su enlace.</p>
+      <div class="field"><label for="sc-name">Tu nombre <span class="optional">(opcional)</span></label><input id="sc-name" name="name" type="text" autocomplete="name" maxlength="120"></div>
+      <div class="field"><label for="sc-business">Nombre del negocio <span class="optional">(opcional)</span></label><input id="sc-business" name="business" type="text" autocomplete="organization" maxlength="160"></div>
+      <div class="field"><label for="sc-email">Correo electrónico</label><input id="sc-email" name="email" type="email" autocomplete="email" required maxlength="160"></div>
+      {% if turnstile_enabled %}<div class="field field-wide"><div class="cf-turnstile" data-theme="dark" data-size="flexible" data-sitekey="0x4AAAAAAFuAUo_GmKdNKvjF"></div></div>{% endif %}
+      <div class="form-foot">
+        <button class="btn-send" type="submit" id="sc-submit">Enviar mi evaluación completa</button>
+        <p class="form-status" id="sc-status" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+    <noscript><p class="form-status">La evaluación necesita JavaScript para calificar tus respuestas: escribe a sentinel@sentinelsafeguard.net o llama al 816-533-8418 y la hacemos contigo.</p></noscript>
+  </form>
+  <div class="sc-results" id="sc-results" hidden>
+    <h2>Tu evaluación completa</h2>
+    <p class="sc-grade"><span id="sc-final-letter"></span> <span class="sc-grade-pct" id="sc-final-pct"></span></p>
+    <div class="sc-prev" id="sc-prev" hidden>
+      <h3>Tu evaluación anterior</h3>
+      <p class="svc-what" id="sc-prev-text"></p>
+      <p class="svc-what" id="sc-prev-delta"></p>
+    </div>
+    <h3>Por área</h3>
+    <ul class="sc-areas" id="sc-areas"></ul>
+    <h3>Tus tres mejoras de mayor impacto</h3>
+    <ol class="sc-fixes" id="sc-fixes"></ol>
+    <p class="svc-what">¿Quieres ayuda con alguna de estas? El
+    primer paso es una evaluación gratuita: Sentinel revisa tu
+    configuración real y te entrega una cotización por escrito
+    antes de que empiece cualquier trabajo.</p>
+    <p><a class="btn-link" href="/es/reservar">Reservar una evaluación gratuita &rarr;</a>
+    &nbsp;&nbsp;
+    <button class="btn-link sc-print" type="button" id="sc-print">Imprimir esta evaluación</button></p>
+  </div>
+</section>
+
+<section class="svc rv" id="how-grading-works">
+  <p class="svc-kicker">Cómo se califica</p>
+  <h2>Tus respuestas, calificadas — nada más</h2>
+  <p class="svc-what">Cada respuesta vale 0, 1 o 2 puntos. La
+  nota son tus puntos sobre {{ scorecard_max }}: 90% o más es
+  A, 75% es B, 60% es C, 40% es D, y menos es F. Las tres
+  mejoras salen de tus áreas más débiles: el área más baja
+  aporta la mejora de su respuesta más débil, luego la
+  siguiente, luego la siguiente. Por eso dos negocios con la
+  misma nota pueden recibir mejoras distintas: porque sus
+  respuestas difieren. Sentinel no vende ni comparte tus
+  respuestas; la página de privacidad dice qué recopilan los
+  formularios del sitio.</p>
+  <p><a class="btn-link" href="/privacy">Leer la página de privacidad &rarr;</a>
+  &nbsp;&nbsp;
+  <a class="btn-link" href="/protect-your-data">Protege tus datos &rarr;</a></p>
+</section>
+{% endblock %}
+{% block scripts %}
+{% if turnstile_enabled %}<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>{% endif %}
+<script src="/static/js/scorecard.js?v=20261107-2"></script>
+{% endblock %}

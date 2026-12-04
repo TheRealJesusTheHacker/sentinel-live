@@ -1,0 +1,141 @@
+<section class="svc rv hub-section" id="audit-scores">
+<section class="pagehead rv">
+  <h2>Puntuaciones de <span class="grn">auditoría</span></h2>
+  <p class="sub">Nuestras propias puntuaciones de auditoría de
+  seguridad, publicadas como querríamos leer las de cualquiera:
+  la rúbrica nombrada antes que los resultados, cada cifra con
+  fecha, y lo que todavía resta puntos enumerado en vez de
+  enterrado. El objetivo es ser imposibles de hackear — estas
+  puntuaciones miden la distancia hasta ese objetivo. Ninguna
+  puntuación de esta página afirma que el trabajo esté
+  terminado.</p>
+</section>
+
+{% if latest_program %}
+<section class="tl-panel rv">
+  <p class="svc-kicker">Resultados del programa más reciente — actualizados automáticamente</p>
+  <h2>{{ latest_program.program }} — {{ latest_program.date_long }}</h2>
+  <p>Las cifras de abajo son los resultados registrados de este
+  programa, publicados exactamente como los declara su registro
+  — con fecha {{ latest_program.date_long }}, y etiquetados como
+  los números de ese programa, sin mezclarse con el registro de
+  auditoría de más abajo en esta página ni sustituirlo.{% if latest_program.kind %} Tipo
+  de programa: {{ latest_program.kind }}.{% endif %}</p>
+  {% if latest_program.summary %}<p>{{ latest_program.summary }}</p>{% endif %}
+  {% if latest_program.composites %}
+  <h3>Puntuaciones compuestas, tal como están registradas</h3>
+  <ul class="tl-input-list">
+    {% for e in latest_program.composites %}<li><b>{{ e.label }} — {{ e.score }}{% if e.grade %} ({{ e.grade }}){% endif %}.</b>{% if e.note %} {{ e.note }}{% endif %}</li>{% endfor %}
+  </ul>
+  {% endif %}
+  {% if latest_program.legs %}
+  <h3>Puntuaciones por marco de referencia, tal como están registradas</h3>
+  <ul class="tl-input-list">
+    {% for e in latest_program.legs %}<li><b>{{ e.label }} — {{ e.score }}.</b>{% if e.note %} {{ e.note }}{% endif %}</li>{% endfor %}
+  </ul>
+  {% endif %}
+  {% if latest_program.surfaces %}
+  <h3>Puntuaciones por superficie, tal como están registradas</h3>
+  <ul class="tl-input-list">
+    {% for e in latest_program.surfaces %}<li><b>{{ e.label }} — {{ e.score }}.</b>{% if e.note %} {{ e.note }}{% endif %}</li>{% endfor %}
+  </ul>
+  {% endif %}
+  {% if latest_program.findings %}
+  <h3>Hallazgos, tal como están registrados</h3>
+  <ul class="tl-input-list">
+    {% for sev, n in latest_program.findings.items() %}<li><b>{{ sev }} — {{ n }}.</b></li>{% endfor %}
+  </ul>
+  {% if latest_program.findings_note %}<p>{{ latest_program.findings_note }}</p>{% endif %}
+  {% endif %}
+</section>
+{% endif %}
+
+<section class="tl-panel rv">
+  <h2>Qué se auditó y cómo se puntuó</h2>
+  <p>El 27 de octubre de 2026, Sentinel sometió su propia casa a
+  la auditoría de seguridad más intensiva que pudo ejecutar: el
+  sitio web público y sus API, Sentinel Command, Sentinel Mail,
+  el servidor que los aloja, el borde de Cloudflare y el DNS tal
+  como se observan desde fuera, y los repositorios de código. La
+  rúbrica de puntuación se fijó por escrito antes de que
+  empezara cualquier prueba, y no ha cambiado desde entonces:</p>
+  <ul class="tl-input-list">
+    <li><b>NIST SP 800-53</b> — 25% de la puntuación compuesta</li>
+    <li><b>OWASP ASVS</b> (verificación de seguridad de aplicaciones) — 25%</li>
+    <li><b>CIS Benchmarks</b> — 15%</li>
+    <li><b>Calificaciones externas</b> que cualquiera puede repetir (Qualys SSL Labs, Mozilla Observatory, securityheaders) — 15%</li>
+    <li><b>Autenticación de correo electrónico</b> (una lista de verificación fija de 12 puntos: SPF, DKIM, DMARC, MTA-STS, TLS-RPT y más) — 10%</li>
+    <li><b>Cadena de suministro</b> (dependencias fijadas por hash, escaneo de vulnerabilidades, postura de los repositorios) — 10%</li>
+  </ul>
+  <p>Alcance, declarado con honestidad: esto es una
+  autoevaluación contra estándares públicos nombrados, más las
+  calificaciones externas de terceros que cualquiera puede
+  repetir. No es una certificación, y a ninguna empresa externa
+  se le pagó por producir estos números.</p>
+  <p>Un resultado por marco que merece declararse por sí solo:
+  OWASP ASVS Nivel 2 salió al <b>100% en ambas aplicaciones</b>
+  — 91 de 91 requisitos aplicables en el sitio público,
+  123 de 123 en Sentinel Command.</p>
+</section>
+
+<section class="tl-panel rv">
+  <h2>La línea de tiempo de las puntuaciones — 27 de octubre de 2026</h2>
+  <ul class="tl-input-list">
+    <li><b>77.1 (C+) — al inicio.</b> La puntuación compuesta tal como se encontró, antes de cualquier pasada de correcciones.</li>
+    <li><b>81.5 (B−) — tras la pasada de correcciones.</b> La pasada de remediación del mismo día, impulsada principalmente por el componente de CIS Benchmarks (+29.1 puntos de marco).</li>
+    <li><b>82.7 (B−) — final.</b> La cifra de cierre después de que aterrizaron las últimas mejoras verificadas de la auditoría, incluido el componente de calificaciones externas.</li>
+  </ul>
+  <p>Cada punto entre 82.7 y 100 quedó explicado en el registro
+  de auditoría ese mismo día — nombrado, con su costo calculado,
+  y programado o aceptado deliberadamente. Nada en la brecha
+  fue una sorpresa sin dueño.</p>
+</section>
+
+<section class="tl-panel rv">
+  <h2>Reauditoría — 31 de octubre de 2026: dos números, a propósito</h2>
+  <ul class="tl-input-list">
+    <li><b>82.7 (B−) — rúbrica congelada.</b> Puntuada exactamente como el 27 de octubre, la compuesta de la reauditoría queda plana: ningún componente retrocedió y ninguno avanzó, porque cada deducción restante en el alcance congelado espera una decisión o una acción reservada al propietario.</li>
+    <li><b>71.2 (C−) — rúbrica dura.</b> El mismo sitio puntuado con más dureza: cuenta OWASP ASVS Nivel 3 en vez de Nivel 2, y NIST SP 800-53 no concede crédito parcial — una familia está Satisfied o puntúa cero.</li>
+  </ul>
+  <p>¿Por qué dos números? El número congelado mantiene honesta
+  la comparación con el 27 de octubre — misma rúbrica, mismos
+  pesos, sin mover los postes. El número duro cuenta más y
+  perdona menos, así que es la mejor medida de la distancia que
+  queda: 28.8 puntos, cada uno nombrado abajo y en el registro
+  de auditoría.</p>
+</section>
+
+<section class="tl-panel rv">
+  <h2>Lo que todavía resta puntos</h2>
+  <p>Nombrados como los nombran los registros de auditoría. Cada
+  punto de abajo es real, está vigente a fecha de la
+  reauditoría del 31 de octubre de 2026, y espera una decisión
+  o una sesión — no un descubrimiento:</p>
+  <ul class="tl-input-list">
+    <li>El borde de Cloudflare todavía permite TLS 1.0/1.1 — el único ajuste entre este sitio y una calificación de borde en el rango A; nuestros propios servidores obtienen A+ con SSL Labs mientras el ápice probado en el borde puntúa B.</li>
+    <li>La aplicación de DMARC todavía no se ha reforzado — el registro sigue en <i>p=none</i>, con MTA-STS y TLS-RPT aún sin activar.</li>
+    <li>Las copias de seguridad aún no se han probado con una restauración, a la espera de una decisión sobre la custodia de la clave — las copias se crean, se verifican y se sacan del servidor, pero la ruta de descifrar y restaurar no se ha probado de principio a fin.</li>
+    <li>Todavía no hay un canal de alertas fuera del servidor — las alertas siguen llegando al propio servidor, así que una intrusión podría silenciar las alarmas con él.</li>
+    <li>La protección de ramas no está activada en el sentido fuerte — sin revisiones obligatorias ni comprobaciones de estado en los repositorios; la convención de despliegue es directa a la rama principal (direct-to-main), puntuada tal como está.</li>
+    <li>La precarga HSTS (preload) aún no se ha unido — un «todavía no» deliberado, y la única línea de ASVS Nivel 3 que queda sin reclamar para el sitio público.</li>
+  </ul>
+  <p>Cuando cualquiera de estos puntos se cierre, los números
+  de esta página se moverán — y solo cuando la evidencia de la
+  reauditoría lo diga.</p>
+</section>
+
+<aside class="reader-cta" aria-label="Trabaja con Sentinel Safeguard">
+  <h2>¿Te preocupa que algo así pueda pasarle a tu negocio?</h2>
+  <p>No tienes que adivinar cómo estás. Haz la evaluación de
+  seguridad gratuita de Sentinel — unos minutos en tu navegador,
+  nada de lo que escribas se envía a ninguna parte — o reserva
+  una revisión y háblalo directamente con Sentinel. La empresa
+  trabaja solo con cita previa, y todo trabajo empieza con una
+  conversación.</p>
+  <p class="reader-cta-actions">
+    <a class="btn-link" href="/protect-your-data#self-check">Haz la evaluación gratuita &rarr;</a>
+    &nbsp;&nbsp;
+    <a class="btn-link" href="/es/contacto">Reservar una revisión &rarr;</a>
+  </p>
+</aside>
+</section>

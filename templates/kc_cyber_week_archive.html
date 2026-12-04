@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}This Week in KC Cyber — Archive{% endblock %}
+{% block description %}The archive of This Week in KC Cyber: every past week of published Kansas City Sentinel News items and recorded KC Cyber Weather readings.{% endblock %}
+{% block og_title %}This Week in KC Cyber — the archive{% endblock %}
+{% block og_description %}Past weeks of Kansas City cyber news and weather readings, drawn from Sentinel Safeguard's published record only.{% endblock %}
+{% block content %}
+<section class="pagehead rv">
+  <h1>This Week in KC Cyber — <span class="grn">the archive</span></h1>
+  <p class="sub">Every past week, kept. This archive is generated
+  live from the same record as
+  <a href="/kc-cyber-week">KC Cyber Week</a> — the published Kansas
+  City items on Sentinel News and the recorded
+  <a href="/kc-cyber-weather">KC Cyber Weather</a> readings —
+  grouped by week, newest first. Nothing is filed by hand and
+  nothing is added to fill a quiet week; a week with no published
+  Kansas City items says exactly that.</p>
+</section>
+
+{% for week in weeks %}
+<section class="rv">
+  <h2>Week of <time datetime="{{ week.start_iso }}">{{ week.start_long }}</time> – <time datetime="{{ week.end_iso }}">{{ week.end_long }}</time>{% if week.is_current %} (this week){% endif %}</h2>
+  {% if week.weather.rows %}
+  <p>Kansas City Cyber Weather readings recorded this week:</p>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th scope="col">Date</th><th scope="col">Cyber DEFCON</th><th scope="col">Geopolitical DEFCON (est.)</th></tr></thead>
+    <tbody>
+    {% for row in week.weather.rows | reverse %}
+      <tr><td><time datetime="{{ row.date }}">{{ row.date_long }}</time></td>
+      <td>{% if row.cyber %}{{ row.cyber }} &mdash; {{ row.cyber_name }}{% else %}—{% endif %}</td>
+      <td>{% if row.geo %}{{ row.geo }} &mdash; {{ row.geo_name }}{% else %}—{% endif %}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% endif %}
+  {% if week.stories %}
+  <div class="ins-list stagger-list">
+    {% for item in week.stories %}
+    <article class="ins-card">
+      <p class="ins-date"><time datetime="{{ item.date }}">{{ item.date_long }}</time><span class="news-tag">{{ item.tag }}</span></p>
+      <h3><a href="{{ item.url }}">{{ item.title }}</a></h3>
+      <p class="ins-dek">{{ item.summary }}</p>
+      <p><a class="btn-link" href="{{ item.url }}">Read the item &rarr;</a></p>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p>No Kansas City items were published this week.</p>
+  {% endif %}
+</section>
+{% else %}
+<section class="rv">
+  <p>No weeks are on record yet. The current week stands on
+  <a href="/kc-cyber-week">KC Cyber Week</a>.</p>
+</section>
+{% endfor %}
+
+<section class="about-contact rv">
+  <h2>Talk to Sentinel</h2>
+  <p>Kansas City, Missouri &middot; <a href="tel:+18165338418">816-533-8418</a>
+  &middot; <a href="mailto:sentinel@sentinelsafeguard.net">sentinel@sentinelsafeguard.net</a>
+  &middot; <strong>By appointment only</strong> — call, email, or send
+  a message, and a time is set.</p>
+  <p>
+    <a class="btn-link" href="/contact">Send a message &rarr;</a>
+    &nbsp;&nbsp;
+    <a class="btn-link" href="/report-issue">Report an issue &rarr;</a>
+  </p>
+</section>
+{% endblock %}

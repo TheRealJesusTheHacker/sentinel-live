@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Starter Kit — Small Medical Offices{% endblock %}
+{% block description %}Sentinel Safeguard’s one-page starter-kit checklist for small medical offices: twelve plain checks for workstations, access, backups, email, and staff habits.{% endblock %}
+{% block content %}
+<section class="kit-sheet rv">
+  <p class="svc-kicker">Starter kit &middot; Sentinel Safeguard</p>
+  <h1>Small medical offices — <span class="grn">the one-page checklist</span></h1>
+  <p class="svc-what">Twelve plain checks for a small practice's
+  workstations, access, backups, email, and staff habits — the
+  HIPAA-aware basics, stated plainly.</p>
+  <p class="svc-note"><strong>The limits, stated up front:</strong>
+  Sentinel is not HIPAA certified, and no such certification is
+  claimed anywhere on this page. This checklist is general
+  information, not a compliance assessment, and it does not
+  promise any compliance outcome — a practice's compliance
+  remains the practice's own responsibility, with its own
+  advisors.</p>
+  <ul class="kit-checks">
+    <li><strong>Every person has their own login.</strong> No shared accounts at the front desk or anywhere else — one person, one account.</li>
+    <li><strong>Workstations lock themselves.</strong> A screen lock after a few idle minutes on every machine, including the busy front desk.</li>
+    <li><strong>Systems are supported and updated.</strong> No computer still runs software its maker no longer patches; updates are applied on a stated routine.</li>
+    <li><strong>Multi-factor authentication is on.</strong> Email, remote access, and the practice's record systems each ask for a second step at sign-in.</li>
+    <li><strong>Access matches each person's role.</strong> People can reach what their job needs — and nothing beyond it.</li>
+    <li><strong>Access ends the day someone leaves.</strong> Departing staff lose every login promptly, and any shared secret they knew gets changed.</li>
+    <li><strong>Backups run on a stated routine.</strong> Records and systems are backed up on a schedule someone can state out loud.</li>
+    <li><strong>A restore has actually been tested.</strong> A backup that has never been restored is a hope, not a backup — test one restore and write down the date.</li>
+    <li><strong>Backup copies live apart.</strong> At least one copy is kept separate from the machines it protects, so one bad day cannot take both.</li>
+    <li><strong>Email is set up defensively.</strong> Domain authentication and filtering are on, so messages pretending to be the practice are harder to send and easier to spot.</li>
+    <li><strong>Staff can spot a phish.</strong> Everyone has had short, plain training: unexpected attachments and payment requests are suspect by default.</li>
+    <li><strong>The first minutes are planned.</strong> The team knows what to do when something looks wrong — who to call, what not to click, and what to write down.</li>
+  </ul>
+  <p class="svc-what">Anything you could not check is a reasonable
+  place to start a conversation — that is the work Sentinel does
+  for small medical offices across the Kansas City metro, by
+  appointment only.</p>
+  <div class="kit-cta">
+    <p><a class="btn-link" href="/book">Book an appointment &rarr;</a>
+    &nbsp;&nbsp;
+    <a class="btn-link" href="/services/small-medical-offices">The full small medical offices page &rarr;</a></p>
+    <p class="svc-what">To print: use your browser's print command
+    (Ctrl+P or Cmd+P) — this checklist is laid out to fit one
+    sheet, without the site header or footer.</p>
+  </div>
+  <p class="kit-print-url">Sentinel Safeguard LLC &middot; Kansas City, MO &middot; 816-533-8418 &middot; By appointment only &middot; sentinelsafeguard.net/kits/medical-offices</p>
+</section>
+{% endblock %}

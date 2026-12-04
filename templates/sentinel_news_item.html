@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}{{ item.title }}{% endblock %}
+{% block og_title %}{{ item.title }}{% endblock %}
+{% block og_description %}{{ item.summary|truncate(160, false, '…', 0) }}{% endblock %}
+{% block og_type %}article{% endblock %}
+{% block robots %}{% if item.slug.startswith('defcon-brief-') %}noindex, follow{% else %}index, follow{% endif %}{% endblock %}
+{% block description %}{{ item.summary|truncate(160, false, '…', 0) }}{% endblock %}
+{% block head %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "headline": {{ item.title|striptags|truncate(110, True, "")|tojson }},
+  "description": {{ item.summary|striptags|tojson }},
+{% if item.date %}
+  "datePublished": {{ item.date|string|tojson }},
+  "dateModified": {{ item.date|string|tojson }},
+{% endif %}  "inLanguage": "en-US",
+  "mainEntityOfPage": {{ ("https://sentinelsafeguard.net" ~ request.url.path)|tojson }},
+  "image": "https://sentinelsafeguard.net/assets/sentinel-safeguard-logo.jpg",
+  "author": {"@id": "https://sentinelsafeguard.net/about/skyler-henderson#person"},
+  "publisher": {"@id": "https://sentinelsafeguard.net/#business"}
+}
+</script>
+{% endblock %}
+{% block content %}
+<article class="ins-post rv">
+  <p class="ins-date"><time datetime="{{ item.date }}">{{ item.date_long }}</time><span class="news-tag">{{ item.tag }}</span>
+  &middot; Sentinel Safeguard &middot; Sentinel News</p>
+  <p class="ins-byline">Author: <a href="/about/skyler-henderson">Skyler Paul Henderson</a></p>
+  <h1>{{ item.title }}</h1>
+  <p class="ins-lede">{{ item.summary }}</p>
+  <div class="ins-body">
+{{ item.html | safe }}
+  </div>
+  {% include "_reader_cta.html" %}
+  {% if item.source_name %}
+  <p class="ins-fine">Source: {% if item.source_url %}<a href="{{ item.source_url }}" rel="noopener">{{ item.source_name }}</a>{% else %}{{ item.source_name }}{% endif %}</p>
+  {% endif %}
+  <p class="ins-fine">Sentinel News items are short public
+  notices drawn from public reporting and Sentinel's own
+  announcements — general information for businesses and homes
+  in the Kansas City metro, not a promise that any single step
+  fits every system.</p>
+  <p><a class="btn-link" href="/sentinel-news">&larr; All Sentinel News</a></p>
+</article>
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Partner Directory{% endblock %}
+{% block description %}Sentinel Safeguard's Kansas City partner directory: local businesses we have an actual working relationship with and are glad to recommend.{% endblock %}
+{% block og_title %}Partner Directory — Kansas City local businesses we recommend{% endblock %}
+{% block og_description %}Local Kansas City metro businesses Sentinel Safeguard works with and recommends. No listings appear until the relationship behind them is real and recorded.{% endblock %}
+{% block content %}
+<section class="pagehead rv">
+  <h1>Kansas City <span class="grn">Partner Directory</span></h1>
+  <p class="sub">Local businesses we recommend — the Kansas City
+  metro shops, trades, and services Sentinel Safeguard has an
+  actual working relationship with and is glad to send people
+  to.</p>
+</section>
+
+<section class="rv">
+  <h2>How a business gets listed here</h2>
+  <p>One way only: we actually work with them, and the
+  relationship is real enough to stand behind in public. Being
+  pitched is not a partnership, an unanswered email is not a
+  partnership, and no business can pay to be listed. If a name
+  is on this page, Sentinel has dealt with the people behind it
+  and would send a neighbor to them without hesitation.</p>
+</section>
+
+{% if partner_entries %}
+<section class="ins-list rv">
+  {% for entry in partner_entries %}
+  <article class="ins-card">
+    <h2>{% if entry.url %}<a href="{{ entry.url }}">{{ entry.name }}</a>{% else %}{{ entry.name }}{% endif %}</h2>
+    <p class="ins-dek">{{ entry.what }}</p>
+    {% if entry.area %}<p class="ins-dek">Service area: {{ entry.area }}</p>{% endif %}
+  </article>
+  {% endfor %}
+</section>
+{% else %}
+<section class="rv">
+  <h2>The directory has no listings yet</h2>
+  <p>Sentinel Safeguard is a young company, and this directory
+  is new. Rather than pad it with prospects, pitches, or names
+  we cannot honestly stand behind, it opens empty and fills as
+  real working relationships do. When a Kansas City metro
+  business earns a place here, it will appear with what they
+  do, plainly stated.</p>
+  <p>Run a Kansas City metro business and already work with
+  us? You belong on this page —
+  <a href="/contact">get in touch</a> and we will get the
+  listing up.</p>
+</section>
+{% endif %}
+
+{% include "_reader_cta.html" %}
+{% endblock %}

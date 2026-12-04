@@ -1,0 +1,65 @@
+/* ROUND4-2026-10-31 (Lane S1): styles for the Round 4 additions —
+   the /hacked emergency checklist (screen + print, in the starter
+   kits' print pattern), the /founding-clients page, and the
+   /prices table. External file only (strict CSP: no inline styles
+   anywhere). Palette: the house black/white/green only. */
+
+/* Think You've Been Hacked? — a calm numbered checklist. On
+   screen it reads like the service pages; in print the chrome
+   disappears and the sheet is compact black on white, like the
+   starter kits (round2.css). */
+.hacked-sheet { max-width: 78ch; }
+.hacked-sheet h1 { font-size: 1.7em; }
+.hacked-steps { list-style: none; padding: 0; margin: 1em 0;
+  counter-reset: hacked-step; }
+.hacked-steps li { padding: .55em 0 .55em 3.1em; position: relative;
+  border-bottom: 1px solid rgba(0, 230, 118, .18);
+  counter-increment: hacked-step; }
+.hacked-steps li::before { content: counter(hacked-step);
+  position: absolute; left: .1em; top: .45em;
+  width: 2em; height: 2em; line-height: 2em; text-align: center;
+  border: 1px solid #00e676; border-radius: 50%; color: #00e676;
+  font-weight: 700; }
+.hacked-steps strong { display: block; }
+.hacked-print-url { display: none; }
+.hacked-cta { margin-top: 1.4em; }
+
+@media print {
+  .hacked-cta { display: none !important; }
+  .hacked-print-url { display: block !important; font-size: 10pt; }
+  .hacked-sheet { max-width: none; font-size: 10.5pt; line-height: 1.32; }
+  .hacked-sheet h1 { font-size: 16pt; }
+  .hacked-sheet h2 { font-size: 12pt; }
+  .hacked-steps li { padding: .3em 0 .3em 2.6em; border-bottom: none; }
+  .hacked-steps li::before { color: #000; border-color: #000; }
+  @page { margin: 0.5in; }
+}
+
+/* Published Starting Prices — one row per service. */
+.prices-table { width: 100%; border-collapse: collapse; margin: 1em 0; }
+.prices-table th, .prices-table td { text-align: left;
+  padding: .55em .8em .55em 0;
+  border-bottom: 1px solid rgba(0, 230, 118, .18); }
+.prices-table th { color: #00e676; }
+.prices-figure { white-space: nowrap; }
+
+/* ESTATE-PREMIUM-2026-11-03 (Sweep 1): bring the Round 4 surfaces
+   onto the shared design language — the prices table joins the
+   estate table system (eyebrow header on the surface tone,
+   hairline rows, hover tint), and the hacked checklist's
+   numbered badges get the surface fill + inset highlight.
+   Print rules above are untouched. */
+.prices-table { border-collapse: collapse; }
+.prices-table th, .prices-table td { border-bottom: 1px solid rgba(255,255,255,.06); padding: .65em .8em .65em 0; }
+.prices-table th { background: #0a0d0a; color: #00e676; font-family: "IBM Plex Mono", monospace; font-size: .78em; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+.prices-table tbody tr { transition: background-color .15s ease; }
+.prices-table tbody tr:hover { background: rgba(0,230,118,.04); }
+.hacked-steps li { border-bottom: 1px solid rgba(0,230,118,.16); padding-top: .7em; padding-bottom: .7em; }
+.hacked-steps li::before { background: #0e130e; box-shadow: inset 0 1px 0 rgba(255,255,255,.05); border-color: rgba(0,230,118,.32); }
+@media (prefers-reduced-motion: reduce) {
+  .prices-table tbody tr { transition: none !important; }
+}
+@media print {
+  .hacked-steps li::before { background: transparent; box-shadow: none; }
+  .prices-table th { background: transparent; }
+}

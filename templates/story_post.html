@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}{{ story.title_en }}{% endblock %}
+{% block og_title %}{{ story.title_en }}{% endblock %}
+{% block og_description %}{{ story.dek_en|truncate(160, false, '…', 0) }}{% endblock %}
+{% block og_type %}article{% endblock %}
+{% block description %}{{ story.dek_en|truncate(160, false, '…', 0) }}{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="/static/stories.css?v=20261107-1">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": {{ story.title_en|striptags|truncate(110, True, "")|tojson }},
+  "description": {{ story.dek_en|striptags|tojson }},
+{% if story.date %}
+  "datePublished": {{ story.date|string|tojson }},
+  "dateModified": {{ story.date|string|tojson }},
+{% endif %}  "inLanguage": "en-US",
+  "mainEntityOfPage": {{ ("https://sentinelsafeguard.net" ~ request.url.path)|tojson }},
+  "image": "https://sentinelsafeguard.net/assets/sentinel-safeguard-logo.jpg",
+  "author": {"@id": "https://sentinelsafeguard.net/about/skyler-henderson#person"},
+  "publisher": {"@id": "https://sentinelsafeguard.net/#business"}
+}
+</script>
+{% endblock %}
+{% block content %}
+<article class="ins-post rv">
+  <p class="wwf-kicker"><a href="/what-we-found">What We Found</a> &middot; a story series</p>
+  <p class="ins-date"><time datetime="{{ story.date }}">{{ story.date_long }}</time>
+  &middot; Sentinel Safeguard<span class="wwf-service">{{ story.service }}</span></p>
+  <p class="ins-byline">Author: <a href="/about/skyler-henderson">Skyler Paul Henderson</a></p>
+  <h1>{{ story.title_en }}</h1>
+  <p class="ins-lede">{{ story.dek_en }}</p>
+  {% if story.cost_en %}<p class="wwf-cost">{{ story.cost_en }}</p>{% endif %}
+  <div class="ins-body">
+{{ story.html_en | safe }}
+  </div>
+  {% include "_reader_cta.html" %}
+  <p class="ins-fine">What We Found stories describe real work in
+  plain language. They never name the customer, and any price shown
+  is the standard rate for that work, stated so a reader can compare
+  before they call anyone.</p>
+  <p><a class="btn-link" href="/what-we-found">&larr; All stories</a></p>
+</article>
+{% if more %}
+<section class="ins-list wwf-more rv">
+  <h2>More from What We Found</h2>
+  {% for s in more %}
+  <article class="ins-card">
+    <p class="ins-date"><time datetime="{{ s.date }}">{{ s.date_long }}</time><span class="wwf-service">{{ s.service }}</span></p>
+    <h2><a href="{{ s.url }}">{{ s.title_en }}</a></h2>
+    <p class="ins-dek">{{ s.dek_en }}</p>
+    {% if s.cost_en %}<p class="wwf-costline">{{ s.cost_en }}</p>{% endif %}
+    <p><a class="btn-link" href="{{ s.url }}">Read the story &rarr;</a></p>
+  </article>
+  {% endfor %}
+</section>
+{% endif %}
+{% endblock %}

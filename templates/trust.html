@@ -1,0 +1,162 @@
+{% extends "base.html" %}
+{% block title %}Trust Center{% endblock %}
+{% block description %}Sentinel Safeguard's Trust Center: one hub linking the published audit scores, the data-protection page, live systems status and uptime, and security contact.{% endblock %}
+{% block og_title %}Trust Center — Sentinel Safeguard's public record, in one place{% endblock %}
+{% block og_description %}Every trust claim Sentinel makes in public lives on a page of its own. This hub links those pages and adds no claim of its own.{% endblock %}
+{% block content %}
+<section class="pagehead rv">
+  <h1>Trust <span class="grn">Center</span></h1>
+  <p class="sub">Everything Sentinel publishes about its own
+  trustworthiness lives on a page of its own, where the record
+  sits. This page is the hub for those pages — it links them and
+  adds no claim of its own, so nothing here can drift from the
+  record it points to.</p>
+  <nav class="svc-jump" aria-label="On this page">
+    <a href="#verify-company">Verify the Company</a>
+    <a href="#scores">Audit Scores</a>
+    <a href="#academy-integrity">Academy Integrity</a>
+    <a href="#data">Protecting Your Data</a>
+    <a href="#status">Live Status</a>
+    <a href="#security-contact">Security Contact</a>
+    <a href="#privacy">Privacy</a>
+    <a href="#audit-scores">Audit Scores</a>
+    <a href="#uptime">Uptime</a>
+    <a href="#changelog">Changelog</a>
+  </nav>
+</section>
+
+<section class="svc rv" id="verify-company">
+  <p class="svc-kicker">The public record</p>
+  <h2>Verify Sentinel Safeguard LLC</h2>
+  <p class="svc-what">Sentinel Safeguard is a Missouri limited
+  liability company, and the records that establish that are
+  public. This section states what those records say and where
+  to check each one — nothing here asks to be taken on this
+  page's word.</p>
+  <p class="svc-what"><strong>A registered Missouri
+  company.</strong> The Missouri Secretary of State's business
+  register lists Sentinel Safeguard LLC, Charter No.
+  LC014522598, status Active, formed January 28, 2024. Check it
+  yourself in the state's Business Entity Search — search the
+  charter number, or the company name. No account is needed, and
+  the search is free.</p>
+  <p><a class="btn-link" href="https://bsd.sos.mo.gov/BusinessEntity/BESearch.aspx?SearchType=0">Search the Missouri register &rarr;</a></p>
+  <p class="svc-what"><strong>Licensed in Kansas City.</strong>
+  Kansas City, Missouri issued the company's business license in
+  the category "Other Computer Related Services," effective
+  through December 31, 2026. City business licenses are
+  administered by the Revenue Division through the KC QuickTax
+  portal, and license status can be confirmed with the city
+  directly.</p>
+  <p class="svc-what"><strong>The company, exactly as it appears
+  on its business card:</strong><br>
+  SENTINEL SAFEGUARD LLC<br>
+  Kansas City, Missouri<br>
+  (816) 533-8418<br>
+  <a href="mailto:sentinel@sentinelsafeguard.net">sentinel@sentinelsafeguard.net</a><br>
+  sentinelsafeguard.net<br>
+  By appointment only</p>
+  <p class="svc-what"><strong>More checks anyone can
+  run:</strong> the published audit scores, with what still
+  deducts from them stated on the page; the live uptime record,
+  computed from the monitor's own log; a Sentinel Academy
+  certificate checked against the Academy's public verification
+  page; and Sentinel Command itself, running in the open as a
+  public demo on demonstration data.</p>
+  <p><a class="btn-link" href="/trust#audit-scores">Read the audit scores &rarr;</a>
+  &nbsp;&nbsp;
+  <a class="btn-link" href="/trust#uptime">See the uptime record &rarr;</a>
+  &nbsp;&nbsp;
+  <a class="btn-link" href="https://academy.sentinelsafeguard.net/verify">Verify an Academy certificate &rarr;</a>
+  &nbsp;&nbsp;
+  <a class="btn-link" href="https://demo.sentinelsafeguard.net">Open the public demo &rarr;</a></p>
+  <p class="svc-what"><strong>What is deliberately not on this
+  page:</strong> tax ID numbers, ownership documents, and any
+  street address. Posting those invites fraud against the
+  business and the people it serves, and none of them is needed
+  to check that the company is real — the State of Missouri and
+  the City of Kansas City hold the records, and both confirm
+  them to anyone who asks.</p>
+</section>
+
+<section class="svc rv" id="scores">
+  <p class="svc-kicker">Our own results</p>
+  <h2>Audit scores, published</h2>
+  <p class="svc-what">Sentinel put its own house through a
+  security audit and published the scores — the rubric named
+  first, every figure dated, and what still deducts listed rather
+  than buried. The numbers and the scope live on the Audit Scores
+  page; this hub simply points at them.</p>
+  <p><a class="btn-link" href="/trust#audit-scores">Read the audit scores &rarr;</a></p>
+</section>
+
+<section class="svc rv" id="academy-integrity">
+  <p class="svc-kicker">Sentinel Academy</p>
+  <h2>Exam integrity, stated in public</h2>
+  <p class="svc-what">Sentinel Academy publishes how its exams
+  protect their integrity — what the Academy does, and what it
+  honestly cannot do for an unproctored exam — on its own
+  integrity page.</p>
+  <p><a class="btn-link" href="https://academy.sentinelsafeguard.net/integrity">Read the Academy integrity page &rarr;</a></p>
+</section>
+
+<section class="svc rv" id="data">
+  <p class="svc-kicker">Your data</p>
+  <h2>How we protect your data</h2>
+  <p class="svc-what">How Sentinel handles backups, access, and
+  the systems client work runs on, in plain language — what is
+  actually in place, stated on the page that carries it.</p>
+  <p><a class="btn-link" href="/protect-your-data">Read how we protect your data &rarr;</a></p>
+</section>
+
+<section class="svc rv" id="status">
+  <p class="svc-kicker">Live</p>
+  <h2>Systems status, as checked</h2>
+  <p class="svc-what">A small monitor on Sentinel's server checks
+  the public services about every five minutes. The strip below
+  is the same one the footer of every page carries, fed by the
+  same check log:</p>
+  {% if status_strip %}<div class="status-strip" role="region" aria-label="Sentinel systems status"><span class="status-strip-label">Systems:</span>{% for svc in status_strip %}<span class="status-item"><span class="status-dot status-{{ svc.state|lower }}" aria-hidden="true"></span>{{ svc.label }}: {{ svc.state }}</span>{% endfor %}</div>{% else %}<p class="svc-note">The live strip is not showing right now — the monitor's log is missing or stale, and this page does not guess a state. The availability page below states what the log does hold.</p>{% endif %}
+  <p class="svc-what">The availability page carries the per-service
+  table computed from that log, and the uptime page carries the
+  day-by-day history the log has accumulated so far.</p>
+  <p><a class="btn-link" href="/book#availability">See availability &rarr;</a>
+  &nbsp;&nbsp;
+  <a class="btn-link" href="/trust#uptime">See uptime history &rarr;</a></p>
+</section>
+
+<section class="svc rv" id="security-contact">
+  <p class="svc-kicker">Security contact</p>
+  <h2>Reporting a security problem</h2>
+  <p class="svc-what">Sentinel publishes a standard security
+  contact record (security.txt) naming where a security problem
+  should be reported, and a disclosure page stating how reports
+  are handled.</p>
+  <p><a class="btn-link" href="/.well-known/security.txt">Read security.txt &rarr;</a>
+  &nbsp;&nbsp;
+  <a class="btn-link" href="/disclosure">Read the disclosure policy &rarr;</a></p>
+</section>
+
+<section class="svc rv" id="privacy">
+  <p class="svc-kicker">Privacy</p>
+  <h2>What this site collects</h2>
+  <p class="svc-what">The privacy page states what this website's
+  forms collect, what the visitor log holds, and how to ask for a
+  submission to be deleted — every claim on it traces to the
+  code's actual data flows.</p>
+  <p><a class="btn-link" href="/privacy">Read the privacy page &rarr;</a></p>
+</section>
+
+<section class="svc rv" id="changes">
+  <p class="svc-kicker">Changes</p>
+  <h2>What changed, in public</h2>
+  <p class="svc-what">Changes to this public estate are recorded
+  on the changelog as they ship — new pages and improvements
+  anyone can see, with security work described in general terms
+  on purpose.</p>
+  <p><a class="btn-link" href="/trust#changelog">Read the changelog &rarr;</a></p>
+</section>
+{% include "_hub_audit_scores.html" %}
+{% include "_hub_uptime.html" %}
+{% include "_hub_changelog.html" %}
+{% endblock %}

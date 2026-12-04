@@ -1,0 +1,66 @@
+{% extends "base_es.html" %}
+{% block title %}{{ month_label }} — Noticias Sentinel{% endblock %}
+{% block description %}Noticias Sentinel en {{ month_label }}: cada artículo publicado de ese mes, del más reciente al más antiguo, con filtros por tema y ámbito.{% endblock %}
+{% block og_title %}Noticias Sentinel — {{ month_label }}{% endblock %}
+{% block og_description %}Cada artículo publicado de Noticias Sentinel de {{ month_label }}, del más reciente al más antiguo.{% endblock %}
+{% block content %}
+<section class="pagehead rv">
+  <h1>Noticias Sentinel: <span class="grn">{{ month_label }}</span></h1>
+  <p class="sub">{{ total_month }} artículo{{ "" if total_month == 1 else "s" }}
+  publicado{{ "" if total_month == 1 else "s" }} en {{ month_label }}.{% if tag or scope %}
+  Con los filtros quedan {{ total }} artículo{{ "" if total == 1 else "s" }}{% if tag %} de tema <strong>{{ tag }}</strong>{% endif %}{% if tag and scope %} y{% endif %}{% if scope %} de ámbito <strong>{{ scope }}</strong>{% endif %} —
+  <a href="{{ month_url }}">quita los filtros</a> para ver el mes completo.{% endif %}
+  Los demás meses están en el
+  <a href="/es/noticias/archivo">índice del archivo</a>; una
+  palabra se encuentra antes en
+  <a href="/es/noticias/buscar">la búsqueda del archivo</a>.
+  Los artículos se publican en inglés y se leen en su idioma
+  original. Los borradores nunca aparecen aquí.</p>
+  <p class="sub">Tema:
+  {% for f in tag_facets %}{% if f.active %}<strong>{{ f.name }} ({{ f.count }})</strong>{% else %}<a href="{{ f.url }}">{{ f.name }} ({{ f.count }})</a>{% endif %}{% if not loop.last %} &middot; {% endif %}{% endfor %}<br>
+  Ámbito:
+  {% for f in scope_facets %}{% if f.active %}<strong>{{ f.name }} ({{ f.count }})</strong>{% else %}<a href="{{ f.url }}">{{ f.name }} ({{ f.count }})</a>{% endif %}{% if not loop.last %} &middot; {% endif %}{% endfor %}</p>
+</section>
+
+<section class="ins-list rv stagger-list">
+  {% for item in items %}
+  <article class="ins-card">
+    <p class="ins-date"><time datetime="{{ item.date }}">{{ item.date_long }}</time><span class="news-tag">{{ item.tag }}</span>{% if item.scope %} <span class="news-tag">{{ item.scope }}</span>{% endif %}</p>
+    <h2><a href="{{ item.url }}">{{ item.title }}</a></h2>
+    <p class="ins-dek">{{ item.summary }}</p>
+    <p><a class="btn-link" href="{{ item.url }}">Leer el artículo &rarr;</a></p>
+  </article>
+  {% else %}
+  <p class="ins-dek"><strong>Nada publicado coincide.</strong>
+  {% if tag or scope %}Ningún artículo de {{ month_label }}
+  lleva ese tema y ese ámbito a la vez — esa es la respuesta
+  completa, dicha con claridad. <a href="{{ month_url }}">Mira
+  el mes completo</a>.{% else %}Ningún artículo se publicó en
+  {{ month_label }} — esa es la respuesta completa, dicha con
+  claridad. El <a href="/es/noticias/archivo">índice del
+  archivo</a> lista los meses que sí tienen artículos.{% endif %}</p>
+  {% endfor %}
+</section>
+
+{% if pages > 1 %}
+<nav class="ins-list rv" aria-label="Páginas del archivo">
+  <p class="ins-dek">Página {{ page }} de {{ pages }} &middot;
+  {% if has_prev %}<a class="btn-link" href="{{ prev_url }}">&larr; Más recientes</a>{% endif %}
+  {% if has_prev and has_next %} &middot; {% endif %}
+  {% if has_next %}<a class="btn-link" href="{{ next_url }}">Más antiguos &rarr;</a>{% endif %}</p>
+</nav>
+{% endif %}
+
+<section class="about-contact rv">
+  <h2>Habla con Sentinel</h2>
+  <p>Kansas City, Missouri &middot; <a href="tel:+18165338418">816-533-8418</a>
+  &middot; <a href="mailto:sentinel@sentinelsafeguard.net">sentinel@sentinelsafeguard.net</a>
+  &middot; <strong>Solo con cita</strong> — llama, escribe un
+  correo o envía un mensaje y se fija una hora.</p>
+  <p>
+    <a class="btn-link" href="/es/contacto">Enviar un mensaje &rarr;</a>
+    &nbsp;&nbsp;
+    <a class="btn-link" href="/report-issue">Reportar un problema &rarr;</a>
+  </p>
+</section>
+{% endblock %}

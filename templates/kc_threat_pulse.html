@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+{% block title %}KC Threat Pulse{% endblock %}
+{% block description %}KC Threat Pulse: Kansas City's current cyber picture on one page — the live Cyber and Geopolitical DEFCON levels, KC Cyber Weather, scam alerts, and news.{% endblock %}
+{% block og_title %}KC Threat Pulse — Kansas City's live cyber picture{% endblock %}
+{% block og_description %}One page, only already-public data: current DEFCON levels, this week's Kansas City readings, KC scam alerts, and the newest published Sentinel News.{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="/static/vendor/leaflet/leaflet.css?v=20261031-1" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
+<script src="/static/vendor/leaflet/leaflet.js?v=20261031-1" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
+{% endblock %}
+{% block content %}
+<section class="pagehead rv">
+  <h1>KC <span class="grn">Threat Pulse</span></h1>
+  <p class="sub">Kansas City's cyber picture on one page, drawn live
+  at the moment you open it — and refreshed while you watch — from
+  data Sentinel already publishes: the current DEFCON levels, the
+  recorded <a href="/kc-cyber-weather">KC Cyber Weather</a>
+  readings, <a href="/kc-scam-alerts">KC Scam Alerts</a>, and
+  published <a href="/sentinel-news">Sentinel News</a>. Nothing here
+  comes from anywhere else, and nothing internal is shown.</p>
+  <p id="pulse-updated" class="dim" role="status">Showing the levels as last computed — see the timestamps below.</p>
+</section>
+
+<section class="rv">
+  <h2>Kansas City, on the map</h2>
+  <div id="kcmap" class="map rvf" data-defcon="{% if cyber_defcon %}{{ cyber_defcon.defcon }}{% endif %}"></div>
+  <div class="maplegend rv">
+    <b>Reading the map</b>
+    <span>The marker is Kansas City — Sentinel's home ground. The ring
+    is the metro the week's readings and alerts describe. The ring's
+    colour follows the current Cyber DEFCON: the smaller the number,
+    the more serious the picture.</span>
+  </div>
+  <p class="dim">Same map engine and basemaps as the
+  <a href="/threat-map">Threat Map</a> — streets, satellite, and dark
+  views in the layer control (top right).</p>
+</section>
+
+<section class="tl-panel rv">
+  <h2>Current levels</h2>
+  <ul>
+    {% if cyber_defcon %}<li>Cyber DEFCON: <strong class="tl-lvl tl-lvl-{{ 6 - cyber_defcon.defcon }}" id="pulse-cyber"><span data-roll="{{ cyber_defcon.defcon }}">{{ cyber_defcon.defcon }}</span> &mdash; {{ cyber_defcon.name }}</strong> &middot; {% if cyber_defcon_stale %}last computed <time datetime="{{ cyber_defcon.computed_at }}">{{ cyber_defcon.computed_at|ct_time }}</time> &mdash; treat as out of date{% else %}updated <time datetime="{{ cyber_defcon.computed_at }}">{{ cyber_defcon.computed_at|ct_time }}</time>{% endif %} &middot; <a href="/operations#cyber-defcon">how this level is set</a></li>{% else %}<li>Cyber DEFCON: being computed.</li>{% endif %}
+    {% if geo_defcon %}<li>Geopolitical DEFCON (estimate): <strong class="tl-lvl tl-lvl-{{ 6 - geo_defcon.defcon }}"><span data-roll="{{ geo_defcon.defcon }}">{{ geo_defcon.defcon }}</span> &mdash; {{ geo_defcon.name }}</strong> &middot; {% if geo_defcon_stale %}last computed <time datetime="{{ geo_defcon.computed_at }}">{{ geo_defcon.computed_at|ct_time }}</time> &mdash; treat as out of date{% else %}updated <time datetime="{{ geo_defcon.computed_at }}">{{ geo_defcon.computed_at|ct_time }}</time>{% endif %} &middot; <a href="/operations#geopolitical">how this estimate is set</a></li>{% else %}<li>Geopolitical DEFCON (estimate): being computed.</li>{% endif %}
+  </ul>
+</section>
+
+<section class="rv">
+  <h2>Latest published Sentinel News</h2>
+  <p class="dim" id="pulse-ticker-note">The newest published items, newest first. This list refreshes itself about once a minute while the page is open.</p>
+  <div class="ins-list stagger-list" id="pulse-ticker">
+    {% for item in pulse_view.news %}
+    <article class="ins-card">
+      <p class="ins-date"><time datetime="{{ item.date }}">{{ item.date_long }}</time><span class="news-tag">{{ item.tag }}</span>{% if item.scope %}<span class="wwf-service">{{ item.scope }}</span>{% endif %}</p>
+      <h3><a href="{{ item.url }}">{{ item.title }}</a></h3>
+      <p class="ins-dek">{{ item.summary }}</p>
+      <p><a class="btn-link" href="{{ item.url }}">Read the item &rarr;</a></p>
+    </article>
+    {% else %}
+    <p>No news items are published right now.</p>
+    {% endfor %}
+  </div>
+  <p><a class="btn-link" href="/sentinel-news">All Sentinel News &rarr;</a></p>
+</section>
+
+<section class="tl-panel rv">
+  <h2>This week's KC Cyber Weather</h2>
+  {% if pulse_view.week.weather.rows %}
+  {{ pulse_view.week.weather_chart | safe }}
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th scope="col">Date</th><th scope="col">Cyber DEFCON</th><th scope="col">Geopolitical DEFCON (est.)</th></tr></thead>
+    <tbody>
+    {% for row in pulse_view.week.weather.rows | reverse %}
+      <tr><td><time datetime="{{ row.date }}">{{ row.date_long }}</time></td>
+      <td>{% if row.cyber %}{{ row.cyber }} &mdash; {{ row.cyber_name }}{% else %}—{% endif %}</td>
+      <td>{% if row.geo %}{{ row.geo }} &mdash; {{ row.geo_name }}{% else %}—{% endif %}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% else %}
+  <p>No readings were recorded in the last seven days. The full record
+  stands on the <a href="/kc-cyber-weather">KC Cyber Weather</a> page.</p>
+  {% endif %}
+  <p><a class="btn-link" href="/kc-cyber-week">KC Cyber Week &rarr;</a>
+  &nbsp;&nbsp;
+  <a class="btn-link" href="/kc-cyber-week/archive">The week archive &rarr;</a></p>
+</section>
+
+<section class="rv">
+  <h2>Latest KC scam alerts</h2>
+  {% if pulse_view.alerts %}
+  <div class="ins-list stagger-list">
+    {% for item in pulse_view.alerts %}
+    <article class="ins-card">
+      <p class="ins-date"><time datetime="{{ item.date }}">{{ item.date_long }}</time></p>
+      <h3><a href="{{ item.url }}">{{ item.title }}</a></h3>
+      <p class="ins-dek">{{ item.summary }}</p>
+      <p><a class="btn-link" href="{{ item.url }}">Read the alert &rarr;</a></p>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p>No KC scam alerts are current. The standing guidance lives on
+  <a href="/kc-scam-alerts">KC Scam Alerts</a>.</p>
+  {% endif %}
+  <p><a class="btn-link" href="/kc-scam-alerts">All KC Scam Alerts &rarr;</a></p>
+</section>
+
+<section class="about-contact rv">
+  <h2>Talk to Sentinel</h2>
+  <p>Kansas City, Missouri &middot; <a href="tel:+18165338418">816-533-8418</a>
+  &middot; <a href="mailto:sentinel@sentinelsafeguard.net">sentinel@sentinelsafeguard.net</a>
+  &middot; <strong>By appointment only</strong> — call, email, or send
+  a message, and a time is set.</p>
+  <p>
+    <a class="btn-link" href="/contact">Send a message &rarr;</a>
+    &nbsp;&nbsp;
+    <a class="btn-link" href="/report-issue">Report an issue &rarr;</a>
+  </p>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="/static/js/kc-pulse.js?v=20261109-1"></script>
+{% endblock %}

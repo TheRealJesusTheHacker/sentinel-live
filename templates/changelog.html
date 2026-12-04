@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Changelog{% endblock %}
+{% block description %}The public changelog for Sentinel Safeguard's website and public services: new pages and improvements as they ship, security work in general terms.{% endblock %}
+{% block content %}
+<section class="pagehead rv">
+  <h1>Changelog — <span class="grn">what changed, in public</span></h1>
+  <p class="sub">Changes to Sentinel's public website and services,
+  recorded as they ship. Only changes a visitor can see are listed
+  here, and security work is described in general terms on
+  purpose — enough to know the work happened, never enough to
+  help anyone attack the place.</p>
+</section>
+
+{% include "_changelog_entries.html" %}
+
+<section class="svc rv">
+  <p class="svc-kicker">How this page is kept</p>
+  <h2>Curated, not scraped</h2>
+  <p class="svc-what">Every entry here is written by hand for this
+  page when a change ships — nothing is pulled automatically from
+  internal records. If a change is not listed, it was not a
+  public-facing change.</p>
+  <p><a class="btn-link" href="/trust">Visit the Trust Center &rarr;</a></p>
+</section>
+{% endblock %}

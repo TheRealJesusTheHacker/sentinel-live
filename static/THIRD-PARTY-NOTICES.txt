@@ -1,0 +1,36 @@
+Third-Party Notices — Sentinel Live (sentinelsafeguard.net)
+============================================================
+
+The Sentinel Live software itself is proprietary to Sentinel Safeguard LLC
+(see the LICENSE file in the project root). The third-party components below
+are used under their own licenses, which remain in force for those components.
+
+1. Leaflet 1.9.4 (interactive maps) — static/vendor/leaflet/
+   Copyright (c) 2010-2023 Vladimir Agafonkin
+   Copyright (c) 2010-2011 CloudMade
+   Licensed under the BSD 2-Clause License.
+   The copyright notice above is also preserved in the header of leaflet.js
+   as distributed. Project: https://leafletjs.com
+
+2. Archivo (typeface, woff2 subsets) — static/fonts/
+   Copyright 2020 The Archivo Project Authors
+   Licensed under the SIL Open Font License, Version 1.1.
+   License text: https://openfontlicense.org
+
+3. IBM Plex Mono (typeface, woff2 subsets) — static/fonts/
+   Copyright (c) 2017 IBM Corp.
+   Licensed under the SIL Open Font License, Version 1.1.
+   License text: https://openfontlicense.org
+
+4. Map imagery and basemap data (loaded at runtime, not redistributed)
+   Esri, HERE, Garmin, OpenStreetMap contributors, and the GIS User
+   Community; satellite layers: Esri, Maxar, Earthstar Geographics.
+   Attribution is displayed on each map, as the providers require.
+
+5. Cloudflare Turnstile (form protection)
+   Loaded at runtime from Cloudflare; not copied or redistributed.
+
+6. Feather-style social icons (footer) — static/icons/social.svg
+   Line icons drawn in the Feather Icons style, used only to link
+   Sentinel's own Facebook, Instagram, and GitHub profiles.
+   Feather Icons are MIT-licensed: https://feathericons.com

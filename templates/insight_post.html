@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}{{ post.title }}{% endblock %}
+{% block og_title %}{{ post.title }}{% endblock %}
+{% block og_description %}{{ post.dek|truncate(160, false, '…', 0) }}{% endblock %}
+{% block og_type %}article{% endblock %}
+{% block description %}{{ post.dek|truncate(160, false, '…', 0) }}{% endblock %}
+{% block head %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": {{ post.title|striptags|truncate(110, True, "")|tojson }},
+  "description": {{ post.dek|striptags|tojson }},
+{% if post.date %}
+  "datePublished": {{ post.date|string|tojson }},
+  "dateModified": {{ post.date|string|tojson }},
+{% endif %}  "inLanguage": "en-US",
+  "mainEntityOfPage": {{ ("https://sentinelsafeguard.net" ~ request.url.path)|tojson }},
+  "image": "https://sentinelsafeguard.net/assets/sentinel-safeguard-logo.jpg",
+  "author": {"@id": "https://sentinelsafeguard.net/about/skyler-henderson#person"},
+  "publisher": {"@id": "https://sentinelsafeguard.net/#business"}
+}
+</script>
+{% endblock %}
+{% block content %}
+<article class="ins-post rv">
+  <p class="ins-date"><time datetime="{{ post.date }}">{{ post.date_long }}</time>
+  &middot; Sentinel Safeguard &middot; Insights</p>
+  <p class="ins-byline">Author: <a href="/about/skyler-henderson">Skyler Paul Henderson</a></p>
+  <h1>{{ post.title }}</h1>
+  <p class="ins-lede">{{ post.dek }}</p>
+  <div class="ins-body">
+{{ post.html | safe }}
+  </div>
+  {% include "_reader_cta.html" %}
+  <p class="ins-fine">Insights are educational notes drawn from
+  public reporting — general guidance for businesses and homes,
+  written in plain language. They are not a promise that any
+  single step fits every system; when a setting is one other
+  people depend on, ask before you change it.</p>
+  <p><a class="btn-link" href="/insights">&larr; All Insights</a></p>
+</article>
+{% endblock %}

@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Ask a Hacker{% endblock %}
+{% block description %}Ask a security question and read the answered ones: plain-language answers from Sentinel Safeguard in Kansas City, Missouri. No question is too basic.{% endblock %}
+{% block og_title %}Ask a Hacker — your security questions, answered plainly{% endblock %}
+{% block og_description %}Ask a security question and read the answered ones: plain-language answers from Sentinel Safeguard in Kansas City, Missouri. No question is too basic.{% endblock %}
+{% block content %}
+<section class="pagehead rv">
+  <h1>Ask a Hacker — <span class="grn">your questions, answered plainly</span></h1>
+  <p class="sub">The questions below were asked by readers and
+  answered by Sentinel, in plain language. Asking is free and
+  there is no such thing as a question that is too basic — the
+  basic questions are the ones that prevent the expensive
+  nights. Answers are general guidance, not a look at your
+  systems: nothing here inspects your accounts or your network.</p>
+</section>
+
+<section class="ins-list rv">
+  {% for post in posts %}
+  <article class="ins-card">
+    <p class="ins-date"><time datetime="{{ post.date }}">{{ post.date_long }}</time></p>
+    <h2><a href="{{ post.url }}">{{ post.title }}</a></h2>
+    <p class="ins-dek">{{ post.dek }}</p>
+    <p><a class="btn-link" href="{{ post.url }}">Read the answer &rarr;</a></p>
+  </article>
+  {% else %}
+  <p class="ins-dek">No answered questions yet — ask the first one.</p>
+  {% endfor %}
+</section>
+
+<section class="svc rv" id="ask">
+  <p class="svc-kicker">Ask a question</p>
+  <h2>Ask the question</h2>
+  <p class="svc-what">Use the form below. It is the site's own
+  contact form with the <strong>Ask a Hacker</strong> category
+  already marked, so your question lands with Sentinel exactly
+  like any other message — and if Sentinel answers it here, the
+  answer is published without your name or email. Personal
+  details stay out of published answers; do not send passwords
+  or account numbers, ever, to anyone.</p>
+  <div class="contact-panel">
+    <form class="contact-form" id="contact-form">
+      <input id="cf-category" name="category" type="hidden" value="Ask a Hacker">
+      <div class="field"><label for="cf-name">Your name</label><input id="cf-name" name="name" type="text" autocomplete="name" required maxlength="120"></div>
+      <div class="field"><label for="cf-email">Email</label><input id="cf-email" name="email" type="email" autocomplete="email" required maxlength="160"></div>
+      <div class="field field-wide"><label for="cf-subject">Subject <span class="optional">(optional)</span></label><input id="cf-subject" name="subject" type="text" maxlength="160"></div>
+      <div class="field field-wide"><label for="cf-message">Your question</label><textarea id="cf-message" name="message" rows="5" required maxlength="5000" placeholder="Ask it the way you would ask a person — plain words are fine."></textarea></div>
+      {% if turnstile_enabled %}<div class="field field-wide"><div class="cf-turnstile" data-theme="dark" data-size="flexible" data-sitekey="0x4AAAAAAFuAUo_GmKdNKvjF"></div></div>{% endif %}
+      <div class="form-foot"><button class="btn-send" type="submit" id="cf-submit">Ask the question</button><p class="form-status" id="cf-status" role="status" aria-live="polite"></p></div>
+      <noscript><p class="form-status">This form needs JavaScript — email sentinel@sentinelsafeguard.net or call 816-533-8418 instead, and say it is an Ask a Hacker question.</p></noscript>
+    </form>
+  </div>
+</section>
+
+<section class="about-contact rv">
+  <h2>Talk to Sentinel</h2>
+  <p>Kansas City, Missouri &middot; <a href="tel:+18165338418">816-533-8418</a>
+  &middot; <a href="mailto:sentinel@sentinelsafeguard.net">sentinel@sentinelsafeguard.net</a>
+  &middot; <strong>By appointment only</strong> — call, email, or send
+  a message, and a time is set.</p>
+  <p>
+    <a class="btn-link" href="/contact">Send a message &rarr;</a>
+    &nbsp;&nbsp;
+    <a class="btn-link" href="/insights">Read Insights &rarr;</a>
+  </p>
+</section>
+{% endblock %}
+{% block scripts %}
+{% if turnstile_enabled %}<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>{% endif %}
+<script src="/static/js/contact.js?v=20261031-1"></script>
+{% endblock %}

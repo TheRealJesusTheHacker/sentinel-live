@@ -1,0 +1,40 @@
+{% extends "base_es.html" %}
+{% block title %}Estafas de {{ scam_type.name }}{% endblock %}
+{% block description %}Columnas publicadas de Scam of the Week sobre estafas de {{ scam_type.name_lc }}, de Sentinel Safeguard — las más recientes primero. Están en inglés.{% endblock %}
+{% block og_title %}Estafas de {{ scam_type.name }} — Archivo de estafas{% endblock %}
+{% block og_description %}Cada columna publicada de Scam of the Week sobre estafas de {{ scam_type.name_lc }}, la más reciente primero. Las columnas están en inglés.{% endblock %}
+{% block content %}
+<section class="pagehead rv">
+  <h1>Estafas de <span class="grn">{{ scam_type.name }}</span></h1>
+  <p class="sub">{{ scam_type.blurb }} Parte del
+  <a href="/es/archivo-de-estafas">archivo de estafas por tipo</a>,
+  construido solo desde las columnas publicadas.
+  <strong>Las columnas se publican en inglés</strong> — cada
+  enlace abre la columna tal como se publicó.</p>
+</section>
+
+{% if items %}
+<section class="ins-list rv">
+  {% for item in items %}
+  <article class="ins-card">
+    <p class="ins-date"><time datetime="{{ item.date }}">{{ item.date_long }}</time><span class="news-tag">{{ item.tag }}</span></p>
+    <h2><a href="{{ item.url }}">{{ item.title }}</a></h2>
+    <p class="ins-dek">{{ item.summary }}</p>
+    <p><a class="btn-link" href="{{ item.url }}">Leer la columna (en inglés) &rarr;</a></p>
+  </article>
+  {% endfor %}
+</section>
+{% else %}
+<section class="rv">
+  <h2>Ninguna columna publicada en este estante todavía</h2>
+  <p>Ninguna columna publicada de Scam of the Week cubre este
+  tipo todavía, así que este estante está honestamente vacío —
+  nada se fecha hacia atrás y nada se inventa para llenarlo.
+  La lista completa de tipos está en el
+  <a href="/es/archivo-de-estafas">índice del archivo</a>, y
+  las columnas llegan al
+  <a href="/scam-of-the-week">archivo de Scam of the Week</a>
+  la semana en que una se publica.</p>
+</section>
+{% endif %}
+{% endblock %}

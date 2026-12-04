@@ -1,0 +1,119 @@
+{% extends "base_es.html" %}
+{% block title %}Inicio en español{% endblock %}
+{% block description %}Sentinel Safeguard en español: servicios, reservas, contacto y páginas para propietarios, iglesias y consultorios médicos en Kansas City. Solo con cita.{% endblock %}
+{% block content %}
+<section class="pagehead rv">
+  <h1>Sentinel Safeguard — <span class="grn">en español</span></h1>
+  <p class="sub">Ciberseguridad, TI e instalaciones de seguridad
+  para negocios y hogares del área metropolitana de Kansas City,
+  explicado con claridad y sin exagerar. La empresa trabaja
+  <strong>solo con cita previa</strong>. Estas son las páginas
+  disponibles en español:</p>
+</section>
+
+<section class="svc rv" id="pulso-en-vivo">
+  <p class="svc-kicker">En vivo</p>
+  <h2>El pulso de hoy</h2>
+  <div class="es-pulse">
+    <div class="es-pulse-main">
+      <span class="es-pulse-label"><span class="es-pulse-dot" aria-hidden="true"></span>En vivo &middot; Sensores globales</span>
+      <span class="es-pulse-value"><b id="pv-hero-attacks">&mdash;</b><span class="es-pulse-unit">ataques registrados hoy</span></span>
+    </div>
+    <span class="es-pulse-src">Red global de sensores<br>SANS/DShield</span>
+  </div>
+  <p class="svc-what">El mismo dato público que alimenta el
+  <a href="/es/pulso-de-amenazas">Pulso de amenazas KC</a> y el
+  <a href="/threat-map">mapa de amenazas</a>.</p>
+</section>
+
+<section class="svc rv" id="clima-cibernetico">
+  <p class="svc-kicker">Kansas City</p>
+  <h2>Clima cibernético KC</h2>
+  <p class="svc-what"><span id="kcw-line">Los niveles se están
+  calculando · el informe completo está siempre en vivo.</span>
+  <a href="/kc-cyber-weather">Ver el Clima Cibernético KC completo &rarr;</a></p>
+</section>
+
+<section class="svc rv" id="primer-paso">
+  <p class="svc-kicker">Primer paso</p>
+  <h2>¿No sabes por dónde empezar? Responde tres preguntas.</h2>
+  <p class="svc-what">Treinta segundos, sin formulario y sin
+  guardar nada — tus respuestas solo eligen el servicio que te
+  espera en la página de reserva.</p>
+  <div class="contact-panel">
+    <div class="contact-form">
+      <div class="field field-wide"><label for="fs-problem">¿Qué pasó?</label><select id="fs-problem"><option value="unsure" selected>No estoy seguro — necesito consejo primero</option><option value="hacked">Creo que me hackearon / alguien entró a mis cuentas</option><option value="virus">Ventanas emergentes, avisos de virus o una pantalla congelada</option><option value="slow">Mi computadora está lenta, se traba o está llena de basura</option><option value="wontstart">No enciende, o necesita empezar de cero</option><option value="newsetup">Tengo una computadora nueva — configúrala y pasa mis archivos</option><option value="wifi">Problemas de Wi-Fi o de la red de casa</option><option value="protect">Quiero revisar y proteger mi casa o mi negocio</option><option value="pentest">Quiero que pongan a prueba la seguridad de mi negocio</option><option value="install">Quiero instalar cámaras o control de acceso</option><option value="forensics">Pasó algo y necesito que se investigue</option></select></div>
+      <div class="field field-wide"><label for="fs-device">¿Qué tipo de dispositivo o sistema?</label><select id="fs-device"><option value="computer" selected>Una computadora</option><option value="phone">Un teléfono o tableta</option><option value="network">Mi Wi-Fi / red de casa</option><option value="cameras">Cámaras</option><option value="doors">Puertas y cerraduras (control de acceso)</option><option value="business">Los sistemas de un negocio</option><option value="account">Una cuenta en línea</option><option value="other">Otra cosa</option></select></div>
+      <div class="field field-wide"><label for="fs-urgency">¿Qué tan urgente es?</label><select id="fs-urgency"><option value="week" selected>Esta semana</option><option value="now">Ahora mismo — es una emergencia</option><option value="planning">Solo estoy planificando</option></select></div>
+      <div class="form-foot"><a class="btn-link" id="fs-go" href="/es/reservar">Continuar a la reserva &rarr;</a></div>
+      <p class="svc-what">¿Prefieres hablar primero? Llama al
+      <a href="tel:+18165338418">816-533-8418</a> — o pasa un
+      mensaje sospechoso por el
+      <a href="/es/es-una-estafa">verificador de estafas</a>
+      gratuito antes de actuar.</p>
+    </div>
+  </div>
+</section>
+
+<section class="svc rv" id="paginas">
+  <p class="svc-kicker">Páginas en español</p>
+  <h2>Por dónde empezar</h2>
+  <p class="svc-what"><a href="/es/servicios"><strong>Servicios</strong></a> —
+  qué hace Sentinel, línea por línea: pruebas de penetración,
+  ciberseguridad y TI, instalaciones de seguridad, respuesta a
+  incidentes, recuperación de cuentas y análisis de datos.</p>
+  <p class="svc-what"><a href="/es/reservar"><strong>Reservar una cita</strong></a> —
+  pide una fecha y una franja horaria; Sentinel confirma cada cita
+  por teléfono o correo electrónico. Pedir una cita no la confirma.</p>
+  <p class="svc-what"><a href="/es/contacto"><strong>Contacto</strong></a> —
+  envía un mensaje general o una pregunta.</p>
+  <p class="svc-what"><a href="/es/es-una-estafa"><strong>¿Es una estafa?</strong></a> —
+  pega un mensaje sospechoso y recibe la lectura de sus señales
+  de alerta, en tu navegador, sin enviar ni guardar nada.</p>
+  <p class="svc-what"><a href="/es/archivo-de-estafas"><strong>Archivo de estafas</strong></a> —
+  cada columna publicada de Scam of the Week, indexada por tipo
+  de estafa (las columnas se publican en inglés).</p>
+  <p class="svc-what"><a href="/es/revision-de-contrasenas"><strong>Revisión de salud de contraseñas</strong></a> —
+  cinco preguntas sobre tus hábitos — nunca una contraseña — y
+  tus tres mejoras principales en orden.</p>
+  <p class="svc-what"><a href="/es/correo-en-una-filtracion"><strong>Tu correo en una filtración</strong></a> —
+  qué significa de verdad que tu correo aparezca en una
+  filtración, qué no significa, y dónde comprobarlo gratis.</p>
+  <p class="svc-what"><a href="/es/mientras-duermes"><strong>Trabajamos mientras duermes</strong></a> —
+  la automatización nocturna que vigila, respalda y mantiene
+  actuales los servicios de Sentinel.</p>
+  <p class="svc-what"><a href="/es/evaluacion-de-seguridad"><strong>Evaluación de seguridad</strong></a> —
+  diez preguntas sencillas sobre contraseñas, copias de
+  seguridad, actualizaciones, correo, Wi-Fi y dispositivos, con
+  una calificación y las tres mejoras de mayor impacto según
+  tus respuestas. Gratis.</p>
+  <p class="svc-what"><a href="/precios"><strong>Precios</strong></a> —
+  los precios iniciales publicados y un estimador rápido
+  construido con esas mismas cifras.</p>
+  <p class="svc-what"><a href="/es/confianza"><strong>Centro de confianza</strong></a> —
+  verifica la empresa en el registro público y lee el registro
+  de confianza de Sentinel.</p>
+  <p class="svc-what"><a href="/es/servicios/propietarios-y-administradores"><strong>Propietarios y administradores de propiedades</strong></a> —
+  seguridad para edificios de apartamentos y propiedades en renta.</p>
+  <p class="svc-what"><a href="/es/servicios/iglesias"><strong>Iglesias</strong></a> —
+  seguridad práctica para congregaciones y sus oficinas.</p>
+  <p class="svc-what"><a href="/es/servicios/consultorios-medicos-pequenos"><strong>Consultorios médicos pequeños</strong></a> —
+  seguridad para consultorios pequeños, dicha con honestidad:
+  Sentinel no tiene certificación HIPAA y no promete resultados
+  de cumplimiento.</p>
+</section>
+
+<section class="svc rv" id="directo">
+  <p class="svc-kicker">Directo</p>
+  <h2>Llamar o escribir</h2>
+  <p class="svc-note">Kansas City, Missouri &middot;
+  <a href="tel:+18165338418">816-533-8418</a> &middot;
+  <a href="mailto:sentinel@sentinelsafeguard.net">sentinel@sentinelsafeguard.net</a>
+  &middot; <strong>Solo con cita previa</strong>.</p>
+  <p class="svc-what">¿Prefieres inglés? La página principal está en
+  <a href="/">sentinelsafeguard.net</a>, y cada página en español
+  enlaza a su versión en inglés con el selector EN | ES.</p>
+</section>
+{% endblock %}
+{% block scripts %}<script src="/static/js/hero-attacks.js" defer></script>
+<script src="/static/js/first-step.js?v=20261109-1"></script>{% endblock %}

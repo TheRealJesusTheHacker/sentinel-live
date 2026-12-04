@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block robots %}noindex, nofollow{% endblock %}
+{% block title %}{{ heading }}{% endblock %}
+{% block content %}
+<section class="pagehead rv">
+  <h1>{{ heading }}</h1>
+  <p class="sub">{{ message }}</p>
+  <p class="sub"><a href="/kc-scam-alerts">Go to KC Scam Alerts &rarr;</a></p>
+</section>
+{% endblock %}

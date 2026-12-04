@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Reviews{% endblock %}
+{% block description %}Reviews of Sentinel Safeguard LLC, left by clients and published as they are received.{% endblock %}
+{% block og_title %}Reviews — Sentinel Safeguard LLC{% endblock %}
+{% block og_description %}Client reviews of Sentinel Safeguard LLC, published as they are received.{% endblock %}
+{% block content %}
+<section class="pagehead rv">
+  <h1>Client <span class="grn">Reviews</span></h1>
+  <p class="sub">Reviews clients have left for Sentinel Safeguard,
+  published as they are received. A review appears here only after
+  the client leaves it and it is published — nothing is posted on
+  anyone's behalf.</p>
+</section>
+
+{% if reviews %}
+{% if reviews_aggregate %}
+<section class="svc rv" id="reviews-summary">
+  <p class="svc-what">Average rating:
+  <strong>{{ reviews_aggregate.average }} out of 5</strong>
+  from {{ reviews_aggregate.count }} published
+  review{% if reviews_aggregate.count != 1 %}s{% endif %}.</p>
+</section>
+{% endif %}
+<section class="svc rv" id="reviews-list">
+  {% for r in reviews %}
+  <article class="review-card">
+    <p class="review-stars" role="img" aria-label="Rated {{ r.rating }} out of 5 stars">{{ r.stars }}</p>
+    <p class="svc-what">{{ r.text }}</p>
+    <p class="svc-note">{{ r.business_name }} &middot; {{ r.month_year }}</p>
+    {% if r.response %}
+    <div class="review-response">
+      <p class="review-response-label">Response from Sentinel Safeguard</p>
+      <p>{{ r.response.text }}</p>
+      <p class="mut">{{ r.response.date }}</p>
+    </div>
+    {% endif %}
+  </article>
+  {% endfor %}
+</section>
+{% else %}
+<section class="svc rv" id="reviews-empty">
+  <p class="svc-what">Reviews will appear here as clients leave them.</p>
+</section>
+{% endif %}
+
+<section class="svc rv" id="leave-a-review">
+  <p class="svc-kicker">Worked with Sentinel?</p>
+  <h2>Leave a review</h2>
+  <p class="svc-what">If Sentinel has done work for you, a few
+  honest words where other people already look carry further than
+  anything this page could say about itself. Both links open the
+  review form for Sentinel Safeguard directly — what you write
+  there is yours alone: nothing is posted, edited, or filtered by
+  Sentinel.</p>
+  <p><a class="btn-link" href="https://www.yelp.com/writeareview/biz/9asKSGaPn5N6HPnxpuPKCg" target="_blank" rel="noopener">Leave a review on Yelp &rarr;</a>
+  &nbsp;&nbsp;
+  <a class="btn-link" href="https://www.facebook.com/profile.php?id=61554735587784&amp;sk=reviews" target="_blank" rel="noopener">Leave a review on Facebook &rarr;</a></p>
+  <p class="svc-note">Each platform asks you to sign in with your
+  own account before a review posts — that is their rule, the same
+  for every business. Rather talk to a person first? Email
+  <a href="mailto:sentinel@sentinelsafeguard.net">sentinel@sentinelsafeguard.net</a>
+  or <a href="/report-issue">open a ticket</a> — no account
+  needed.</p>
+</section>
+{% endblock %}

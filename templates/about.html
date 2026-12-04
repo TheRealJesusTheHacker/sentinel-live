@@ -1,0 +1,305 @@
+{% extends "base.html" %}
+{% block title %}About Sentinel Safeguard{% endblock %}
+{% block description %}About Sentinel Safeguard LLC — a cybersecurity and IT company based in Kansas City, Missouri: what the company is, who leads it, and what it does.{% endblock %}
+{% block head %}
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "ProfessionalService",
+   "@id": "https://sentinelsafeguard.net/#business",
+   "name": "Sentinel Safeguard LLC",
+   "url": "https://sentinelsafeguard.net/",
+   "telephone": "+1-816-533-8418",
+   "email": "sentinel@sentinelsafeguard.net",
+   "image": "https://sentinelsafeguard.net/assets/sentinel-safeguard-logo.jpg",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Kansas City",
+    "addressRegion": "MO",
+    "addressCountry": "US"
+   },
+   "areaServed": [
+     {
+       "@type": "City",
+       "name": "Kansas City, MO"
+     },
+     {
+       "@type": "City",
+       "name": "Lee's Summit, MO"
+     },
+     {
+       "@type": "City",
+       "name": "Overland Park, KS"
+     },
+     {
+       "@type": "City",
+       "name": "Smithville, MO"
+     },
+     {
+       "@type": "City",
+       "name": "Independence, MO"
+     },
+     {
+       "@type": "City",
+       "name": "Blue Springs, MO"
+     },
+     {
+       "@type": "City",
+       "name": "Gladstone, MO"
+     },
+     {
+       "@type": "City",
+       "name": "Kansas City, KS"
+     },
+     {
+       "@type": "City",
+       "name": "Olathe, KS"
+     },
+     {
+       "@type": "City",
+       "name": "Lenexa, KS"
+     },
+     {
+       "@type": "AdministrativeArea",
+       "name": "Kansas City metropolitan area"
+     }
+   ]
+  },
+  {
+   "@type": "AboutPage",
+   "url": "https://sentinelsafeguard.net/about",
+   "about": {
+    "@id": "https://sentinelsafeguard.net/#business"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://sentinelsafeguard.net/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "About",
+     "item": "https://sentinelsafeguard.net/about"
+    }
+   ]
+  }
+ ]
+}
+</script>
+{% endblock %}
+{% block content %}
+<section class="pagehead rv">
+  <h1>About <span class="grn">Sentinel Safeguard</span></h1>
+  <p class="sub">A cybersecurity and IT company based in Kansas City, Missouri.
+  President-led, appointment-only, and built on the same infrastructure
+  it sells — this page states what the company is, who leads it, and
+  what it does, plainly and without embellishment.</p>
+</section>
+
+<section class="about-split rv">
+  <div class="about-copy">
+    <h2>The company</h2>
+    <p>Sentinel Safeguard LLC is a Missouri limited liability company,
+    organized in January 2024 and based in Kansas City, Missouri. It
+    serves the Kansas City metro area. The company
+    works <strong>by appointment only</strong> — there are no walk-ins.
+    Call, email, or send a message, and a time is set.</p>
+    <p>Sentinel's position is practical: security should make a business
+    stronger, not slower. Findings come in plain language, fixes are
+    prioritized by impact and effort, and testing is authorized and
+    scoped in writing before it begins — authorized work only, every
+    time.</p>
+  </div>
+  <figure class="about-figure">
+    <img src="/assets/sentinel-safeguard-logo.jpg" alt="Sentinel Safeguard LLC — IT, CyberSecurity, and Private Security Solutions. Security For Everyone." width="390" height="475">
+    <figcaption>Sentinel Safeguard LLC</figcaption>
+  </figure>
+</section>
+
+<section class="rv">
+  <h2>Leadership</h2>
+  <p>Sentinel Safeguard is president-led. The company is led by
+  <strong>Skyler Paul Henderson, President &amp; Lead Director of
+  Operations</strong>. The person who scopes the work is the person who
+  directs it — there is no hand-off to a sales layer or a rotating
+  bench of account managers.</p>
+</section>
+
+<section class="rv">
+  <h2>The founder</h2>
+  <p><strong>Skyler Paul Henderson</strong> is the President of
+  Sentinel Safeguard LLC, based in the Kansas City metro. In his
+  own words: &ldquo;I do the work myself, and I build the tools
+  I use on the job.&rdquo; The medic-kit line of tools he builds
+  follows one rule — <strong>Security For Everyone</strong>:
+  premium tools, plain language, honest limits.</p>
+</section>
+
+<section class="rv">
+  <h2>What we do</h2>
+  <p class="dim">Current lines of work — <a href="/services">each one
+  in full on the Services page</a>:</p>
+  <div class="cards">
+    <a class="card" href="/services#cybersecurity-it">
+      <h3>Cybersecurity services</h3>
+      <p>Assessment and hardening of the systems a business actually
+      depends on — devices, accounts, networks, and daily workflows.</p>
+      <span class="stat">On the Services page &rarr;</span>
+    </a>
+    <a class="card" href="/services#cybersecurity-it">
+      <h3>IT services</h3>
+      <p>Secure configuration, troubleshooting, and practical
+      improvement of business technology, on-site and remote.</p>
+      <span class="stat">On the Services page &rarr;</span>
+    </a>
+    <a class="card" href="/services#penetration-testing">
+      <h3>Penetration testing</h3>
+      <p>Controlled, authorized testing that shows which weaknesses are
+      actually exploitable — with evidence, business context, and a
+      remediation path.</p>
+      <span class="stat">On the Services page &rarr;</span>
+    </a>
+    <a class="card" href="/services#incident-response">
+      <h3>Digital forensics</h3>
+      <p>Evidence-led examination of devices and data when something
+      has gone wrong or needs to be understood.</p>
+      <span class="stat">On the Services page &rarr;</span>
+    </a>
+    <a class="card" href="/services#incident-response">
+      <h3>Incident response</h3>
+      <p>Structured help when a security event happens — contain,
+      understand, and recover in the right order.</p>
+      <span class="stat">On the Services page &rarr;</span>
+    </a>
+    <a class="card" href="/services#security-installs">
+      <h3>Security system installs</h3>
+      <p>On-site installation of the physical and technical systems
+      that protect a premises and the people in it.</p>
+      <span class="stat">On the Services page &rarr;</span>
+    </a>
+    <a class="card" href="/services#cybersecurity-it">
+      <h3>Education</h3>
+      <p>Straightforward security education for teams and individuals —
+      what the risks are and what to do about them.</p>
+      <span class="stat">On the Services page &rarr;</span>
+    </a>
+    <a class="card" href="/services#custom-software">
+      <h3>Custom websites &amp; software</h3>
+      <p>Business websites and custom tools, designed and built
+      in-house by the company's President — hardened by default,
+      because the builder is a security company.</p>
+      <span class="stat">On the Services page &rarr;</span>
+    </a>
+    <article class="card card-planned">
+      <h3>Planned — not yet offered</h3>
+      <p>Private security guard services and private investigation
+      services are planned for the future. They are not current
+      offerings.</p>
+    </article>
+  </div>
+</section>
+
+<section class="rv">
+  <h2>From our own house</h2>
+  <p>Sentinel holds its own house to the standard it recommends.
+  The website you are reading, the operations platform behind
+  it, and Sentinel's mail all run on infrastructure Sentinel
+  operates itself. The mail system is hosted in-house, on
+  Sentinel's own server — not rented from a platform — and the
+  operations platform is not a public website at all: it sits
+  behind an owner-controlled gate, separate from this site. How
+  Sentinel protects the information entrusted to it is stated on
+  <a href="/protect-your-data">How We Protect Your Data</a>.</p>
+  <p>Every night, each of those systems is backed up. Every
+  archive carries a fingerprint manifest of its contents, is
+  encrypted as it is created — with the key that opens it held
+  by the owner, off the server — and a copy is pulled off-site.
+  Restores are drilled on a schedule and the results logged;
+  a backup that has never been restored is treated here as a
+  hope, not a backup.</p>
+  <p>Sentinel also publishes how to report a problem in its own
+  systems: a <a href="/disclosure">responsible disclosure
+  policy</a> and a standing security contact, so a good-faith
+  report reaches us and gets an answer. The platform's
+  availability is reported on a <a href="/book#availability">public
+  page</a> fed by live checks, and the platform itself has been
+  audited against the NIST SP 800-53 control families — with
+  every fixed finding independently re-verified before it was
+  called done.</p>
+</section>
+
+<section class="rv">
+  <h2>Proof, in the open</h2>
+  <p>Sentinel does not ask visitors to take its capability on faith.
+  These are public, verifiable from this site:</p>
+  <div class="cards">
+    <article class="card">
+      <h3>Its own infrastructure</h3>
+      <p>Sentinel runs its own hardened servers — self-hosted business
+      email protected by SPF, DKIM, and DMARC, and a private command
+      platform kept behind layered access gates. The company operates
+      the kind of systems it sells.</p>
+    </article>
+    <a class="card" href="/services#custom-software">
+      <h3>Built by a developer</h3>
+      <p>This website, its live intelligence, and the company's email
+      and command platform were designed and built in-house by
+      Sentinel's President — a working developer, not a template.</p>
+      <span class="stat">Custom websites &amp; software &rarr;</span>
+    </a>
+    <a class="card" href="/operations">
+      <h3>Live intelligence, published openly</h3>
+      <p>Global cyber attacks, world events, and flight traffic are
+      published live on this site, free for anyone to watch — the same
+      feeds the company works from every day.</p>
+      <span class="stat">Threat Map &middot; Geopolitical Feed &middot; Flight Tracker</span>
+    </a>
+    <a class="card" href="https://command.sentinelsafeguard.net/library">
+      <h3>A public library of standards</h3>
+      <p>More than sixty official standards and reference publications
+      — codes, compliance frameworks, and field practice — free to
+      read in the company's public library.</p>
+      <span class="stat">Open the library &rarr;</span>
+    </a>
+    <div class="card">
+      <h3>Software it ships</h3>
+      <p>Sentinel builds and ships its own tools, including the
+      Technician's Toolkit and Sphinx, its free tracker and ad blocker
+      — public code, under the company's own name.</p>
+      <span class="stat">Sentinel software, direct from us</span>
+    </div>
+  </div>
+</section>
+
+<section class="rv">
+  <h2>Support the work</h2>
+  <p>Sentinel builds its tools in the open and gives them away —
+  the software, the news, the library, and the live intelligence
+  on this site are free. If that work has earned its keep, you
+  can back it directly: every support channel — Bitcoin, the
+  Throne wishlist, and Patreon — lives on the Support page.
+  Support is a gift toward the work; it buys no service and
+  promises nothing in return.</p>
+  <p><a class="btn-link" href="/support">Support Sentinel &rarr;</a></p>
+</section>
+
+<section class="about-contact rv">
+  <h2>Talk to Sentinel</h2>
+  <p>Kansas City, Missouri &middot; <a href="tel:+18165338418">816-533-8418</a>
+  &middot; <a href="mailto:sentinel@sentinelsafeguard.net">sentinel@sentinelsafeguard.net</a>
+  &middot; <strong>By appointment only.</strong></p>
+  <p>
+    <a class="btn-link" href="/contact">Send a message &rarr;</a>
+    &nbsp;&nbsp;
+    <a class="btn-link" href="/report-issue">Report an issue &rarr;</a>
+  </p>
+</section>
+{% endblock %}

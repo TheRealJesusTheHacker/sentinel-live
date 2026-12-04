@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}{{ scam_type.name }} Scams — Columns{% endblock %}
+{% block description %}Published Scam of the Week columns about {{ scam_type.name_lc }} scams, from Sentinel Safeguard — newest first, from the published columns only.{% endblock %}
+{% block og_title %}{{ scam_type.name }} scams — Scam Archive{% endblock %}
+{% block og_description %}Every published Scam of the Week column about {{ scam_type.name_lc }} scams, newest first.{% endblock %}
+{% block content %}
+<section class="pagehead rv">
+  <h1>{{ scam_type.name }} <span class="grn">scams</span></h1>
+  <p class="sub">{{ scam_type.blurb }} Part of the
+  <a href="/scam-archive">scam archive by type</a>, built from
+  the published columns only.</p>
+</section>
+
+{% if items %}
+<section class="ins-list rv">
+  {% for item in items %}
+  <article class="ins-card">
+    <p class="ins-date"><time datetime="{{ item.date }}">{{ item.date_long }}</time><span class="news-tag">{{ item.tag }}</span></p>
+    <h2><a href="{{ item.url }}">{{ item.title }}</a></h2>
+    <p class="ins-dek">{{ item.summary }}</p>
+    <p><a class="btn-link" href="{{ item.url }}">Read the column &rarr;</a></p>
+  </article>
+  {% endfor %}
+</section>
+{% else %}
+<section class="rv">
+  <h2>No published column on this shelf yet</h2>
+  <p>No published Scam of the Week column covers this type yet,
+  so this shelf is honestly empty — nothing is backdated and
+  nothing is invented to fill it. The full list of types is on
+  the <a href="/scam-archive">archive index</a>, and the
+  columns themselves land in the
+  <a href="/scam-of-the-week">Scam of the Week archive</a> the
+  week one is published.</p>
+</section>
+{% endif %}
+{% endblock %}

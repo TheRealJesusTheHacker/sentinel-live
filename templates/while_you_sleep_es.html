@@ -1,0 +1,104 @@
+{% extends "base_es.html" %}
+{% block title %}Trabajamos mientras duermes{% endblock %}
+{% block description %}Lo que los sistemas de Sentinel Safeguard hacen durante la noche, en lenguaje sencillo: un vigilante cada diez minutos, copias nocturnas y una mesa de noticias.{% endblock %}
+{% block og_title %}Trabajamos mientras duermes — Sentinel Safeguard{% endblock %}
+{% block og_description %}La automatización nocturna que mantiene vigilados, respaldados y actuales los servicios públicos de Sentinel Safeguard, descrita con sencillez.{% endblock %}
+{% block content %}
+<section class="pagehead rv">
+  <h1>Trabajamos mientras <span class="grn">duermes</span></h1>
+  <p class="sub">Los servicios públicos de Sentinel no tienen
+  horario de oficina, así que los sistemas que los vigilan
+  tampoco pueden tenerlo. Esta página describe, con sencillez,
+  la automatización que funciona durante la noche y a toda hora
+  en este estate — qué hace, y con qué frecuencia. Las
+  cadencias de abajo son los registros de los propios sistemas.
+  Esta página no lleva porcentajes de disponibilidad ni
+  promesas de nivel de servicio: la versión honesta es la
+  maquinaria misma, descrita tal como es. El estado en vivo de
+  los servicios públicos está en la
+  <a href="/es/estado-del-sistema">página de estado</a>.</p>
+</section>
+
+<section class="svc rv">
+  <p class="svc-kicker">El vigilante</p>
+  <h2>Revisado cada diez minutos, desde fuera del servidor</h2>
+  <p class="svc-what">Un vigilante (watchdog) revisa los
+  servicios públicos del estate cada diez minutos. Las
+  revisiones corren desde fuera del servidor que vigilan, así
+  que una falla se ve como la vería un visitante — no como el
+  servidor se reportaría a sí mismo. Cuando una revisión
+  falla, queda registrada como falla, sin suavizar: el registro
+  de qué estaba en verde y qué no es parte de cómo este estate
+  se mantiene honesto.</p>
+</section>
+
+<section class="svc rv">
+  <p class="svc-kicker">Copias de seguridad</p>
+  <h2>Cadenas nocturnas, y restauraciones realmente probadas</h2>
+  <p class="svc-what">Los datos del estate se respaldan en una
+  cadena nocturna. Una copia que nunca se ha restaurado es una
+  esperanza, no una copia de seguridad, así que la cadena
+  incluye verificación de restauración: las copias se restauran
+  y se comprueban periódicamente, para que la copia esté
+  probada como legible antes de que alguien la necesite en una
+  emergencia.</p>
+</section>
+
+<section class="svc rv">
+  <p class="svc-kicker">La mesa de noticias</p>
+  <h2>Ciclos de veinte minutos, publicando por su cuenta</h2>
+  <p class="svc-what">Sentinel News reúne y publica en ciclos
+  de veinte minutos, a toda hora. Las historias seleccionadas
+  se publican automáticamente a medida que la mesa las prepara;
+  lo que no debió salir puede retirarse después. Las
+  comprobaciones de exactitud de la mesa corren antes de
+  publicar, y el registro público de lo que publicó es la
+  propia <a href="/sentinel-news">página de noticias</a>.</p>
+</section>
+
+<section class="svc rv">
+  <p class="svc-kicker">Los resúmenes</p>
+  <h2>El resumen de audio semanal se publica solo</h2>
+  <p class="svc-what">El resumen de ciberseguridad de la semana
+  se produce como un episodio de audio en un ciclo semanal, y
+  los episodios terminados se publican automáticamente — ningún
+  paso manual se interpone entre un episodio completo y su
+  audiencia.</p>
+</section>
+
+<section class="svc rv">
+  <p class="svc-kicker">La demo</p>
+  <h2>Una sonda de paridad mantiene honesta la demo</h2>
+  <p class="svc-what">La demo pública de Sentinel Command es
+  una copia separada del sistema real, alimentada solo con
+  datos ficticios. Una sonda de paridad compara la demo con
+  producción, para que lo que un visitante prueba en la demo
+  sea lo que el sistema real hace — no una foto vieja que se
+  aleja del producto que representa.</p>
+</section>
+
+<section class="svc rv">
+  <p class="svc-kicker">Salud del estate</p>
+  <h2>Un recolector que muestra los problemas como avisos</h2>
+  <p class="svc-what">Un recolector de salud del estate reúne
+  el estado de las máquinas y servicios sobre los que corre
+  este negocio, para que un disco que se llena, un trabajo que
+  se detuvo o un certificado que vence aparezca como un aviso
+  sobre el que actuar — no como una caída sorpresa descubierta
+  por un cliente.</p>
+</section>
+
+<section class="svc rv">
+  <p class="svc-kicker">El punto</p>
+  <h2>Maquinaria silenciosa, maquinaria vigilada</h2>
+  <p class="svc-what">Nada de esto reemplaza a una persona.
+  Significa que la persona empieza la mañana con un registro de
+  lo que la noche hizo de verdad — qué se revisó, qué se
+  respaldó, qué se publicó y qué necesita atención — en vez de
+  descubrirlo por la llamada de un cliente. Mira el estado
+  actual en la <a href="/es/estado-del-sistema">página de estado</a>, o
+  <a href="/es/reservar">reserva una conversación</a> sobre
+  cómo se vería esta clase de maquinaria vigilando tu
+  negocio.</p>
+</section>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block robots %}noindex, nofollow{% endblock %}
+{% block title %}Newsletter Subscription{% endblock %}
+{% block description %}Confirm a subscription to Sentinel News, the Sentinel Safeguard email newsletter.{% endblock %}
+{% block content %}
+<section class="pagehead rv">
+  <h1>Sentinel <span class="grn">News</span> — subscription</h1>
+</section>
+<section class="svc rv">
+{% if nl_confirmed %}
+  <h2>You are subscribed</h2>
+  <p class="svc-what">Your subscription to the Sentinel News email
+  newsletter is confirmed. The newsletter carries the same
+  announcements, threat watches, and patch alerts published on
+  <a href="/sentinel-news">Sentinel News</a> — nothing else, and
+  never anything on anyone else's behalf.</p>
+{% else %}
+  <h2>That link is not valid</h2>
+  <p class="svc-what">This confirmation link is not valid — it may
+  have already been used, or it may have been copied incompletely.
+  If you still want the newsletter, sign up again on the
+  <a href="/sentinel-news">Sentinel News page</a> and use the link
+  in the new email.</p>
+{% endif %}
+</section>
+{% endblock %}

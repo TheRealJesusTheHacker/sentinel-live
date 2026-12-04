@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+{% block title %}Cybersecurity News for Kansas City{% endblock %}
+{% block description %}Cybersecurity news from Sentinel Safeguard: announcements, threat watches, and patch alerts for Kansas City metro businesses and homes.{% endblock %}
+{% block og_title %}Sentinel News — announcements, threat watches, patch alerts{% endblock %}
+{% block og_description %}Cybersecurity news from Sentinel Safeguard: announcements, threat watches, and patch alerts for Kansas City metro businesses and homes.{% endblock %}
+{% block content %}
+<section class="pagehead rv">
+  <h1>Sentinel <span class="grn">News</span></h1>
+  <p class="sub">Announcements from the company, threat watches
+  when something is going around, and patch alerts when a fix
+  cannot wait for the weekly roundup. Every item here is posted
+  by Sentinel and dated the day it lands.
+  Follow along by <a href="/sentinel-news/feed.xml">RSS</a> if
+  that is how you read. Looking for something older?
+  <a href="/sentinel-news/search">Search the full archive</a>,
+  browse it by topic and scope, or walk the
+  <a href="/sentinel-news/archive">archive by month</a>.
+  Longer notes and guides live in
+  <a href="/insights">Insights</a>.
+  <a href="/kc-scam-alerts">Kansas City scam alerts have their
+  own page</a>. The week&rsquo;s Kansas City picture is gathered
+  on <a href="/kc-cyber-week">KC Cyber Week</a>. Every item
+  scoped to Kansas City is also gathered on the
+  <a href="/sentinel-news/scope/kansas-city">Kansas City news archive</a>.</p>
+  {% if archives %}
+  <p class="sub">Browse by set:
+  {% for chip in archives %}<a href="{{ chip.url }}">{{ chip.label }}</a> ({{ chip.count }}) &middot; <a href="{{ chip.feed_url }}">RSS</a>{% if not loop.last %} &middot; {% endif %}{% endfor %}</p>
+  {% endif %}
+</section>
+
+{% if audio_episodes %}
+<section class="ins-list rv">
+  <article class="ins-card">
+    <p class="ins-date"><span class="news-tag">Audio Cyber Brief</span></p>
+    <h2>Listen: the week in audio</h2>
+    <p class="ins-dek">The Sentinel Audio Cyber Brief reads the
+    week&rsquo;s published Sentinel News items aloud &mdash; our own
+    summaries, in our own words, nothing added.</p>
+    {% for ep in audio_episodes %}
+    <div class="m18-episode">
+    <p class="ins-dek"><strong>{{ ep.title }}</strong>
+    &middot; <time datetime="{{ ep.date }}">{{ ep.date_long }}</time></p>
+    <p class="m18-audio-row"><button type="button" class="m18-playpause" data-m18-playpause aria-label="Play: {{ ep.title }}" aria-pressed="false"><svg class="m18-pp-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="m18-pp-tri" d="M8.5 5.4v13.2c0 .7.8 1.2 1.4.8l9.8-6.6c.5-.4.5-1.2 0-1.6l-9.8-6.6c-.6-.4-1.4.1-1.4.8z"></path><path class="m18-pp-bar m18-pp-bar-l" d="M7 5h3.4v14H7z"></path><path class="m18-pp-bar m18-pp-bar-r" d="M13.6 5H17v14h-3.4z"></path></svg><span class="m18-pp-label" aria-hidden="true">Play</span></button></p>
+    <p><audio controls preload="none" src="{{ ep.audio_url }}">
+    Your browser does not support the audio element. You can
+    <a href="{{ ep.audio_url }}">download the episode</a>
+    instead.</audio></p>
+    </div>
+    {% endfor %}
+  </article>
+</section>
+{% endif %}
+
+<section class="ins-list rv stagger-list">
+  {% for item in items %}
+  <article class="ins-card">
+    <p class="ins-date"><time datetime="{{ item.date }}">{{ item.date_long }}</time><span class="news-tag">{{ item.tag }}</span></p>
+    <h2><a href="{{ item.url }}">{{ item.title }}</a></h2>
+    <p class="ins-dek">{{ item.summary }}</p>
+    <p><a class="btn-link" href="{{ item.url }}">Read the item &rarr;</a></p>
+  </article>
+  {% else %}
+  <p class="ins-dek">The first stories are on their way.</p>
+  {% endfor %}
+</section>
+
+{% if pages > 1 %}
+<nav class="ins-list rv" aria-label="News pages">
+  <p class="ins-dek">Page {{ page }} of {{ pages }} &middot;
+  {{ total }} published items in all &middot;
+  {% if has_prev %}<a class="btn-link" href="{{ prev_url }}">&larr; Newer</a>{% endif %}
+  {% if has_prev and has_next %} &middot; {% endif %}
+  {% if has_next %}<a class="btn-link" href="{{ next_url }}">Older &rarr;</a>{% endif %}</p>
+</nav>
+{% endif %}
+
+<section class="svc rv" id="newsletter-signup">
+  <p class="svc-kicker">By email</p>
+  <h2>The Sentinel News newsletter</h2>
+  <p class="svc-what">The same announcements, threat watches, and
+  patch alerts as this page, delivered by email. Sign up with an
+  email address and Sentinel sends a confirmation link — the
+  subscription starts only when that link is opened (double
+  opt-in), and an address that never confirms is never mailed.
+  If you would rather not use email, the
+  <a href="/sentinel-news/feed.xml">RSS feed</a> carries the
+  same items.</p>
+  <div class="contact-panel">
+    <form class="contact-form" id="newsletter-form">
+      <div class="field field-wide"><label for="nl-email">Email address</label><input id="nl-email" name="email" type="email" autocomplete="email" required maxlength="160"></div>
+      {% if turnstile_enabled %}<div class="field field-wide"><div class="cf-turnstile" data-theme="dark" data-size="flexible" data-sitekey="0x4AAAAAAFuAUo_GmKdNKvjF"></div></div>{% endif %}
+      <div class="form-foot"><button class="btn-send" type="submit" id="nl-submit">Sign up</button><p class="form-status" id="nl-status" role="status" aria-live="polite"></p></div>
+      <noscript><p class="form-status">This form needs JavaScript — follow the RSS feed instead.</p></noscript>
+    </form>
+  </div>
+  <p class="svc-what">Already subscribed and want to stop?
+  <a href="/newsletter/unsubscribe">Unsubscribe</a> — enter the
+  address and one emailed link ends it, no login.</p>
+</section>
+
+<section class="svc rv" id="kc-cyber-alerts-signup">
+  <p class="svc-kicker">By email — Kansas City only</p>
+  <h2>KC Cyber Alerts</h2>
+  <p class="svc-what">A separate weekly email for Kansas City
+  readers: the Kansas City&ndash;scoped stories and scam
+  alerts Sentinel publishes, gathered once a week, and sent
+  only in weeks when there is something to send. KC Cyber
+  Alerts is its own list — signing up here does not sign you
+  up for the Sentinel News newsletter above, and the
+  newsletter does not sign you up for this. Same double
+  opt-in: Sentinel sends a confirmation link, and the
+  subscription starts only when that link is opened.</p>
+  <div class="contact-panel">
+    <form class="contact-form" id="kc-cyber-form" data-lang="en">
+      <div class="field field-wide"><label for="kc-cyber-email">Email address</label><input id="kc-cyber-email" name="email" type="email" autocomplete="email" required maxlength="160"></div>
+      {% if turnstile_enabled %}<div class="field field-wide"><div class="cf-turnstile" data-theme="dark" data-size="flexible" data-sitekey="0x4AAAAAAFuAUo_GmKdNKvjF"></div></div>{% endif %}
+      <div class="form-foot"><button class="btn-send" type="submit" id="kc-cyber-submit">Sign up</button><p class="form-status" id="kc-cyber-status" role="status" aria-live="polite"></p></div>
+      <noscript><p class="form-status">This form needs JavaScript — Kansas City items are gathered weekly on <a href="/kc-cyber-week">KC Cyber Week</a>.</p></noscript>
+    </form>
+  </div>
+  <p class="svc-what">Already subscribed and want to stop?
+  <a href="/kc-cyber-alerts/unsubscribe">Unsubscribe from KC
+  Cyber Alerts</a> — enter the address and one emailed link
+  ends it, no login.</p>
+</section>
+
+<section class="about-contact rv">
+  <h2>Talk to Sentinel</h2>
+  <p>Kansas City, Missouri &middot; <a href="tel:+18165338418">816-533-8418</a>
+  &middot; <a href="mailto:sentinel@sentinelsafeguard.net">sentinel@sentinelsafeguard.net</a>
+  &middot; <strong>By appointment only</strong> — call, email, or send
+  a message, and a time is set.</p>
+  <p>
+    <a class="btn-link" href="/contact">Send a message &rarr;</a>
+    &nbsp;&nbsp;
+    <a class="btn-link" href="/report-issue">Report an issue &rarr;</a>
+  </p>
+</section>
+{% endblock %}
+{% block scripts %}
+{% if turnstile_enabled %}<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>{% endif %}
+<script src="/static/js/newsletter-signup.js?v=20261102-1"></script>
+<script src="/static/js/kc-cyber-signup.js?v=20261109-1"></script>
+<script src="/static/js/icon-morph.js?v=20261107-1"></script>
+{% endblock %}

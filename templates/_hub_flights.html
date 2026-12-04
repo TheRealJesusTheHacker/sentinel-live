@@ -1,0 +1,80 @@
+<section class="svc rv hub-section" id="flights">
+<section class="pagehead rv">
+  <h2>Flight <span class="grn">Tracker</span></h2>
+  <p class="sub">Aircraft moving over the map right now, plus flight status by number.</p>
+</section>
+{% if key_missing %}
+<section class="notice">
+  <h2>Flight data unavailable</h2>
+  <p>Live flight data is temporarily unavailable. Please check back soon.</p>
+</section>
+{% endif %}
+<form class="searchbar rv" method="get" action="/operations">
+  <input name="q" value="{{ q|e }}" placeholder="Flight number — e.g. AA100, UAL512, SWA204" autocomplete="off">
+  <button type="submit">Track</button>
+</form>
+{% if error %}
+<section class="notice"><p>{{ error }}</p></section>
+{% endif %}
+{% if result %}
+<section class="flight rv">
+  <h2>{{ result.number }} <span class="dim">{{ result.airline }}</span></h2>
+  <p class="status-pill">{{ result.status.replace('_', ' ') }}</p>
+  <div class="route">
+    <div>
+      <h3>{{ result.departure.iata or '???' }}</h3>
+      <p>{{ result.departure.airport or '' }}</p>
+      <p class="dim">Sched {{ result.departure.scheduled or '—' }} &middot; Est {{ result.departure.estimated or '—' }}</p>
+      {% if result.departure.actual %}<p>Departed {{ result.departure.actual }}</p>{% endif %}
+      {% if result.departure.delay %}<p class="warn">Delayed {{ result.departure.delay }} min</p>{% endif %}
+    </div>
+    <div class="arrow">&rarr;</div>
+    <div>
+      <h3>{{ result.arrival.iata or '???' }}</h3>
+      <p>{{ result.arrival.airport or '' }}</p>
+      <p class="dim">Sched {{ result.arrival.scheduled or '—' }} &middot; Est {{ result.arrival.estimated or '—' }}</p>
+      {% if result.arrival.actual %}<p>Arrived {{ result.arrival.actual }}</p>{% endif %}
+      {% if result.arrival.delay %}<p class="warn">Delayed {{ result.arrival.delay }} min</p>{% endif %}
+    </div>
+  </div>
+  {% if result.aircraft %}<p class="dim">Aircraft reg: {{ result.aircraft }}</p>{% endif %}
+  <p class="tracklive-wrap"><button type="button" id="track-live" class="btn-track">Track {{ result.number }} live on the map</button> <span class="dim" id="track-live-msg" role="status"></span></p>
+</section>
+{% endif %}
+<section class="rv">
+  <div class="maplegend maplegend-top">
+    <b>Legend</b>
+    <span><svg class="lgsw" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l1.7 1.1v6.2l7.8 4.4v2.3l-9.5-2.4v5l3 2v1.7l-3-1-3 1v-1.7l3-2v-5l-9.5 2.4v-2.3l7.8-4.4V2.9z" fill="#ffffff"/></svg>on the ground</span>
+    <span><svg class="lgsw" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l1.7 1.1v6.2l7.8 4.4v2.3l-9.5-2.4v5l3 2v1.7l-3-1-3 1v-1.7l3-2v-5l-9.5 2.4v-2.3l7.8-4.4V2.9z" fill="#ffd9d9"/></svg>below 10,000 ft</span>
+    <span><svg class="lgsw" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l1.7 1.1v6.2l7.8 4.4v2.3l-9.5-2.4v5l3 2v1.7l-3-1-3 1v-1.7l3-2v-5l-9.5 2.4v-2.3l7.8-4.4V2.9z" fill="#ffe9c9"/></svg>10,000&ndash;30,000 ft</span>
+    <span><svg class="lgsw" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l1.7 1.1v6.2l7.8 4.4v2.3l-9.5-2.4v5l3 2v1.7l-3-1-3 1v-1.7l3-2v-5l-9.5 2.4v-2.3l7.8-4.4V2.9z" fill="#ff8a3c"/></svg>above 30,000 ft</span>
+    <span><i class="acring"></i>emergency squawk</span>
+    <span><i class="dash grn"></i>great-circle route (searched flight)</span>
+    <span><i class="dot dot-amber"></i>GPS interference &mdash; possible (layer control, top right)</span>
+    <span><i class="dot dot-red"></i>GPS interference &mdash; likely</span>
+  </div>
+  <p class="dim" id="fmap-note">Live traffic is loading&hellip;</p>
+  <div id="fmap" class="map rvf"></div>
+  <div class="livestat">
+    <span id="live-status" role="status">Contacting the live feed&hellip;</span>
+    <span id="live-src">Source: adsb.lol &mdash; community ADS-B (ODbL)</span>
+  </div>
+  <aside id="flight-panel" class="fpanel" hidden>
+    <button type="button" id="fp-close" aria-label="Close flight details">&times;</button>
+    <h2 id="fp-title">&mdash;</h2>
+    <p class="dim" id="fp-sub"></p>
+    <dl class="fpgrid">
+      <div><dt>Altitude</dt><dd id="fp-alt">&mdash;</dd></div>
+      <div><dt>Ground speed</dt><dd id="fp-spd">&mdash;</dd></div>
+      <div><dt>Heading</dt><dd id="fp-hdg">&mdash;</dd></div>
+      <div><dt>Vertical rate</dt><dd id="fp-vr">&mdash;</dd></div>
+      <div><dt>Squawk</dt><dd id="fp-sqk">&mdash;</dd></div>
+      <div><dt>Position</dt><dd id="fp-pos">&mdash;</dd></div>
+      <div><dt>Category</dt><dd id="fp-cat">&mdash;</dd></div>
+    </dl>
+    <p class="dim" id="fp-updated"></p>
+  </aside>
+  <p class="dim smallprint">Live positions come from community ADS-B receivers aggregated by <a href="https://adsb.lol" target="_blank" rel="noopener">adsb.lol</a> (data ODbL). Coverage depends on volunteer receivers and varies by area; positions can lag and some flights are not tracked. Flight status by number, above, is a separate source. Not for navigation.</p>
+  <p class="dim smallprint" id="gps-note">GPS interference layer: derived from the position-accuracy reports inside the same ADS-B data &mdash; where many aircraft at once report degraded GPS accuracy, interference is possible. An indicator, not a measurement. Method and sources: <a href="/data-sources">Data Sources &amp; Attribution</a>.</p>
+</section>
+</section>

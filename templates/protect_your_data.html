@@ -1,0 +1,167 @@
+{% extends "base.html" %}
+{% block title %}How We Protect Your Data{% endblock %}
+{% block description %}How Sentinel Safeguard protects the information entrusted to it — encrypted off-site backups, least-privilege systems, self-hosted mail, published audits.{% endblock %}
+{% block og_title %}How We Protect Your Data{% endblock %}
+{% block og_description %}How Sentinel Safeguard protects the information entrusted to it — encrypted off-site backups, least-privilege systems, self-hosted mail, published audits.{% endblock %}
+{% block content %}
+<section class="pagehead rv">
+  <h1>How we protect your data — <span class="grn">our own house, stated plainly</span></h1>
+  <p class="sub">The <a href="/privacy">Privacy page</a> covers what
+  this website collects. This page covers the other half: how
+  Sentinel runs the systems your information passes through when
+  you write to us, book time with us, or work with us — the
+  backups, the access rules, the mail, and the things we never
+  do. Every statement below is about Sentinel's own setup, and
+  each one is kept only as long as it stays true.</p>
+  <nav class="svc-jump" aria-label="On this page">
+    <a href="#backups">Backups</a>
+    <a href="#access">Who Can Reach What</a>
+    <a href="#scores">Checked, and Published</a>
+    <a href="#mail">Mail</a>
+    <a href="#never">What We Never Do</a>
+    <a href="#scope">Scope</a>
+  </nav>
+</section>
+
+<section class="svc rv" id="backups">
+  <p class="svc-kicker">Backups</p>
+  <h2>Backed up, encrypted, and kept off the server</h2>
+  <p class="svc-what">Every night, each of Sentinel's systems —
+  this website, the mail, the operations platform, and the
+  academy — is backed up. Every backup archive is encrypted as
+  it is created, using the age encryption tool, and carries a
+  SHA-256 fingerprint record of its contents so a damaged or
+  altered copy can be told from a good one. The encrypted
+  archives do not live only on the server that made them: a copy
+  of each is pulled to storage off that server, so losing the
+  server does not mean losing the backups with it.</p>
+  <p class="svc-what">The key that opens the backups is not kept
+  on the server the backups protect. An encrypted backup taken
+  by someone who reaches the copies is an unreadable file to
+  them — that is the point of encrypting before anything leaves.</p>
+</section>
+
+<section class="svc rv" id="access">
+  <p class="svc-kicker">Access</p>
+  <h2>Least privilege, as a habit</h2>
+  <p class="svc-what">Sentinel's services do not run as one
+  all-powerful account. Each system runs as its own dedicated
+  user — this website, the mail, the demo, the academy, and the
+  operations platform each have theirs — with access only to
+  what that system needs, and those service accounts cannot be
+  signed into like a person's account. If one service is ever
+  compromised, it does not hand over the keys to the others.</p>
+  <p class="svc-what">Sentinel Command, the platform Sentinel
+  runs its work on, is not a public website. It is owner-only
+  and invite-only — there is no public sign-up — and it sits
+  behind an access gate rather than on the open web. Client work
+  is handled inside that gated system, not on this public site;
+  this site's own forms, by contrast, are read through the
+  gated admin side described on the
+  <a href="/privacy">Privacy page</a>.</p>
+</section>
+
+<section class="svc rv" id="scores">
+  <p class="svc-kicker">Verification</p>
+  <h2>Checked regularly — and the scores are public</h2>
+  <p class="svc-what">Sentinel audits its own systems the way it
+  would audit anyone else's: on a schedule, against published
+  standards, with the findings written down. Rather than ask you
+  to take that on faith, Sentinel publishes the results —
+  including the deductions — on its
+  <a href="/trust#audit-scores">Audit Scores page</a>. What is checked,
+  what passed, and what is still being worked on are all stated
+  there in the open.</p>
+</section>
+
+<section class="svc rv" id="mail">
+  <p class="svc-kicker">Mail</p>
+  <h2>Our mail is our own</h2>
+  <p class="svc-what">Sentinel's mail is self-hosted: it runs on
+  Sentinel's own server, operated by Sentinel, not on a rented
+  mail platform. When you email Sentinel, your message is
+  handled by that system and by no mail provider in between.</p>
+  <p class="svc-what">Sentinel does not run an automatic
+  deletion timer on its mail. Messages are kept — which means,
+  plainly, that an email you send stays on Sentinel's own server
+  as the record of your message until it is removed by hand. The
+  same is true of messages sent through this site's forms, as the
+  <a href="/privacy">Privacy page</a> states in its retention
+  section — and that page also explains how to ask for a message
+  to be deleted, which is handled by the owner personally.</p>
+</section>
+
+<section class="svc rv" id="never">
+  <p class="svc-kicker">Never</p>
+  <h2>What we never do</h2>
+  <div class="svc-cols">
+    <div>
+      <h3>We never sell data</h3>
+      <p>Information you send Sentinel is never sold, rented, or
+      traded, and it is never shared with anyone for marketing.
+      That is stated for this website on the
+      <a href="/privacy">Privacy page</a>, and it holds for
+      client information too.</p>
+    </div>
+    <div>
+      <h3>We never track you around the web</h3>
+      <p>Nothing Sentinel runs reports your visits to an ad
+      network or follows you from site to site. This website
+      carries no advertising trackers and no third-party
+      analytics — its only counting is a first-party log on
+      Sentinel's own server, described in full on the Privacy
+      page.</p>
+    </div>
+    <div>
+      <h3>Client data never goes in the demo</h3>
+      <p>Sentinel's public demo shows what its platform looks
+      like using fictional, made-up data only. No real client
+      information — no names, no records, nothing from real
+      work — is ever placed in it.</p>
+    </div>
+  </div>
+</section>
+
+<section class="svc rv" id="scope">
+  <p class="svc-kicker">Scope</p>
+  <h2>How this page sits with the Privacy page</h2>
+  <p class="svc-what">The two pages are companions, not rivals.
+  The <a href="/privacy">Privacy page</a> is the detailed
+  inventory of what this website collects, the one cookie it
+  sets, and how long things are kept. This page describes how
+  Sentinel's own infrastructure is run. The work Sentinel does
+  for a client is governed by the engagement paperwork described
+  on <a href="/how-it-works">How It Works</a>, which is agreed
+  and signed before work begins.</p>
+  <p class="svc-what"><strong>Last updated: October 31,
+  2026.</strong> If how Sentinel runs its systems changes, this
+  page changes with it, and that date moves.</p>
+</section>
+
+<section class="about-contact rv">
+  <h2>Questions about your information</h2>
+  <p>Kansas City, Missouri &middot; <a href="tel:+18165338418">816-533-8418</a>
+  &middot; <strong>By appointment only</strong> — call or send a
+  message, and a time is set.</p>
+  <p><a class="btn-link" href="/book">Book an appointment &rarr;</a>
+  &nbsp;&nbsp;
+  <a class="btn-link" href="/privacy">Read the Privacy page &rarr;</a></p>
+</section>
+{% include "_hub_assessment.html" %}
+<section class="svc rv" id="business-scorecard">
+  <p class="svc-kicker">Running a business?</p>
+  <h2>The KC Business Security Scorecard</h2>
+  <p class="svc-what">The self-check above is for your own
+  accounts. The scorecard is the business version: ten
+  questions about your passwords, backups, updates, email,
+  Wi-Fi, and devices, graded into a scorecard with the three
+  fixes that matter most for your answers.</p>
+  <p><a class="btn-link" href="/security-scorecard">Take the business scorecard &rarr;</a></p>
+</section>
+{% include "_hub_training.html" %}
+{% endblock %}
+{% block scripts %}
+<script src="/static/js/assessment.js?v=20261031-1"></script>
+<script src="/static/js/self-check.js?v=20261031-1"></script>
+<script src="/static/js/training.js?v=20261031-1"></script>
+{% endblock %}

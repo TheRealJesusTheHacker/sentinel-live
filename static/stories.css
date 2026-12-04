@@ -1,0 +1,35 @@
+/* GROWTH-2026-11-07 (Lane 3): "What We Found" story series —
+   the series chrome on top of the shared .ins-* prose system
+   (style.css). Tokens only: the estate black/white/green palette,
+   no new colors, no images. Loaded only by the Insights index
+   and the series templates (block head), so no other page pays
+   for it. Card motion (M-01 press-sink/spring, M-09 stagger) is
+   inherited: story cards carry .ins-card and the grids carry
+   .stagger-list, both already covered by motion.css including
+   its prefers-reduced-motion collapse. */
+.wwf-head { margin-top: 2.6em; }
+.wwf-kicker {
+  font-family: var(--font-mono); font-size: .74em;
+  letter-spacing: .14em; text-transform: uppercase;
+  color: var(--grn); margin: 0 0 .4em;
+}
+.wwf-kicker a { color: var(--grn); }
+.wwf-service {
+  display: inline-block; font-family: var(--font-mono);
+  font-size: .72em; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--grn); border: 1px solid var(--line);
+  border-radius: var(--r-s); padding: .18em .6em; margin-left: .8em;
+  vertical-align: .18em; white-space: nowrap;
+}
+.wwf-cost {
+  background: var(--surf); border: 1px solid var(--grn-dim);
+  border-radius: var(--r-m); box-shadow: var(--shadow-1);
+  padding: .9em 1.2em; margin: 1.1em 0 1.3em;
+  font-size: 1.05em; font-weight: 700; color: var(--txt);
+}
+.wwf-card .wwf-costline {
+  color: var(--txt); font-weight: 700; margin: .45em 0 .2em;
+}
+.wwf-more { margin-top: 2.6em; }
+.wwf-more h2 { font-size: 1.3em; margin: .2em 0 .6em; }
+.wwf-empty { color: var(--dim); max-width: 68ch; }

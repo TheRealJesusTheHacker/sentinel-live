@@ -1,0 +1,84 @@
+{% extends "base_es.html" %}
+{% block title %}Revisión guiada del hogar{% endblock %}
+{% block description %}Recorre tu casa cuarto por cuarto — router y Wi-Fi, cámaras, computadoras, contraseñas y copias — responde preguntas sencillas y mira qué arreglar primero.{% endblock %}
+{% block og_title %}Revisión guiada del hogar — Sentinel Safeguard{% endblock %}
+{% block og_description %}Un recorrido cuarto por cuarto por los básicos de seguridad de tu casa, respondido en tu navegador. Solo guía: nada se guarda ni se envía.{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="/static/growth.css?v=20261109-1">
+{% endblock %}
+{% block content %}
+<section class="pagehead rv">
+  <p class="svc-kicker">Guía gratuita &middot; Sentinel Safeguard</p>
+  <h1>La revisión guiada <span class="grn">del hogar</span></h1>
+  <p class="sub">Recorre tu casa cuarto por cuarto y responde
+  preguntas sencillas de sí o no sobre los básicos que la
+  protegen. Al final recibes una lista sencilla de qué arreglar
+  primero, en el orden en que lo pone la propia guía de
+  Sentinel.</p>
+  <p class="sub"><strong>Tus respuestas se quedan en este
+  navegador.</strong> Nunca se guardan, nunca se envían, y no hay
+  ninguna cuenta: cerrar esta página lo olvida todo. Esto es una
+  guía, no una revisión profesional de tu casa: para una
+  autoevaluación con puntuación para un negocio, usa la
+  <a href="/es/evaluacion-de-seguridad">Evaluación de
+  Seguridad</a>; para una revisión real en persona,
+  <a href="/es/reservar">reserva una cita</a>.</p>
+</section>
+
+<div id="home-check" data-lang="es">
+{% for room in home_check_rooms %}
+<section class="svc rv" id="room-{{ room.key }}">
+  <p class="svc-kicker">Cuarto {{ loop.index }} de {{ home_check_rooms | length }}</p>
+  <h2>{{ room.name }}</h2>
+  {% for check in room.checks %}
+  <fieldset class="hc-check" data-priority="{{ check.priority }}"
+            data-fix="{{ check.fix }}">
+    <legend class="svc-what">{{ check.q }}</legend>
+    <p class="svc-note">Si no: {{ check.fix }}
+    {% if check.slug %}<a href="/es/biblioteca/{{ check.slug }}">Leer más &rarr;</a>{% endif %}</p>
+    <label><input type="radio" name="hc-{{ check.id }}" value="yes"> Sí</label>
+    &nbsp;&nbsp;
+    <label><input type="radio" name="hc-{{ check.id }}" value="no"> No</label>
+    &nbsp;&nbsp;
+    <label><input type="radio" name="hc-{{ check.id }}" value="unsure"> No estoy seguro</label>
+  </fieldset>
+  {% endfor %}
+</section>
+{% endfor %}
+
+<section class="svc rv" id="home-check-summary">
+  <p class="svc-kicker">Tu lista</p>
+  <h2>Qué arreglar primero</h2>
+  <p class="svc-what" id="hc-progress">Responde las preguntas de
+  arriba y esta lista se construye sola: cada «No» y cada «No
+  estoy seguro» llega aquí, lo más importante primero.</p>
+  <ol class="svc-what" id="hc-fix-list"></ol>
+  <p class="svc-what" id="hc-all-clear" hidden><strong>Nada en tu
+  lista.</strong> Cada respuesta fue «Sí»: los básicos que cubre
+  este recorrido están en su sitio. Mantén los hábitos: repite
+  esta revisión varias veces al año, porque las configuraciones
+  se desvían con el tiempo.</p>
+  <noscript><p class="svc-what">Sin JavaScript, el resumen no
+  puede construirse solo: la solución de cada pregunta está
+  impresa justo debajo de ella, en cada cuarto. Recorre los
+  cuartos de arriba abajo.</p></noscript>
+  <p><a class="btn-link" href="/es/evaluacion-de-seguridad">Hacer
+  la Evaluación de Seguridad &rarr;</a> &nbsp;&nbsp;
+  <a class="btn-link" href="/es/reservar">Reservar una cita
+  &rarr;</a> &nbsp;&nbsp;
+  <a class="btn-link" href="/es/biblioteca">Leer la biblioteca en
+  lenguaje sencillo &rarr;</a></p>
+</section>
+</div>
+
+<section class="about-contact rv">
+  <h2>¿Quieres una revisión real de tu casa?</h2>
+  <p>Kansas City, Missouri &middot; <a href="tel:+18165338418">816-533-8418</a>
+  &middot; <strong>Solo con cita previa</strong>: llama o envía un
+  mensaje, y se fija una hora.</p>
+  <p><a class="btn-link" href="/es/reservar">Reservar una cita &rarr;</a></p>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="/static/js/home-check.js?v=20261109-1"></script>
+{% endblock %}

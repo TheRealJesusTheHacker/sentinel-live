@@ -1,0 +1,79 @@
+{% extends "base_es.html" %}
+{% block title %}Apoya a Sentinel{% endblock %}
+{% block description %}Apoya las herramientas gratuitas de Sentinel Safeguard: dona con Bitcoin, envía equipo desde la lista de Throne o respalda el trabajo en Patreon.{% endblock %}
+{% block og_title %}Apoya a Sentinel — respalda las herramientas gratuitas{% endblock %}
+{% block og_description %}Todas las formas de apoyar el trabajo de Sentinel Safeguard en una sola página: Bitcoin, la lista de deseos de Throne y Patreon.{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="/static/support-thanks.css?v=20261203-1">
+{% endblock %}
+{% block content %}
+<section class="pagehead rv">
+  <h1>Apoya a <span class="grn">Sentinel</span></h1>
+  <p class="sub">Sentinel construye a la vista de todos y regala
+  su trabajo: las herramientas, las noticias, la biblioteca, la
+  inteligencia en vivo. Si te ha sido útil, esta página es donde
+  vive el apoyo: todos los canales, en un solo lugar.</p>
+</section>
+
+<section class="svc rv" id="support">
+  <p class="svc-kicker">Apoya el trabajo</p>
+  <h2>Apoya a Sentinel</h2>
+  <p class="svc-what">Las herramientas y los programas que
+  Sentinel publica son gratuitos — ese es el sentido de
+  construirlos a la vista de todos. El apoyo hace que sigan
+  llegando. Si estas herramientas te han sido útiles, hay cuatro
+  maneras de respaldar el trabajo:</p>
+  <div class="cards proof-cards">
+    <div class="card">
+      <h3>Bitcoin</h3>
+      <p>Si estas herramientas te han sido útiles, BTC es bienvenido:</p>
+      <p class="tool-out"><code id="btc-addr">{{ donation_btc }}</code></p>
+      <div class="tool-row">
+        <button class="btn-send" type="button" id="btc-copy">Copiar la dirección</button>
+        <a class="btn-link" href="bitcoin:{{ donation_btc }}">Abrir en una billetera de Bitcoin &rarr;</a>
+        <p class="form-status" id="btc-status" role="status" aria-live="polite"></p>
+      </div>
+      <p><img src="/static/img/bitcoin-donate-qr.png" alt="Código QR para la dirección de donación de Bitcoin" width="160" height="160" loading="lazy"></p>
+      <p class="dim">Escanea para donar</p>
+      <p class="dim">Confirma en tu billetera que la dirección
+      coincide con la de arriba antes de enviar.</p>
+    </div>
+    <div class="card">
+      <h3>Lista de deseos de Throne</h3>
+      <p>¿Prefieres enviar algo concreto? La lista de deseos
+      reúne el equipo y los suministros que el trabajo necesita,
+      en una sola lista.</p>
+      <p><a class="btn-link" href="{{ throne_url }}" target="_blank" rel="noopener">Apoya desde mi lista de deseos de Throne &rarr;</a></p>
+    </div>
+    <div class="card">
+      <h3>Patreon</h3>
+      <p>¿Prefieres respaldar el trabajo de forma constante?
+      Patreon es apoyo continuo para las herramientas y los
+      programas gratuitos.</p>
+      <p><a class="btn-link" href="{{ patreon_url }}" target="_blank" rel="noopener">Apoya desde mi Patreon &rarr;</a></p>
+    </div>
+    <div class="card">
+      <h3>Donación con tarjeta</h3>
+      <p>¿Prefieres donar con tarjeta, una sola vez? Elegirás tu monto en la página segura de donación de Stripe — los datos de tu tarjeta nunca tocan este sitio.</p>
+      {% if donated %}
+      <div class="thanks-panel">
+        <svg class="thanks-mark thanks-rise" style="--d:0" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path class="thanks-shield" pathLength="100" d="M32 5 53 12.5V29c0 13.5-8.6 23.4-21 30C19.6 52.4 11 42.5 11 29V12.5Z"/><path class="thanks-check" pathLength="100" d="M22.5 32.5 29 39l13.5-14"/></svg>
+        <p class="thanks-kicker thanks-rise" style="--d:1">Donación recibida</p>
+        <p class="thanks-head thanks-rise" style="--d:2">Sigue siendo gratuito gracias a ti.</p>
+        <p class="thanks-line thanks-rise" style="--d:3">Gracias — tu apoyo hace que las herramientas y los programas gratuitos sigan llegando. También mantiene abierto el nivel gratuito de Academy y en marcha el trabajo público de seguridad — la biblioteca, las noticias, la inteligencia en vivo — para todos.</p>
+        <p class="thanks-honest thanks-rise" style="--d:4">El apoyo es un regalo; no compra ningún servicio ni promete nada a cambio.</p>
+        <p class="thanks-rise" style="--d:5"><a class="btn-send" href="/products">Mira lo que tu apoyo mantiene gratuito &rarr;</a></p>
+      </div>
+      {% endif %}
+      <p><a class="btn-send" href="{{ donate_url }}" target="_blank" rel="noopener">Donar con tarjeta</a></p>
+      <p class="dim">Las donaciones son regalos para Sentinel Safeguard LLC. Sentinel no es una organización benéfica y las donaciones no son deducibles de impuestos.</p>
+    </div>
+  </div>
+  <p class="svc-note">El apoyo es un regalo para el trabajo; no compra ningún servicio ni promete nada a cambio.</p>
+  <p class="svc-what">Los canales nuevos se añadirán aquí a
+  medida que se abran — esta página es la lista completa.</p>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="/static/js/products.js?v=20261127-1"></script>
+{% endblock %}

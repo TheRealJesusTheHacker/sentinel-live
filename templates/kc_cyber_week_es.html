@@ -1,0 +1,145 @@
+{% extends "base_es.html" %}
+{% block title %}Semana Cibernética de KC{% endblock %}
+{% block description %}Semana Cibernética de KC: los últimos siete días de noticias cibernéticas de Kansas City y las lecturas del Clima Cibernético de KC, del registro publicado.{% endblock %}
+{% block og_title %}Semana Cibernética de KC — el panorama de la semana en Kansas City{% endblock %}
+{% block og_description %}Los últimos siete días en Kansas City: los artículos publicados de Noticias Sentinel y los niveles del Clima Cibernético de KC para los mismos días.{% endblock %}
+{% block content %}
+<section class="pagehead rv">
+  <h1>Semana <span class="grn">Cibernética de KC</span></h1>
+  <p class="sub">El panorama de Kansas City de esta semana, en un
+  solo lugar. Aquí &laquo;la semana&raquo; significa los últimos
+  siete días — del
+  <time datetime="{{ start.isoformat() }}">{{ start_long_es }}</time>
+  al <time datetime="{{ end.isoformat() }}">{{ end_long_es }}</time>
+  (hoy) — y esta página se compone en vivo, en el momento en que
+  la abres, de lo que Sentinel ya publicó: los artículos de
+  Noticias Sentinel con ámbito de Kansas City fechados en esos
+  siete días, y las lecturas del
+  <a href="/kc-cyber-weather">Clima Cibernético de KC</a>
+  registradas para los mismos días. Los titulares se mantienen
+  exactamente como se publicaron — la redacción publica en
+  inglés — y los niveles exactamente como se registraron; nada
+  se reescribe, se recalcula ni se añade para rellenar espacio.</p>
+</section>
+
+<section class="rv">
+  <h2>Artículos de Kansas City esta semana</h2>
+  <p>{{ items | length }} artículo{{ "" if items | length == 1 else "s" }} publicado{{ "" if items | length == 1 else "s" }} de Kansas City en los últimos siete días.</p>
+  {% if items %}
+  <div class="ins-list stagger-list">
+    {% for item in items %}
+    <article class="ins-card">
+      <p class="ins-date"><time datetime="{{ item.date }}">{{ item.date_long_es }}</time><span class="news-tag">{{ item.tag }}</span></p>
+      <h3><a href="{{ item.url }}">{{ item.title }}</a></h3>
+      <p class="ins-dek">{{ item.summary }}</p>
+      {% if item.source_name %}<p class="ins-dek">Fuente: {{ item.source_name }}</p>{% endif %}
+      <p><a class="btn-link" href="{{ item.url }}">Leer el artículo &rarr;</a></p>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p>No se publicó ningún artículo de Kansas City en los últimos
+  siete días. Ese es todo el panorama de la semana — nada
+  publicado significa que no se señaló nada nuevo para el área
+  metropolitana de Kansas City. El registro completo está en
+  <a href="/sentinel-news/scope/kansas-city">el archivo de Kansas
+  City</a> y en <a href="/kc-scam-alerts">las alertas de estafas
+  en KC</a>.</p>
+  {% endif %}
+</section>
+
+<section class="rv">
+  <p><a class="btn-link" href="/es/semana-ciberseguridad/archivo">Explora las semanas pasadas en el archivo &rarr;</a></p>
+</section>
+
+{% if week_pdf %}
+<section class="rv">
+  <h2>La semana de KC en una página (PDF)</h2>
+  <p>La semana del {{ week_pdf.monday_long_es }} al {{ week_pdf.sunday_long_es }}
+  en una sola página imprimible: solo los artículos publicados de
+  Kansas City de esa semana, con los titulares y resúmenes
+  exactamente como se publicaron — la redacción publica en
+  inglés. Cada lunes se hace una hoja nueva para la semana que
+  terminó; una semana sin artículos publicados de Kansas City no
+  tiene hoja. Gratis para imprimir y compartir — sin correo,
+  nunca.</p>
+  <p><a class="btn-link" href="{{ week_pdf.url }}">Descargar la hoja de la semana del {{ week_pdf.monday_long_es }} (PDF) &rarr;</a></p>
+</section>
+{% endif %}
+
+<section class="tl-panel rv">
+  <h2>Lecturas del Clima Cibernético de KC esta semana</h2>
+  {% if weather.rows %}
+  <p>Las lecturas diarias que Sentinel registró para estos siete
+  días — el mismo registro que la página del
+  <a href="/kc-cyber-weather">Clima Cibernético de KC</a> grafica
+  completo{% if weather.since %} (guardado desde el
+  <time datetime="{{ weather.since }}">{{ weather.since_long }}</time>){% endif %}.
+  DEFCON 5 (RUTINA) es un panorama tranquilo y DEFCON 1 (GRAVE)
+  es el peor — cuanto menor el número, más serio el panorama.</p>
+  {{ weather_chart | safe }}
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th scope="col">Fecha</th><th scope="col">DEFCON cibernético</th><th scope="col">DEFCON geopolítico (est.)</th></tr></thead>
+    <tbody>
+    {% for row in weather.rows | reverse %}
+      <tr><td><time datetime="{{ row.date }}">{{ row.date_long_es }}</time></td>
+      <td>{% if row.cyber %}{{ row.cyber }} &mdash; {{ row.cyber_name }}{% else %}—{% endif %}</td>
+      <td>{% if row.geo %}{{ row.geo }} &mdash; {{ row.geo_name }}{% else %}—{% endif %}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% else %}
+  <p>No se registraron lecturas en los últimos siete días. El
+  registro completo está en la página del
+  <a href="/kc-cyber-weather">Clima Cibernético de KC</a>.</p>
+  {% endif %}
+</section>
+
+<section class="svc rv" id="kc-cyber-alerts-signup">
+  <p class="svc-kicker">Por correo electrónico</p>
+  <h2>KC Cyber Alerts</h2>
+  <p class="svc-what">Un correo semanal con los artículos de
+  Kansas City que publica Sentinel: artículos de Noticias
+  Sentinel con ámbito de Kansas City y alertas de estafas,
+  reunidos una vez por semana. Se envía solo en las semanas
+  en que hay algo que enviar: una semana sin artículos de
+  Kansas City publicados significa que no hay correo. KC
+  Cyber Alerts es una lista propia, separada del boletín de
+  Noticias Sentinel: suscribirte a una no te suscribe a la
+  otra. Suscríbete con una dirección de correo y Sentinel
+  envía un enlace de confirmación: la suscripción empieza
+  solo cuando se abre ese enlace (doble confirmación), y una
+  dirección que nunca confirma nunca recibe correos.</p>
+  <div class="contact-panel">
+    <form class="contact-form" id="kc-cyber-form" data-lang="es">
+      <div class="field field-wide"><label for="kc-cyber-email">Dirección de correo electrónico</label><input id="kc-cyber-email" name="email" type="email" autocomplete="email" required maxlength="160"></div>
+      {% if turnstile_enabled %}<div class="field field-wide"><div class="cf-turnstile" data-theme="dark" data-size="flexible" data-sitekey="0x4AAAAAAFuAUo_GmKdNKvjF"></div></div>{% endif %}
+      <div class="form-foot"><button class="btn-send" type="submit" id="kc-cyber-submit">Suscribirme</button><p class="form-status" id="kc-cyber-status" role="status" aria-live="polite"></p></div>
+      <noscript><p class="form-status">Este formulario necesita JavaScript: los mismos artículos están en esta página cada semana.</p></noscript>
+    </form>
+  </div>
+  <p class="svc-what">¿Ya estás suscrito y quieres dejar de
+  recibirlo? <a href="/kc-cyber-alerts/unsubscribe">Cancela la
+  suscripción</a>: escribe la dirección y un enlace enviado
+  por correo la termina, sin iniciar sesión.</p>
+</section>
+
+<section class="about-contact rv">
+  <h2>Habla con Sentinel</h2>
+  <p>Kansas City, Missouri &middot; <a href="tel:+18165338418">816-533-8418</a>
+  &middot; <a href="mailto:sentinel@sentinelsafeguard.net">sentinel@sentinelsafeguard.net</a>
+  &middot; <strong>Solo con cita previa</strong> — llama, escribe un
+  correo o envía un mensaje, y se fija una hora.</p>
+  <p>
+    <a class="btn-link" href="/es/contacto">Enviar un mensaje &rarr;</a>
+    &nbsp;&nbsp;
+    <a class="btn-link" href="/report-issue">Reportar un problema &rarr;</a>
+  </p>
+</section>
+{% endblock %}
+{% block scripts %}
+{% if turnstile_enabled %}<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>{% endif %}
+<script src="/static/js/kc-cyber-signup.js?v=20261109-1"></script>
+{% endblock %}

@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}{{ item.title_en }}{% endblock %}
+{% block og_title %}{{ item.title_en }}{% endblock %}
+{% block og_description %}{{ item.dek_en|truncate(160, false, '…', 0) }}{% endblock %}
+{% block og_type %}article{% endblock %}
+{% block description %}{{ item.dek_en|truncate(160, false, '…', 0) }}{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="/static/stories.css?v=20261107-1">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": {{ item.title_en|striptags|truncate(110, True, "")|tojson }},
+  "description": {{ item.dek_en|striptags|tojson }},
+{% if item.date %}
+  "datePublished": {{ item.date|string|tojson }},
+  "dateModified": {{ item.date|string|tojson }},
+{% endif %}  "inLanguage": "en-US",
+  "mainEntityOfPage": {{ ("https://sentinelsafeguard.net" ~ request.url.path)|tojson }},
+  "image": "https://sentinelsafeguard.net/assets/sentinel-safeguard-logo.jpg",
+  "author": {"@id": "https://sentinelsafeguard.net/about/skyler-henderson#person"},
+  "publisher": {"@id": "https://sentinelsafeguard.net/#business"}
+}
+</script>
+{% endblock %}
+{% block content %}
+<article class="ins-post rv">
+  <p class="wwf-kicker"><a href="/library">Plain-Language Security Library</a> &middot; an explainer</p>
+  <h1>{{ item.title_en }}</h1>
+  <p class="ins-lede">{{ item.dek_en }}</p>
+  <p class="ins-byline">Author: <a href="/about/skyler-henderson">Skyler Paul Henderson</a></p>
+  <div class="ins-body">
+{{ item.html_en | safe }}
+  </div>
+  <p><a class="btn-link" href="{{ item.service_path }}">{{ item.service }} — the service behind this topic &rarr;</a>
+  &nbsp;&nbsp;
+  <a class="btn-link" href="/security-scorecard">Take the free Security Scorecard &rarr;</a></p>
+  <p><a class="btn-link" href="/static/downloads/home-network-safety.pdf" download>Home Network Safety Checklist (PDF, free) &rarr;</a>
+  &nbsp;&nbsp;
+  <a class="btn-link" href="/static/downloads/small-business-first-week.pdf" download>Small Business First-Week Checklist (PDF, free) &rarr;</a></p>
+  <p><a class="btn-link" href="/library">&larr; All explainers</a></p>
+</article>
+{% if related_stories %}
+<section class="ins-list wwf-more rv">
+  <h2>From What We Found — {{ item.service }}</h2>
+  {% for s in related_stories %}
+  <article class="ins-card">
+    <p class="ins-date"><time datetime="{{ s.date }}">{{ s.date_long }}</time><span class="wwf-service">{{ s.service }}</span></p>
+    <h2><a href="{{ s.url }}">{{ s.title_en }}</a></h2>
+    <p class="ins-dek">{{ s.dek_en }}</p>
+    {% if s.cost_en %}<p class="wwf-costline">{{ s.cost_en }}</p>{% endif %}
+    <p><a class="btn-link" href="{{ s.url }}">Read the story &rarr;</a></p>
+  </article>
+  {% endfor %}
+</section>
+{% endif %}
+{% endblock %}

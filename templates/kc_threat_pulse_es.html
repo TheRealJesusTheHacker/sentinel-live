@@ -1,0 +1,129 @@
+{% extends "base_es.html" %}
+{% block title %}Pulso de amenazas de KC{% endblock %}
+{% block description %}Pulso de amenazas de KC: el panorama cibernético actual de Kansas City en una página — niveles DEFCON en vivo, Clima cibernético, alertas de estafas y noticias.{% endblock %}
+{% block og_title %}Pulso de amenazas de KC — el panorama cibernético en vivo de Kansas City{% endblock %}
+{% block og_description %}Una página, solo datos ya públicos: niveles DEFCON actuales, lecturas de Kansas City, alertas de estafas y las Noticias Sentinel más nuevas.{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="/static/vendor/leaflet/leaflet.css?v=20261031-1" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
+<script src="/static/vendor/leaflet/leaflet.js?v=20261031-1" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
+{% endblock %}
+{% block content %}
+<section class="pagehead rv">
+  <h1>Pulso de <span class="grn">amenazas de KC</span></h1>
+  <p class="sub">El panorama cibernético de Kansas City en una página,
+  dibujado en vivo en el momento en que la abres — y actualizado
+  mientras la miras — con datos que Sentinel ya publica: los niveles
+  DEFCON actuales, las lecturas registradas del
+  <a href="/kc-cyber-weather">Clima cibernético de KC</a>, las
+  <a href="/kc-scam-alerts">Alertas de estafas en KC</a> y las
+  <a href="/sentinel-news">Noticias Sentinel</a> publicadas. Nada
+  aquí viene de otro lugar, y no se muestra nada interno. Los
+  titulares se muestran tal como se publicaron (el escritorio de
+  noticias publica en inglés).</p>
+  <p id="pulse-updated" class="dim" role="status">Mostrando los niveles según su último cálculo — mira las horas abajo.</p>
+</section>
+
+<section class="rv">
+  <h2>Kansas City, en el mapa</h2>
+  <div id="kcmap" class="map rvf" data-defcon="{% if cyber_defcon %}{{ cyber_defcon.defcon }}{% endif %}"></div>
+  <div class="maplegend rv">
+    <b>Cómo leer el mapa</b>
+    <span>El marcador es Kansas City — el territorio de Sentinel. El
+    anillo es el área metropolitana que describen las lecturas y
+    alertas de la semana. El color del anillo sigue el DEFCON
+    cibernético actual: cuanto menor el número, más serio el
+    panorama.</span>
+  </div>
+  <p class="dim">El mismo motor de mapas y las mismas vistas que el
+  <a href="/threat-map">Mapa de amenazas</a> — calles, satélite y
+  vista oscura en el control de capas (arriba a la derecha).</p>
+</section>
+
+<section class="tl-panel rv">
+  <h2>Niveles actuales</h2>
+  <ul>
+    {% if cyber_defcon %}<li>DEFCON cibernético: <strong class="tl-lvl tl-lvl-{{ 6 - cyber_defcon.defcon }}" id="pulse-cyber"><span data-roll="{{ cyber_defcon.defcon }}">{{ cyber_defcon.defcon }}</span> &mdash; {{ cyber_defcon_es.name if cyber_defcon_es else cyber_defcon.name }}</strong> &middot; {% if cyber_defcon_stale %}último cálculo <time datetime="{{ cyber_defcon.computed_at }}">{{ cyber_defcon.computed_at|ct_time }}</time> &mdash; tratar como desactualizado{% else %}actualizado <time datetime="{{ cyber_defcon.computed_at }}">{{ cyber_defcon.computed_at|ct_time }}</time>{% endif %} &middot; <a href="/operations#cyber-defcon">cómo se fija este nivel</a></li>{% else %}<li>DEFCON cibernético: calculándose.</li>{% endif %}
+    {% if geo_defcon %}<li>DEFCON geopolítico (estimación): <strong class="tl-lvl tl-lvl-{{ 6 - geo_defcon.defcon }}"><span data-roll="{{ geo_defcon.defcon }}">{{ geo_defcon.defcon }}</span> &mdash; {{ geo_defcon_es.name if geo_defcon_es else geo_defcon.name }}</strong> &middot; {% if geo_defcon_stale %}último cálculo <time datetime="{{ geo_defcon.computed_at }}">{{ geo_defcon.computed_at|ct_time }}</time> &mdash; tratar como desactualizado{% else %}actualizado <time datetime="{{ geo_defcon.computed_at }}">{{ geo_defcon.computed_at|ct_time }}</time>{% endif %} &middot; <a href="/operations#geopolitical">cómo se hace esta estimación</a></li>{% else %}<li>DEFCON geopolítico (estimación): calculándose.</li>{% endif %}
+  </ul>
+</section>
+
+<section class="rv">
+  <h2>Noticias Sentinel publicadas más recientes</h2>
+  <p class="dim" id="pulse-ticker-note">Las noticias publicadas más nuevas, de la más reciente a la más antigua. Esta lista se actualiza sola, más o menos cada minuto, mientras la página está abierta.</p>
+  <div class="ins-list stagger-list" id="pulse-ticker">
+    {% for item in pulse_view.news %}
+    <article class="ins-card">
+      <p class="ins-date"><time datetime="{{ item.date }}">{{ item.date_long_es }}</time><span class="news-tag">{{ item.tag }}</span>{% if item.scope %}<span class="wwf-service">{{ item.scope }}</span>{% endif %}</p>
+      <h3><a href="{{ item.url }}">{{ item.title }}</a></h3>
+      <p class="ins-dek">{{ item.summary }}</p>
+      <p><a class="btn-link" href="{{ item.url }}">Leer la noticia &rarr;</a></p>
+    </article>
+    {% else %}
+    <p>No hay noticias publicadas en este momento.</p>
+    {% endfor %}
+  </div>
+  <p><a class="btn-link" href="/sentinel-news">Todas las Noticias Sentinel &rarr;</a></p>
+</section>
+
+<section class="tl-panel rv">
+  <h2>El Clima cibernético de KC esta semana</h2>
+  {% if pulse_view.week.weather.rows %}
+  {{ pulse_view.week.weather_chart | safe }}
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th scope="col">Fecha</th><th scope="col">DEFCON cibernético</th><th scope="col">DEFCON geopolítico (est.)</th></tr></thead>
+    <tbody>
+    {% for row in pulse_view.week.weather.rows | reverse %}
+      <tr><td><time datetime="{{ row.date }}">{{ row.date_long_es }}</time></td>
+      <td>{% if row.cyber %}{{ row.cyber }} &mdash; {{ row.cyber_name }}{% else %}—{% endif %}</td>
+      <td>{% if row.geo %}{{ row.geo }} &mdash; {{ row.geo_name }}{% else %}—{% endif %}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% else %}
+  <p>No se registraron lecturas en los últimos siete días. El registro
+  completo está en la página del
+  <a href="/kc-cyber-weather">Clima cibernético de KC</a>.</p>
+  {% endif %}
+  <p><a class="btn-link" href="/es/semana-ciberseguridad">Semana cibernética de KC &rarr;</a>
+  &nbsp;&nbsp;
+  <a class="btn-link" href="/es/semana-ciberseguridad/archivo">El archivo semanal &rarr;</a></p>
+</section>
+
+<section class="rv">
+  <h2>Alertas de estafas en KC más recientes</h2>
+  {% if pulse_view.alerts %}
+  <div class="ins-list stagger-list">
+    {% for item in pulse_view.alerts %}
+    <article class="ins-card">
+      <p class="ins-date"><time datetime="{{ item.date }}">{{ item.date_long_es }}</time></p>
+      <h3><a href="{{ item.url }}">{{ item.title }}</a></h3>
+      <p class="ins-dek">{{ item.summary }}</p>
+      <p><a class="btn-link" href="{{ item.url }}">Leer la alerta &rarr;</a></p>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p>No hay alertas de estafas en KC vigentes. La guía permanente está
+  en <a href="/kc-scam-alerts">Alertas de estafas en KC</a>.</p>
+  {% endif %}
+  <p><a class="btn-link" href="/kc-scam-alerts">Todas las alertas de estafas en KC &rarr;</a></p>
+</section>
+
+<section class="about-contact rv">
+  <h2>Habla con Sentinel</h2>
+  <p>Kansas City, Misuri &middot; <a href="tel:+18165338418">816-533-8418</a>
+  &middot; <a href="mailto:sentinel@sentinelsafeguard.net">sentinel@sentinelsafeguard.net</a>
+  &middot; <strong>Solo con cita previa</strong> — llama, escribe un
+  correo o envía un mensaje, y se fija una hora.</p>
+  <p>
+    <a class="btn-link" href="/es/contacto">Enviar un mensaje &rarr;</a>
+    &nbsp;&nbsp;
+    <a class="btn-link" href="/report-issue">Reportar un problema &rarr;</a>
+  </p>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="/static/js/kc-pulse.js?v=20261109-1"></script>
+{% endblock %}

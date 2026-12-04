@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="refresh" content="900">
+<title>Clima Cibernético de KC — Sentinel Safeguard</title>
+<style>
+  body{background:#060806;color:#fff;font-family:system-ui,sans-serif;margin:0;padding:8px 10px;font-size:13px;line-height:1.4}
+  .row{margin:0}
+  .brand{font-weight:700}
+  .grn{color:#00e676}
+  .lvl{color:#00e676;font-weight:700}
+  a{color:#00e676}
+  @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<p class="row"><span class="brand">Clima <span class="grn">Cibernético de KC</span></span>{% if cyber_defcon %} &middot; DEFCON cibernético: <span class="lvl">{{ cyber_defcon.defcon }} &mdash; {{ cyber_defcon.name }}</span>{% if cyber_defcon_stale %} (desactualizado){% endif %}{% elif geo_defcon %} &middot; DEFCON geopolítico (estimación): <span class="lvl">{{ geo_defcon.defcon }} &mdash; {{ geo_defcon.name }}</span>{% if geo_defcon_stale %} (desactualizado){% endif %}{% else %} &middot; Los niveles se están calculando{% endif %} &middot; <a href="https://sentinelsafeguard.net/kc-cyber-weather" target="_blank" rel="noopener">Clima Cibernético de KC completo</a></p>
+</body>
+</html>
